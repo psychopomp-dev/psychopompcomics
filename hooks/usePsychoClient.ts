@@ -72,19 +72,23 @@ function setSwiperSlidePermissions(
 function setOnSlideChange(
 	slideNumber: number,
 	panelIdxRefs: number[],
-	onSlideChange: (slideNumber: number, panelNumber: number) => void
+	onSlideChange:
+		| ((slideNumber: number, panelNumber: number) => void)
+		| undefined
 ) {
 	const panelNumber =
 		typeof panelIdxRefs[slideNumber] !== 'undefined'
 			? panelIdxRefs[slideNumber]
 			: wholePageIndex;
-	onSlideChange(slideNumber, panelNumber);
+	onSlideChange?.(slideNumber, panelNumber);
 }
 
 export const usePsychoClient = (
 	psychoReaderConfig: IConfig,
 	debug: boolean,
-	onSlideChange: (slideNumber: number, panelNumber: number) => void,
+	onSlideChange:
+		| ((slideNumber: number, panelNumber: number) => void)
+		| undefined,
 	initialSlideNumber?: number,
 	initialPanelNumber?: number
 ) => {
@@ -115,14 +119,13 @@ export const usePsychoClient = (
 				psychoClient.book.pages[initialSlideNumber].panels.length
 		) {
 			panelIdxRefs.current[initialSlideNumber] = initialPanelNumber;
-			if (swiperRef.current) {
-				const swiper = swiperRef.current;
-				setSwiperSlidePermissions(
-					swiper,
-					psychoClient.book,
-					panelIdxRefs.current
-				);
-			}
+		}
+		if (swiperRef.current) {
+			setSwiperSlidePermissions(
+				swiperRef.current,
+				psychoClient.book,
+				panelIdxRefs.current
+			);
 		}
 	}, [debug, initialPanelNumber, initialSlideNumber, psychoClient]);
 
@@ -225,7 +228,9 @@ export const usePsychoClient = (
 			let currentPanelIndex = panelIdxRefs.current[currentPageIndex];
 
 			if (
-				(direction === 'next' && !swiper.allowSlideNext) ||
+				(direction === 'next' &&
+					!swiper.allowSlideNext &&
+					currentPage.hasNextPanel(currentPanelIndex)) ||
 				(direction === 'prev' &&
 					!swiper.allowSlidePrev &&
 					currentPanelIndex > wholePageIndex)
@@ -277,7 +282,7 @@ export const usePsychoClient = (
 	useKeyPress(
 		'ArrowRight',
 		() => {
-			if (!swiperRef.current || swiperRef.current.isEnd) {
+			if (!swiperRef.current) {
 				return;
 			}
 			swiperRef.current.slideNext();
@@ -298,7 +303,7 @@ export const usePsychoClient = (
 	useKeyPress(
 		'ArrowLeft',
 		() => {
-			if (!swiperRef.current || swiperRef.current.isBeginning) {
+			if (!swiperRef.current) {
 				return;
 			}
 			swiperRef.current.slidePrev();

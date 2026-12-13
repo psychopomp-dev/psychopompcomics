@@ -3,104 +3,68 @@ import { DrawImageProps } from '../components/comicReader/IDrawImageProps';
 import Page from '../components/comicReader/Page';
 import { loadImageAndCache } from './imageCache';
 
-/**
- *
- * @param canvas: HTMLCanvasElement
- * @param imgUrl: string  URL of the image source
- * @param canvasPropsStart: DrawImageProps  Initial offset x, offset y, width and heigt of the image
- * @param canvasPropsEnd: DrawImageProps  Final offset x, offset y, width and heigt of the image
- */
+type CanvasState = {
+	version: number;
+	current?: DrawImageProps;
+};
+
+const canvasStates = new WeakMap<HTMLCanvasElement, CanvasState>();
+
+function stateFor(canvas: HTMLCanvasElement): CanvasState {
+	let state = canvasStates.get(canvas);
+	if (!state) {
+		state = { version: 0 };
+		canvasStates.set(canvas, state);
+	}
+	return state;
+}
+
 export async function zoomPan(
 	canvas: HTMLCanvasElement,
 	imgUrl: string,
 	canvasPropsStart: DrawImageProps,
 	canvasPropsEnd: DrawImageProps
 ) {
+	const state = stateFor(canvas);
+	const version = ++state.version;
 	const ctx = canvas.getContext('2d');
-	if (ctx) {
-		const img = await loadImageAndCache(imgUrl);
-		window.requestAnimationFrame(function () {
-			animateCanvasMove(
-				ctx,
-				canvasPropsStart.offsetX,
-				canvasPropsEnd.offsetX,
-				canvasPropsStart.offsetY,
-				canvasPropsEnd.offsetY,
-				canvasPropsStart.scaledWidth,
-				canvasPropsEnd.scaledWidth,
-				canvasPropsStart.scaledHeight,
-				canvasPropsEnd.scaledHeight,
-				0,
-				60,
-				1,
-				img
-			);
-		});
-	}
-}
+	if (!ctx) return;
+	const img = await loadImageAndCache(imgUrl);
+	if (state.version !== version) return;
+	const start = state.current || canvasPropsStart;
+	let frame = 0;
 
-/**
- * Animats the canvas's scale/offset to move from a starting offset/scale to the new offset/scale
- * This is used to smoothly move between to views of the image
- * @param ctx:  CanvasRenderingContext2D  Canvas 2d contect on where image will be drawn
- * @param x1:  number Starting X offset
- * @param x2:  number Ending X offset
- * @param y1:  number Starting Y offset
- * @param y2:  number Ending Y offset
- * @param scaledWidth1:  number Starting width
- * @param scaledWidth2:  number Ending width
- * @param scaledHeight1:  number Starting height
- * @param scaledHeight2:  number Ending height
- * @param current:  number  Current progress in the animation
- * @param max:  number  Total number of steps over which to animate (roughtly corresponding the the number of frams)
- * @param delta:  number  Step size to change current
- * @param img:  HTMLImageElement  The image to draw on the canvas
- */
-function animateCanvasMove(
-	ctx: CanvasRenderingContext2D,
-	x1: number,
-	x2: number,
-	y1: number,
-	y2: number,
-	scaledWidth1: number,
-	scaledWidth2: number,
-	scaledHeight1: number,
-	scaledHeight2: number,
-	current: number,
-	max: number,
-	delta: number,
-	img: HTMLImageElement
-) {
-	if (current < max) {
-		ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-		current += delta;
-		const t: number = current / max;
-		const tEazy = easeInOutCubic(t);
+	function animate() {
+		if (state.version !== version) return;
+		frame += 1;
+		const progress = easeInOutCubic(frame / 60);
+		const current = {
+			offsetX: lerp(start.offsetX, canvasPropsEnd.offsetX, progress),
+			offsetY: lerp(start.offsetY, canvasPropsEnd.offsetY, progress),
+			scaledWidth: lerp(
+				start.scaledWidth,
+				canvasPropsEnd.scaledWidth,
+				progress
+			),
+			scaledHeight: lerp(
+				start.scaledHeight,
+				canvasPropsEnd.scaledHeight,
+				progress
+			),
+		};
+		ctx.clearRect(0, 0, canvas.width, canvas.height);
 		ctx.drawImage(
 			img,
-			lerp(x1, x2, tEazy),
-			lerp(y1, y2, tEazy),
-			lerp(scaledWidth1, scaledWidth2, tEazy),
-			lerp(scaledHeight1, scaledHeight2, tEazy)
+			current.offsetX,
+			current.offsetY,
+			current.scaledWidth,
+			current.scaledHeight
 		);
-		window.requestAnimationFrame(function () {
-			animateCanvasMove(
-				ctx,
-				x1,
-				x2,
-				y1,
-				y2,
-				scaledWidth1,
-				scaledWidth2,
-				scaledHeight1,
-				scaledHeight2,
-				current,
-				max,
-				delta,
-				img
-			);
-		});
+		state.current = current;
+		if (frame < 60) window.requestAnimationFrame(animate);
 	}
+
+	window.requestAnimationFrame(animate);
 }
 
 export async function jumpToPanel(
@@ -217,6 +181,9 @@ export async function drawCanvas(
 	page: Page,
 	panelIndex: number
 ): Promise<void> {
+	const state = stateFor(canvas);
+	const version = ++state.version;
+	state.current = undefined;
 	// update the canvas dimensions
 	canvas.width = getCanvasDimension(canvas, Dimension.Width);
 	canvas.height = getCanvasDimension(canvas, Dimension.Height);
@@ -225,13 +192,11 @@ export async function drawCanvas(
 		canvas.getContext('2d');
 	const img = await loadImageAndCache(page.imageUrl);
 
-	if (ctx) {
-		ctx.canvas.height = getCanvasDimension(canvas, Dimension.Height);
-		ctx.canvas.width = getCanvasDimension(canvas, Dimension.Width);
-
+	if (ctx && state.version === version) {
 		const { offsetX, offsetY, scaledWidth, scaledHeight } =
 			getDrawImagePropsFromPage(page, canvas, panelIndex);
 
+		state.current = { offsetX, offsetY, scaledWidth, scaledHeight };
 		ctx.drawImage(
 			img,
 			offsetX,

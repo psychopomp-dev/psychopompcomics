@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import styled from 'styled-components';
 import { useRouter } from 'next/router';
 import PsychoReader, {
@@ -133,8 +133,9 @@ export default function IssueReader({
 	hasFooter?: boolean;
 }) {
 	const router = useRouter();
-	const page = Number(router.query.page);
-	const panel = Number(router.query.panel);
+	const initialQuery = useRef(router.query);
+	const page = Number(initialQuery.current.page);
+	const panel = Number(initialQuery.current.panel);
 	const initialSlide =
 		Number.isInteger(page) && psychoReaderConfig.pages[page] ? page : 0;
 	const initialPanel =
