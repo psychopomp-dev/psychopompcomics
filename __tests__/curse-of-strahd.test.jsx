@@ -12,7 +12,7 @@ import sharp from 'sharp';
 jest.mock('next/dynamic', () => () => () => null);
 jest.mock('../components/comicReader/IssueReader', () => () => null);
 
-it('lists Curse of Strahd with ongoing comics only', () => {
+it('lists the campaign comic with ongoing comics only', () => {
 	render(
 		<ThemeProvider theme={themeDark}>
 			<Comics />
@@ -32,6 +32,13 @@ it('links each issue to its permanent reader URL', () => {
 			<Series />
 		</ThemeProvider>
 	);
+	expect(
+		screen.getByRole('heading', { level: 1, name: 'The Mists Remember' })
+	).toBeInTheDocument();
+	expect(screen.getByText(/unofficial fan comic/i)).toHaveTextContent(
+		'Curse of Strahd'
+	);
+	expect(issuePath(1)).toBe('/comics/curse-of-strahd/issue1');
 	for (const issue of series.issues) {
 		expect(
 			screen.getByRole('link', { name: `Read issue ${issue.number} →` })

@@ -1,7 +1,7 @@
 import firstCover from '../images/comics/curse-of-strahd/issue1/cover.jpg';
 
 export const series = {
-	title: 'Curse of Strahd',
+	title: 'The Mists Remember',
 	path: '/curse-of-strahd',
 	issues: [
 		{
