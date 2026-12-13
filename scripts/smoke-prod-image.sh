@@ -61,3 +61,15 @@ if [ "${CACHE_FILE_COUNT:-0}" -eq 0 ]; then
 fi
 
 echo "Smoke test passed: image bytes=${BODY_SIZE}, cache files=${CACHE_FILE_COUNT}"
+
+for slug in comes-an-upsr curse-of-strahd protocol-7 seed-of-cain shoebox the-pilgrim; do
+	LEGACY="http://127.0.0.1:${PORT}/${slug}/issue1/0.jpg"
+	REDIRECT="$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "$LEGACY")"
+	case "$REDIRECT" in
+		"307 https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/${slug}/issue-1/"*/0.jpg) ;;
+		*) echo "Comic image redirect failed for ${slug}: ${REDIRECT}" >&2; exit 1 ;;
+	esac
+	docker exec "$CONTAINER_NAME" test ! -e "public/${slug}/issue1/0.jpg"
+	curl -fsS -o /dev/null "http://127.0.0.1:${PORT}/comics/${slug}/issue1"
+done
+echo "Comic readers passed with CDN redirects and no bundled page JPEGs."

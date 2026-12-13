@@ -1,7 +1,7 @@
 {
 	"pages": [
 		{
-			"imageUrl": "/the-pilgrim/issue1/0.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/the-pilgrim/issue-1/e6736c00f1d467c4/0.jpg",
 			"panels": [],
 			"pageDimensions": {
 				"w": 6000,
@@ -9,7 +9,7 @@
 			}
 		},
 		{
-			"imageUrl": "/the-pilgrim/issue1/1.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/the-pilgrim/issue-1/e6736c00f1d467c4/1.jpg",
 			"panels": [],
 			"pageDimensions": {
 				"w": 6000,
@@ -17,7 +17,7 @@
 			}
 		},
 		{
-			"imageUrl": "/the-pilgrim/issue1/2.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/the-pilgrim/issue-1/e6736c00f1d467c4/2.jpg",
 			"panels": [
 				{
 					"center": { "x": 3000, "y": 2374 },
@@ -42,7 +42,7 @@
 			}
 		},
 		{
-			"imageUrl": "/the-pilgrim/issue1/3.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/the-pilgrim/issue-1/e6736c00f1d467c4/3.jpg",
 			"panels": [
 				{
 					"center": { "x": 1546, "y": 1370 },
@@ -67,7 +67,7 @@
 			}
 		},
 		{
-			"imageUrl": "/the-pilgrim/issue1/4.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/the-pilgrim/issue-1/e6736c00f1d467c4/4.jpg",
 			"panels": [
 				{
 					"center": { "x": 1716, "y": 1542 },
@@ -92,7 +92,7 @@
 			}
 		},
 		{
-			"imageUrl": "/the-pilgrim/issue1/5.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/the-pilgrim/issue-1/e6736c00f1d467c4/5.jpg",
 			"panels": [
 				{
 					"center": { "x": 3000, "y": 1566 },
@@ -117,7 +117,7 @@
 			}
 		},
 		{
-			"imageUrl": "/the-pilgrim/issue1/6.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/the-pilgrim/issue-1/e6736c00f1d467c4/6.jpg",
 			"panels": [
 				{
 					"center": { "x": 3028, "y": 1478 },
@@ -138,7 +138,7 @@
 			}
 		},
 		{
-			"imageUrl": "/the-pilgrim/issue1/7.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/the-pilgrim/issue-1/e6736c00f1d467c4/7.jpg",
 			"panels": [
 				{
 					"center": { "x": 3020, "y": 5563 },
@@ -151,7 +151,7 @@
 			}
 		},
 		{
-			"imageUrl": "/the-pilgrim/issue1/8.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/the-pilgrim/issue-1/e6736c00f1d467c4/8.jpg",
 			"panels": [],
 			"pageDimensions": {
 				"w": 6000,

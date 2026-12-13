@@ -119,10 +119,9 @@ export default function CurseOfStrahd() {
 							<article key={issue.number}>
 								<NoScrollLink href={issuePath(issue.number)}>
 									<Image
-										src={issue.cover}
+										{...issue.cover}
 										alt={`Issue ${issue.number} cover, ${issue.title}`}
-										sizes='240px'
-										placeholder='blur'
+										unoptimized
 									/>
 								</NoScrollLink>
 								<div>

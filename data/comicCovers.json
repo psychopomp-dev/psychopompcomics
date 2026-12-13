@@ -1,0 +1,32 @@
+{
+	"comes-an-upsr": {
+		"src": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/covers/f02320290e63afb8/cover-7dd85c0084b8.webp",
+		"width": 768,
+		"height": 960
+	},
+	"curse-of-strahd": {
+		"src": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/covers/16e1aa3d42d4dbd6/cover-7f803cb4467e.webp",
+		"width": 640,
+		"height": 960
+	},
+	"protocol-7": {
+		"src": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/protocol-7/issue-1/covers/de24792688599a34/cover-dae5a73090fb.webp",
+		"width": 768,
+		"height": 1188
+	},
+	"seed-of-cain": {
+		"src": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/covers/de8239567fb283c0/cover-73c029cbe5c6.webp",
+		"width": 768,
+		"height": 1187
+	},
+	"shoebox": {
+		"src": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/shoebox/issue-1/covers/8b1facab865b7579/cover-050833730249.webp",
+		"width": 768,
+		"height": 1166
+	},
+	"the-pilgrim": {
+		"src": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/the-pilgrim/issue-1/covers/c864ec6c160b1496/cover-68523cc7c232.webp",
+		"width": 768,
+		"height": 1187
+	}
+}

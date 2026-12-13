@@ -69,20 +69,10 @@ jobs:
           KEY: ${{ secrets.SSH_KEY }}
           envs: REGISTRY,IMAGE_NAME,IMAGE_NAME_SERVER,GITHUB_SHA
           script: |
-            # export our env variables
-            export APP_ENV=prod IMAGE_NAME=$(echo $IMAGE_NAME) IMAGE_NAME_SERVER=$(echo $IMAGE_NAME_SERVER) REGISTRY=$(echo $REGISTRY) COMMIT=$(echo $GITHUB_SHA | head -c7)
-
-            # Change to our workdir
+            set -eu
+            export APP_ENV=prod COMMIT="${GITHUB_SHA:0:7}"
             cd psychopompcomics
 
-            # Stops containers and removes containers, networks, volumes, and images created by up
-            docker compose -f docker-compose.prod.yml down -v --remove-orphans
-
-            # Lets login to our container registry in order for Docker to pull from the registry url
             doctl registry login --expiry-seconds 600
-
-            #Lets pull our images down
             docker compose -f docker-compose.prod.yml pull
-
-            # Starts the new containers from the new images
-            docker compose -f docker-compose.prod.yml up -d
+            docker compose -f docker-compose.prod.yml up -d --no-build --pull never

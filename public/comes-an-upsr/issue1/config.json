@@ -1,7 +1,7 @@
 {
 	"pages": [
 		{
-			"imageUrl": "/comes-an-upsr/issue1/0.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/0.jpg",
 			"panels": [],
 			"pageDimensions": {
 				"w": 2160,
@@ -9,7 +9,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/1.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/1.jpg",
 			"panels": [],
 			"pageDimensions": {
 				"w": 2160,
@@ -17,7 +17,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/2.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/2.jpg",
 			"panels": [
 				{
 					"center": { "x": 1084, "y": 371 },
@@ -38,7 +38,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/3.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/3.jpg",
 			"panels": [
 				{
 					"center": { "x": 1078, "y": 756 },
@@ -55,7 +55,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/4.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/4.jpg",
 			"panels": [],
 			"pageDimensions": {
 				"w": 2160,
@@ -63,7 +63,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/5.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/5.jpg",
 			"panels": [
 				{
 					"center": { "x": 1078, "y": 639 },
@@ -84,7 +84,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/6.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/6.jpg",
 			"panels": [
 				{
 					"center": { "x": 1085, "y": 581 },
@@ -101,7 +101,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/7.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/7.jpg",
 			"panels": [
 				{
 					"center": { "x": 1078, "y": 711 },
@@ -118,7 +118,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/8.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/8.jpg",
 			"panels": [
 				{
 					"center": { "x": 1078, "y": 723 },
@@ -135,7 +135,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/9.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/9.jpg",
 			"panels": [
 				{
 					"center": { "x": 1078, "y": 687 },
@@ -152,7 +152,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/10.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/10.jpg",
 			"panels": [
 				{
 					"center": { "x": 754, "y": 474 },
@@ -169,7 +169,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/11.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/11.jpg",
 			"panels": [
 				{
 					"center": { "x": 1078, "y": 921 },
@@ -186,7 +186,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/12.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/12.jpg",
 			"panels": [
 				{
 					"center": { "x": 1078, "y": 849 },
@@ -203,7 +203,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/13.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/13.jpg",
 			"panels": [
 				{
 					"center": { "x": 1297, "y": 624 },
@@ -220,7 +220,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/14.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/14.jpg",
 			"panels": [
 				{
 					"center": { "x": 1078, "y": 684 },
@@ -237,7 +237,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/15.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/15.jpg",
 			"panels": [
 				{
 					"center": { "x": 1193, "y": 366 },
@@ -254,7 +254,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/16.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/16.jpg",
 			"panels": [
 				{
 					"center": { "x": 562, "y": 456 },
@@ -275,7 +275,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/17.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/17.jpg",
 			"panels": [],
 			"pageDimensions": {
 				"w": 2160,
@@ -283,7 +283,7 @@
 			}
 		},
 		{
-			"imageUrl": "/comes-an-upsr/issue1/18.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/comes-an-upsr/issue-1/dd23b3ff8b804c08/18.jpg",
 			"panels": [],
 			"pageDimensions": {
 				"w": 2160,

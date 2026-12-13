@@ -4,33 +4,29 @@ const DynamicFooter = dynamic(() => import('../components/Footer'));
 import MotionMain from '../components/styles/MotionMain.styled';
 import { series } from '../data/curseOfStrahd';
 import Image from 'next/image';
-import p7Cover from '../images/comics/protocol-7/issue1/cover.jpg';
-import cAUCover from '../images/comics/comes-an-upsr/issue1/cover.jpg';
-import sOCCover from '../images/comics/seed-of-cain/issue1/cover.jpg';
-import tPCover from '../images/comics/the-pilgrim/issue1/cover.jpg';
-import sBCover from '../images/comics/shoebox/issue1/cover.jpg';
+import comicCovers from '../data/comicCovers.json';
 import StyledSection from '../components/styles/StyledSection.styled';
 import SectionContainer from '../components/styles/SectionContainer.styled';
 import NoScrollLink from '../components/NoScrollLink';
 
 const psychoShorts = [
 	{
-		src: p7Cover,
+		src: comicCovers['protocol-7'],
 		alt: 'Protocol 7',
 		uri: '/comics/protocol-7/issue1',
 	},
 	{
-		src: cAUCover,
+		src: comicCovers['comes-an-upsr'],
 		alt: 'Comes an Upsr',
 		uri: '/comics/comes-an-upsr/issue1',
 	},
 	{
-		src: tPCover,
+		src: comicCovers['the-pilgrim'],
 		alt: 'The Pilgrim',
 		uri: '/comics/the-pilgrim/issue1',
 	},
 	{
-		src: sBCover,
+		src: comicCovers['shoebox'],
 		alt: 'Shoebox',
 		uri: '/comics/shoebox/issue1',
 	},
@@ -39,7 +35,7 @@ const psychoShorts = [
 const comics = [
 	{ src: series.issues[0].cover, alt: series.title, uri: series.path },
 	{
-		src: sOCCover,
+		src: comicCovers['seed-of-cain'],
 		alt: 'Seed Of Cain',
 		uri: '/seed-of-cain',
 	},
@@ -120,10 +116,9 @@ export default function Comics() {
 									<NoScrollLink href={comic.uri}>
 										<ComicGridImgContainer>
 											<Image
-												src={comic.src}
+												{...comic.src}
 												alt={comic.alt}
-												sizes={'20rem'}
-												placeholder='blur'
+												unoptimized
 												style={{ width: '100%', height: 'auto' }}
 											/>
 										</ComicGridImgContainer>
@@ -145,10 +140,9 @@ export default function Comics() {
 									<NoScrollLink href={comic.uri}>
 										<ComicGridImgContainer>
 											<Image
-												src={comic.src}
+												{...comic.src}
 												alt={comic.alt}
-												sizes={'20rem'}
-												placeholder='blur'
+												unoptimized
 												style={{ width: '100%', height: 'auto' }}
 											/>
 										</ComicGridImgContainer>
