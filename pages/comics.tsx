@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import dynamic from 'next/dynamic';
 const DynamicFooter = dynamic(() => import('../components/Footer'));
 import MotionMain from '../components/styles/MotionMain.styled';
-import { useTheme } from 'styled-components';
+import { series } from '../data/curseOfStrahd';
 import Image from 'next/image';
 import p7Cover from '../images/comics/protocol-7/issue1/cover.jpg';
 import cAUCover from '../images/comics/comes-an-upsr/issue1/cover.jpg';
@@ -37,6 +37,7 @@ const psychoShorts = [
 ];
 
 const comics = [
+	{ src: series.issues[0].cover, alt: series.title, uri: series.path },
 	{
 		src: sOCCover,
 		alt: 'Seed Of Cain',
@@ -103,8 +104,6 @@ const ComicGridImgContainer = styled.div`
 `;
 
 export default function Comics() {
-	const theme = useTheme();
-
 	return (
 		<>
 			<MotionMain>

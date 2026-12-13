@@ -1,0 +1,772 @@
+{
+	"pages": [
+		{
+			"imageUrl": "/curse-of-strahd/issue1/0.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 512.0,
+						"y": 168.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 337
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 525.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 377
+					}
+				},
+				{
+					"center": {
+						"x": 258.0,
+						"y": 929.5
+					},
+					"dimensions": {
+						"w": 516,
+						"h": 431
+					}
+				},
+				{
+					"center": {
+						"x": 770.0,
+						"y": 929.5
+					},
+					"dimensions": {
+						"w": 508,
+						"h": 431
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1340.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 391
+					}
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		},
+		{
+			"imageUrl": "/curse-of-strahd/issue1/1.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 222.5,
+						"y": 178.0
+					},
+					"dimensions": {
+						"w": 445,
+						"h": 356
+					}
+				},
+				{
+					"center": {
+						"x": 734.5,
+						"y": 178.0
+					},
+					"dimensions": {
+						"w": 579,
+						"h": 356
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 553.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 395
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 895.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 289
+					}
+				},
+				{
+					"center": {
+						"x": 266.0,
+						"y": 1288.0
+					},
+					"dimensions": {
+						"w": 532,
+						"h": 496
+					}
+				},
+				{
+					"center": {
+						"x": 778.0,
+						"y": 1288.0
+					},
+					"dimensions": {
+						"w": 492,
+						"h": 496
+					}
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		},
+		{
+			"imageUrl": "/curse-of-strahd/issue1/2.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 256.5,
+						"y": 177.5
+					},
+					"dimensions": {
+						"w": 513,
+						"h": 355
+					}
+				},
+				{
+					"center": {
+						"x": 768.5,
+						"y": 177.5
+					},
+					"dimensions": {
+						"w": 511,
+						"h": 355
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 525.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 340
+					}
+				},
+				{
+					"center": {
+						"x": 256.5,
+						"y": 855.5
+					},
+					"dimensions": {
+						"w": 513,
+						"h": 321
+					}
+				},
+				{
+					"center": {
+						"x": 768.5,
+						"y": 855.5
+					},
+					"dimensions": {
+						"w": 511,
+						"h": 321
+					}
+				},
+				{
+					"center": {
+						"x": 139.0,
+						"y": 1276.0
+					},
+					"dimensions": {
+						"w": 278,
+						"h": 520
+					}
+				},
+				{
+					"center": {
+						"x": 651.0,
+						"y": 1276.0
+					},
+					"dimensions": {
+						"w": 746,
+						"h": 520
+					}
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		},
+		{
+			"imageUrl": "/curse-of-strahd/issue1/3.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 257.0,
+						"y": 181.0
+					},
+					"dimensions": {
+						"w": 514,
+						"h": 362
+					}
+				},
+				{
+					"center": {
+						"x": 769.0,
+						"y": 181.0
+					},
+					"dimensions": {
+						"w": 510,
+						"h": 362
+					}
+				},
+				{
+					"center": {
+						"x": 257.0,
+						"y": 538.0
+					},
+					"dimensions": {
+						"w": 514,
+						"h": 352
+					}
+				},
+				{
+					"center": {
+						"x": 769.0,
+						"y": 538.0
+					},
+					"dimensions": {
+						"w": 510,
+						"h": 352
+					}
+				},
+				{
+					"center": {
+						"x": 257.0,
+						"y": 873.0
+					},
+					"dimensions": {
+						"w": 514,
+						"h": 318
+					}
+				},
+				{
+					"center": {
+						"x": 769.0,
+						"y": 873.0
+					},
+					"dimensions": {
+						"w": 510,
+						"h": 318
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1284.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 504
+					}
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		},
+		{
+			"imageUrl": "/curse-of-strahd/issue1/4.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 512.0,
+						"y": 177.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 355
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 405.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 101
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 796.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 680
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1336.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 400
+					}
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		},
+		{
+			"imageUrl": "/curse-of-strahd/issue1/5.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 512.0,
+						"y": 187.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 374
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 559.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 371
+					}
+				},
+				{
+					"center": {
+						"x": 240.0,
+						"y": 928.0
+					},
+					"dimensions": {
+						"w": 480,
+						"h": 366
+					}
+				},
+				{
+					"center": {
+						"x": 752.0,
+						"y": 928.0
+					},
+					"dimensions": {
+						"w": 544,
+						"h": 366
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1323.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 425
+					}
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		},
+		{
+			"imageUrl": "/curse-of-strahd/issue1/6.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 256.5,
+						"y": 228.0
+					},
+					"dimensions": {
+						"w": 513,
+						"h": 456
+					}
+				},
+				{
+					"center": {
+						"x": 768.5,
+						"y": 228.0
+					},
+					"dimensions": {
+						"w": 511,
+						"h": 456
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 534.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 157
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 906.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 586
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1367.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 337
+					}
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		},
+		{
+			"imageUrl": "/curse-of-strahd/issue1/7.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 512.0,
+						"y": 225.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 450
+					}
+				},
+				{
+					"center": {
+						"x": 235.5,
+						"y": 642.0
+					},
+					"dimensions": {
+						"w": 471,
+						"h": 384
+					}
+				},
+				{
+					"center": {
+						"x": 747.5,
+						"y": 642.0
+					},
+					"dimensions": {
+						"w": 553,
+						"h": 384
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1026.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 385
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1377.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 317
+					}
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		},
+		{
+			"imageUrl": "/curse-of-strahd/issue1/8.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 256.0,
+						"y": 150.0
+					},
+					"dimensions": {
+						"w": 512,
+						"h": 300
+					}
+				},
+				{
+					"center": {
+						"x": 768.0,
+						"y": 150.0
+					},
+					"dimensions": {
+						"w": 512,
+						"h": 300
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 457.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 315
+					}
+				},
+				{
+					"center": {
+						"x": 256.0,
+						"y": 765.0
+					},
+					"dimensions": {
+						"w": 512,
+						"h": 300
+					}
+				},
+				{
+					"center": {
+						"x": 768.0,
+						"y": 765.0
+					},
+					"dimensions": {
+						"w": 512,
+						"h": 300
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1101.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 373
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1412.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 248
+					}
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		},
+		{
+			"imageUrl": "/curse-of-strahd/issue1/9.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 512.0,
+						"y": 163.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 327
+					}
+				},
+				{
+					"center": {
+						"x": 256.5,
+						"y": 485.5
+					},
+					"dimensions": {
+						"w": 513,
+						"h": 317
+					}
+				},
+				{
+					"center": {
+						"x": 768.5,
+						"y": 485.5
+					},
+					"dimensions": {
+						"w": 511,
+						"h": 317
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 941.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 594
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1387.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 298
+					}
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		},
+		{
+			"imageUrl": "/curse-of-strahd/issue1/10.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 512.0,
+						"y": 162.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 325
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 493.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 336
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 815.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 309
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1106.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 272
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1389.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 294
+					}
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		},
+		{
+			"imageUrl": "/curse-of-strahd/issue1/11.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 512.0,
+						"y": 174.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 349
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 494.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 290
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 801.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 324
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1168.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 410
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1454.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 163
+					}
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		}
+	]
+}
