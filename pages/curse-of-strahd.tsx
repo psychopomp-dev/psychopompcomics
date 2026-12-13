@@ -136,8 +136,12 @@ export default function CurseOfStrahd() {
 							</article>
 						))}
 						<p>
-							This unofficial fan comic follows our Dungeons &amp; Dragons
-							campaign. It is not approved or endorsed by Wizards of the Coast.
+							This unofficial fan comic follows our party’s playthrough of{' '}
+							<em>Curse of Strahd</em>. We share it under the{' '}
+							<a href='https://company.wizards.com/en/legal/fancontentpolicy'>
+								Fan Content Policy
+							</a>
+							. Wizards of the Coast has not approved or endorsed it.
 							Portions of the material are property of Wizards of the Coast. ©
 							Wizards of the Coast LLC.{' '}
 							<NoScrollLink href='/comics'>All comics</NoScrollLink>
