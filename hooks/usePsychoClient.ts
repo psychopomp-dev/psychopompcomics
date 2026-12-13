@@ -43,7 +43,7 @@ function shouldAllowSlidePrev(
 	pages: Page[],
 	panelIndexRefs: number[]
 ): boolean {
-	if (swiper.realIndex > 0 && swiper.realIndex < pages.length - 1) {
+	if (swiper.realIndex > 0 && swiper.realIndex < pages.length) {
 		return !pages[swiper.realIndex].hasPrevPanel(
 			panelIndexRefs[swiper.realIndex]
 		);

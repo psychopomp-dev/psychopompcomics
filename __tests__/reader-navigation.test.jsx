@@ -32,6 +32,32 @@ it('navigates the first and last page panels with the keyboard', () => {
 	expect(onSlideChange).toHaveBeenLastCalledWith(0, -1);
 });
 
+it('steps back through the final page before going to the preceding page', () => {
+	const config = { pages: [minimalConfig.pages[0], minimalConfig.pages[0]] };
+	const onSlideChange = jest.fn();
+	const swiper = {
+		activeIndex: 1,
+		realIndex: 1,
+		slides: [{}, {}],
+		isBeginning: false,
+		isEnd: true,
+		allowSlideNext: true,
+		allowSlidePrev: true,
+		slidePrev: jest.fn(),
+	};
+
+	function Reader() {
+		const client = usePsychoClient(config, false, onSlideChange, 1, 0);
+		client.swiperRef.current = swiper;
+		client.psychoClient.book.pages[1].goToPanel = (_from, to) => to;
+		return null;
+	}
+
+	render(<Reader />);
+	fireEvent.keyDown(window, { key: 'ArrowLeft' });
+	expect(onSlideChange).toHaveBeenLastCalledWith(1, -1);
+});
+
 it('allows navigation when the host does not provide a change callback', () => {
 	const swiper = {
 		activeIndex: 0,
