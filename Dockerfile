@@ -16,16 +16,12 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/package.json /app/pnpm-lock.yaml ./
 COPY . .
-# Production prune must leave sharp install scripts runnable so next/image
-# can load the linuxmusl native binary. Explicit platform flags keep
-# cross-builds (e.g. arm64 host → amd64) correct.
 ENV CI=true
 ENV HUSKY=0
-RUN pnpm build \
+RUN --mount=type=cache,target=/app/.next/cache pnpm build \
 	&& pnpm pkg delete scripts.prepare \
 	&& pnpm prune --prod \
-	&& pnpm add sharp@0.35.6 --config.platform=linux --config.arch=x64 --config.libc=musl --save-prod --ignore-scripts \
-	&& pnpm rebuild sharp
+	&& node -e "require('sharp')"
 
 # Production image, copy all the files and run next
 FROM node:24-alpine AS runner
