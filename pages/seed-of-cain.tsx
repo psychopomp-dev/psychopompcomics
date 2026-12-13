@@ -13,6 +13,27 @@ import SectionContainer from '../components/styles/SectionContainer.styled';
 import { TwoUp, TwoUpContainer } from '../components/styles/TwoUp.styled';
 import { m } from 'framer-motion';
 import { FadeInLeft } from '../components/themes/MotionVariants';
+import NoScrollLink from '../components/NoScrollLink';
+
+const ReadIssueLink = styled(NoScrollLink)`
+	display: inline-block;
+	margin: var(--space-lg) 0;
+	padding: var(--space-md) var(--space-lg);
+	background: var(--brand);
+	color: var(--text-on-brand);
+	font-size: 1.15em;
+	font-weight: 700;
+	text-decoration: none;
+
+	&:hover {
+		filter: brightness(1.08);
+	}
+
+	&:focus-visible {
+		outline: 3px solid currentColor;
+		outline-offset: 3px;
+	}
+`;
 
 const IntelContainer = styled.div`
 	width: 100%;
@@ -39,6 +60,13 @@ export default function Comics() {
 						placeholder='blur'
 					/>
 				</CainIsComingHeader>
+				<StyledSection>
+					<SectionContainer>
+						<ReadIssueLink href='/comics/seed-of-cain/issue1'>
+							Read issue 1 →
+						</ReadIssueLink>
+					</SectionContainer>
+				</StyledSection>
 				<StyledSection>
 					<SectionContainer>
 						<TwoUpContainer>
