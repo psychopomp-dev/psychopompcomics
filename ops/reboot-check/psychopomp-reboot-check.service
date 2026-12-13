@@ -1,0 +1,13 @@
+[Unit]
+Description=Publish Psychopomp's Ubuntu reboot requirement
+
+[Service]
+Type=oneshot
+StateDirectory=psychopomp-reboot-check
+StateDirectoryMode=0755
+LoadCredential=reboot-token:/etc/psychopomp/reboot-check-token
+ExecStart=/usr/local/libexec/psychopomp-reboot-check ${CREDENTIALS_DIRECTORY}/reboot-token /run/reboot-required ${STATE_DIRECTORY}
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
