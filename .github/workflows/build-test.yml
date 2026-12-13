@@ -25,14 +25,27 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
 
       - name: pnpm install
         run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
 
       - name: Jest Test
         run: pnpm test-ci
 
       - name: Production build
         run: pnpm build
+
+  production-image-smoke:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Smoke test production image
+        run: bash scripts/smoke-prod-image.sh

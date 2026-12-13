@@ -1,4 +1,4 @@
-import React, { createRef, useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { usePsychoClient } from '../../hooks/usePsychoClient';
 import { Swiper as SwiperElement, SwiperSlide } from 'swiper/react';
 import Swiper from 'swiper';
@@ -74,10 +74,10 @@ export const PsychoReader = ({
 	initialPanel: initialPanelProp = -1,
 	...swiperProps
 }: PsychoReaderProps) => {
-	const { initialSlide, initialPanel } = useRef({
+	const [{ initialSlide, initialPanel }] = useState(() => ({
 		initialSlide: initialSlideProp,
 		initialPanel: initialPanelProp,
-	}).current;
+	}));
 	const {
 		canvasRefs,
 		psychoClient,
@@ -117,8 +117,7 @@ export const PsychoReader = ({
 	let enableFullscreen = false;
 	let CustomFullscreenButton: React.ElementType = FullscreenButton;
 	let customHandleFullscreen:
-		| ((containerRef: React.RefObject<any>) => void)
-		| null = null;
+		((containerRef: React.RefObject<any>) => void) | null = null;
 
 	if (typeof fullscreen === 'boolean') {
 		enableFullscreen = fullscreen;
@@ -167,10 +166,6 @@ export const PsychoReader = ({
 				{!!psychoClient.book &&
 					psychoClient.book.pages.map((page: Page, index: number) => {
 						debug && console.log(`page.displayImage ${page.displayImage}`);
-						let ref =
-							canvasRefs.current[index] || createRef<HTMLCanvasElement>();
-						canvasRefs.current[index] = ref;
-						page.ref = ref;
 						return (
 							<SwiperSlide key={page.imageUrl}>
 								<Canvas
@@ -179,7 +174,7 @@ export const PsychoReader = ({
 									height={page.pageDimensions.height}
 									objectPosition='contain'
 									page={page}
-									canvasRef={ref}
+									canvasRef={canvasRefs[index]}
 									initialPanel={index === initialSlide ? initialPanel : -1}
 								/>
 							</SwiperSlide>

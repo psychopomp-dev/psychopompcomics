@@ -1,9 +1,6 @@
 const shouldAnalyzeBundles = process.env.ANALYZE === 'true';
 
 let nextConfig = {
-	typescript: {
-		ignoreBuildErrors: true,
-	},
 	images: {
 		remotePatterns: [
 			{

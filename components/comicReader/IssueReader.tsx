@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
 import { useRouter } from 'next/router';
 import PsychoReader, {
@@ -67,6 +67,7 @@ const CustomStyledSwiper = styled(StyledSwiperElement)`
 	.swiper-button-prev,
 	.swiper-button-next {
 		&::after {
+			font-size: var(--swiper-navigation-size);
 			color: var(--brand);
 			top: 50%;
 			position: absolute;
@@ -133,9 +134,9 @@ export default function IssueReader({
 	hasFooter?: boolean;
 }) {
 	const router = useRouter();
-	const initialQuery = useRef(router.query);
-	const page = Number(initialQuery.current.page);
-	const panel = Number(initialQuery.current.panel);
+	const [initialQuery] = useState(() => router.query);
+	const page = Number(initialQuery.page);
+	const panel = Number(initialQuery.panel);
 	const initialSlide =
 		Number.isInteger(page) && psychoReaderConfig.pages[page] ? page : 0;
 	const initialPanel =

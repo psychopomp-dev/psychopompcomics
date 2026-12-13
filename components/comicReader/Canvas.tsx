@@ -61,13 +61,23 @@ export const Canvas = (props: CanvasProps) => {
 		...other
 	} = props;
 
-	const [isLoading, setIsLoading] = useState(true);
-	const [showOverlay, setShowOverlay] = useState(true);
+	const [loaded, setLoaded] = useState<{
+		canvasRef: typeof canvasRef;
+		page: Page;
+		src: string;
+		initialPanel: number | undefined;
+	} | null>(null);
+	const [hiddenOverlay, setHiddenOverlay] = useState<typeof loaded>(null);
+	const isLoading =
+		!loaded ||
+		loaded.canvasRef !== canvasRef ||
+		loaded.page !== page ||
+		loaded.src !== src ||
+		loaded.initialPanel !== initialPanel;
+	const showOverlay = isLoading || hiddenOverlay !== loaded;
 
 	useEffect(() => {
 		let cancelled = false;
-		setIsLoading(true);
-		setShowOverlay(true);
 
 		const current: HTMLCanvasElement | null = canvasRef?.current;
 		const panelIndex =
@@ -82,7 +92,7 @@ export const Canvas = (props: CanvasProps) => {
 				console.error('Failed to draw comic page:', error);
 			} finally {
 				if (!cancelled) {
-					setIsLoading(false);
+					setLoaded({ canvasRef, page, src, initialPanel });
 				}
 			}
 		})();
@@ -99,10 +109,10 @@ export const Canvas = (props: CanvasProps) => {
 
 	useEffect(() => {
 		if (!isLoading) {
-			const timer = setTimeout(() => setShowOverlay(false), 300);
+			const timer = setTimeout(() => setHiddenOverlay(loaded), 300);
 			return () => clearTimeout(timer);
 		}
-	}, [isLoading]);
+	}, [isLoading, loaded]);
 
 	function handleOnClick(event: MouseEvent<HTMLCanvasElement>) {
 		const rect = canvasRef.current?.getBoundingClientRect();

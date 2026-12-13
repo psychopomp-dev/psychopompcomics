@@ -97,6 +97,7 @@ const CustomStyledSwiper = styled(StyledSwiperElement)`
 	.swiper-button-prev,
 	.swiper-button-next {
 		&::after {
+			font-size: var(--swiper-navigation-size);
 			color: var(--brand);
 			top: 50%;
 			position: absolute;

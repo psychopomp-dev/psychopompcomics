@@ -17,23 +17,24 @@ docker build --platform "$PLATFORM" -t "$IMAGE_NAME" .
 
 docker run -d --name "$CONTAINER_NAME" -p "${PORT}:3000" "$IMAGE_NAME"
 
+HOMEPAGE_HTML=''
 for _ in $(seq 1 90); do
-	if curl -sf "http://127.0.0.1:${PORT}/" >/dev/null; then
+	if docker exec "$CONTAINER_NAME" sh -c 'test "$(readlink /proc/1/exe)" = "$(command -v node)"' &&
+		HOMEPAGE_HTML="$(curl -sf "http://127.0.0.1:${PORT}/")" && [ -n "$HOMEPAGE_HTML" ]; then
 		break
 	fi
 	sleep 1
 done
 
-if ! curl -sf "http://127.0.0.1:${PORT}/" >/dev/null; then
+if [ -z "$HOMEPAGE_HTML" ]; then
 	echo "Homepage did not become ready" >&2
 	exit 1
 fi
 
-HOMEPAGE_HTML="$(curl -sf "http://127.0.0.1:${PORT}/")"
 IMAGE_PATH="$(
 	printf '%s' "$HOMEPAGE_HTML" |
-		rg -o 'src="/_next/image[^"]+"' |
-		head -1 |
+		grep -o 'src="/_next/image[^"]*"' |
+		sed -n '1p' |
 		sed 's/^src="//;s/"$//;s/&amp;/\&/g'
 )"
 

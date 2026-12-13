@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-const TwoUpContainer = styled.div`
+const TwoUpContainer = styled.div<{ $reverseOnCollapse?: boolean; $divided?: boolean }>`
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
@@ -19,7 +19,7 @@ const TwoUpContainer = styled.div`
 	}
 `;
 
-const TwoUp = styled.article`
+const TwoUp = styled.article<{ $twoUpWidth?: string }>`
 	width: ${({ $twoUpWidth }) => ($twoUpWidth ? `${$twoUpWidth}` : '50%')};
 	padding-left: var(--space-xl);
 	padding-right: var(--space-xl);

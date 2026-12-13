@@ -17,12 +17,20 @@ import { Canvas } from '../components/comicReader/Canvas';
 import { Client } from '../components/comicReader/PsychoClient';
 import minimalConfig from './fixtures/minimal-reader-config.json';
 import { drawCanvas } from '../utils/CanvasHelper';
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import '../__mocks__/intersection-observer';
 
 describe('Canvas', () => {
 	beforeEach(() => {
 		jest.mocked(drawCanvas).mockReset();
+		jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+			clearRect: jest.fn(),
+		});
+	});
+
+	afterEach(() => {
+		cleanup();
+		jest.restoreAllMocks();
 	});
 
 	it('shows the looping logo overlay until the page image is drawn', async () => {
