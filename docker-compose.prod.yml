@@ -1,5 +1,3 @@
-version: '3'
-
 services:
   psychopompcomics:
     image: ${REGISTRY}${IMAGE_NAME}:${COMMIT}
