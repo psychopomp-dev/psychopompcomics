@@ -30,6 +30,7 @@ services:
       - 443:443
     volumes:
       - /etc/letsencrypt:/etc/letsencrypt
+      - /var/lib/psychopomp-reboot-check:/var/lib/psychopomp-reboot-check:ro
     networks:
       - app-network
 
