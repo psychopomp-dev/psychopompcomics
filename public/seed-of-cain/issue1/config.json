@@ -1,15 +1,15 @@
 {
   "pages": [
     {
-      "imageUrl": "seed-of-cain/issue1/0.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/0.jpg",
       "panels": [],
       "pageDimensions": {
-        "w": 2700,
-        "h": 3600
+        "w": 1989,
+        "h": 3221
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/1.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/1.jpg",
       "panels": [
         {
           "center": {
@@ -83,16 +83,16 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/2.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/2.jpg",
       "panels": [
         {
           "center": {
             "x": 994.5,
-            "y": 525
+            "y": 530.25
           },
           "dimensions": {
             "w": 1989,
-            "h": 1071
+            "h": 1060.5
           },
           "shape": "Rectangle",
           "transitionIn": "slide",
@@ -131,7 +131,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/3.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/3.jpg",
       "panels": [
         {
           "center": {
@@ -192,7 +192,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/4.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/4.jpg",
       "panels": [
         {
           "center": {
@@ -279,7 +279,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/5.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/5.jpg",
       "panels": [
         {
           "center": {
@@ -353,7 +353,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/6.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/6.jpg",
       "panels": [
         {
           "center": {
@@ -427,7 +427,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/7.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/7.jpg",
       "panels": [
         {
           "center": {
@@ -471,11 +471,11 @@
         {
           "center": {
             "x": 994.5,
-            "y": 2488.5
+            "y": 2483.5
           },
           "dimensions": {
             "w": 1989,
-            "h": 1485
+            "h": 1475
           },
           "shape": "Rectangle",
           "transitionIn": "slide",
@@ -488,7 +488,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/8.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/8.jpg",
       "panels": [
         {
           "center": {
@@ -588,7 +588,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/9.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/9.jpg",
       "panels": [
         {
           "center": {
@@ -670,12 +670,12 @@
         }
       ],
       "pageDimensions": {
-        "w": 1989,
+        "w": 1988,
         "h": 3221
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/10.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/10.jpg",
       "panels": [
         {
           "center": {
@@ -745,11 +745,11 @@
         {
           "center": {
             "x": 682,
-            "y": 2590
+            "y": 2589.75
           },
           "dimensions": {
             "w": 1191,
-            "h": 1263
+            "h": 1262.5
           },
           "shape": "Rectangle",
           "transitionIn": "slide",
@@ -775,15 +775,15 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/11.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/11.jpg",
       "panels": [
         {
           "center": {
-            "x": 999,
+            "x": 996.75,
             "y": 485
           },
           "dimensions": {
-            "w": 1989,
+            "w": 1984.5,
             "h": 954
           },
           "shape": "Rectangle",
@@ -849,7 +849,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/12.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/12.jpg",
       "panels": [
         {
           "center": {
@@ -924,7 +924,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/13.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/13.jpg",
       "panels": [
         {
             "center": {
@@ -954,11 +954,11 @@
         },
         {
             "center": {
-                "x": 992,
+                "x": 993.25,
                 "y": 1616
             },
             "dimensions": {
-                "w": 1989,
+                "w": 1986.5,
                 "h": 1155
             },
             "shape": "Rectangle",
@@ -985,7 +985,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/14.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/14.jpg",
       "panels": [
         {
             "center": {
@@ -1002,11 +1002,11 @@
         },
         {
             "center": {
-                "x": 995,
+                "x": 994.75,
                 "y": 747
             },
             "dimensions": {
-                "w": 1989,
+                "w": 1988.5,
                 "h": 1492
             },
             "shape": "Rectangle",
@@ -1059,7 +1059,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/15.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/15.jpg",
       "panels": [
         {
             "center": {
@@ -1102,11 +1102,11 @@
         },
         {
             "center": {
-                "x": 1623,
+                "x": 1622.5,
                 "y": 1335
             },
             "dimensions": {
-                "w": 734,
+                "w": 733,
                 "h": 669
             },
             "shape": "Rectangle",
@@ -1146,7 +1146,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/16.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/16.jpg",
       "panels": [
         {
             "center": {
@@ -1202,11 +1202,11 @@
         },
         {
             "center": {
-                "x": 990,
+                "x": 992.25,
                 "y": 1320
             },
             "dimensions": {
-                "w": 1989,
+                "w": 1984.5,
                 "h": 1515
             },
             "shape": "Rectangle",
@@ -1246,7 +1246,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/17.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/17.jpg",
       "panels": [
         {
             "center": {
@@ -1307,7 +1307,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/18.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/18.jpg",
       "panels": [
         {
             "center": {
@@ -1381,7 +1381,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/19.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/19.jpg",
       "panels": [
         {
             "center": {
@@ -1481,7 +1481,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/20.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/20.jpg",
       "panels": [
         {
             "center": {
@@ -1568,7 +1568,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/21.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/21.jpg",
       "panels": [
         {
             "center": {
@@ -1655,7 +1655,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/22.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/22.jpg",
       "panels": [
         {
             "center": {
@@ -1742,7 +1742,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/23.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/23.jpg",
       "panels": [
         {
             "center": {
@@ -1829,7 +1829,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/24.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/24.jpg",
       "panels": [
         {
             "center": {
@@ -1885,11 +1885,11 @@
         },
         {
             "center": {
-                "x": 1323,
+                "x": 1322.25,
                 "y": 2540
             },
             "dimensions": {
-                "w": 1335,
+                "w": 1333.5,
                 "h": 1189
             },
             "shape": "Rectangle",
@@ -1903,7 +1903,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/25.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/25.jpg",
       "panels": [
         {
             "center": {
@@ -1933,11 +1933,11 @@
         },
         {
             "center": {
-                "x": 993,
+                "x": 993.75,
                 "y": 1505
             },
             "dimensions": {
-                "w": 1989,
+                "w": 1987.5,
                 "h": 1810
             },
             "shape": "Rectangle",
@@ -1964,7 +1964,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/26.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/26.jpg",
       "panels": [
         {
             "center": {
@@ -2051,7 +2051,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/27.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/27.jpg",
       "panels": [
         {
             "center": {
@@ -2125,15 +2125,15 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/28.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/28.jpg",
       "panels": [
         {
             "center": {
-                "x": 993,
+                "x": 993.75,
                 "y": 641
             },
             "dimensions": {
-                "w": 1989,
+                "w": 1987.5,
                 "h": 1272
             },
             "shape": "Rectangle",
@@ -2181,11 +2181,11 @@
         },
         {
             "center": {
-                "x": 996,
+                "x": 995.25,
                 "y": 2786
             },
             "dimensions": {
-                "w": 1989,
+                "w": 1987.5,
                 "h": 688
             },
             "shape": "Rectangle",
@@ -2199,7 +2199,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/29.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/29.jpg",
       "panels": [
         {
             "center": {
@@ -2242,11 +2242,11 @@
         },
         {
             "center": {
-                "x": 993,
+                "x": 993.75,
                 "y": 2891
             },
             "dimensions": {
-                "w": 1989,
+                "w": 1987.5,
                 "h": 660
             },
             "shape": "Rectangle",
@@ -2260,7 +2260,7 @@
       }
     },
     {
-      "imageUrl": "seed-of-cain/issue1/30.jpg",
+      "imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/seed-of-cain/issue-1/bb9697fb6f0d8a7b/30.jpg",
       "panels": [
         {
             "center": {
@@ -2303,12 +2303,12 @@
         },
         {
             "center": {
-                "x": 992,
-                "y": 1932
+                "x": 993.25,
+                "y": 1931.75
             },
             "dimensions": {
-                "w": 1989,
-                "h": 2579
+                "w": 1986.5,
+                "h": 2578.5
             },
             "shape": "Rectangle",
             "transitionIn": "slide",
