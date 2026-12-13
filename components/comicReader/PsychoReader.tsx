@@ -2,7 +2,7 @@ import React, { createRef, useRef } from 'react';
 import { usePsychoClient } from '../../hooks/usePsychoClient';
 import { Swiper as SwiperElement, SwiperSlide } from 'swiper/react';
 import Swiper from 'swiper';
-import { Navigation, Pagination, A11y, Keyboard } from 'swiper/modules';
+import { Pagination, A11y } from 'swiper/modules';
 import Page from './Page';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -28,6 +28,12 @@ const StyledSwiperContainer = styled.div`
 const StyledSwiperElement = styled(SwiperElement)`
 	width: 100%;
 	height: 100%;
+
+	.swiper-button-prev,
+	.swiper-button-next {
+		border: 0;
+		background: transparent;
+	}
 `;
 
 interface FullscreenOptions {
@@ -64,10 +70,14 @@ export const PsychoReader = ({
 	CustomSwiperContainer = StyledSwiperContainer,
 	CustomSwiperElement = StyledSwiperElement,
 	fullscreen = false,
-	initialSlide = 0,
-	initialPanel = -1,
+	initialSlide: initialSlideProp = 0,
+	initialPanel: initialPanelProp = -1,
 	...swiperProps
 }: PsychoReaderProps) => {
+	const { initialSlide, initialPanel } = useRef({
+		initialSlide: initialSlideProp,
+		initialPanel: initialPanelProp,
+	}).current;
 	const {
 		canvasRefs,
 		psychoClient,
@@ -122,27 +132,12 @@ export const PsychoReader = ({
 		<CustomSwiperContainer ref={swiperContainerRef}>
 			<CustomSwiperElement
 				allowTouchMove={true}
-				modules={[Navigation, Pagination, A11y]}
-				navigation={true}
+				modules={[Pagination, A11y]}
 				pagination={{
 					type: 'fraction',
 				}}
 				onSwiper={(swiper: Swiper) => {
 					swiperRef.current = swiper;
-				}}
-				onNavigationNext={(swiper: Swiper) => {
-					debug && console.log(`**********onNavigationNext**********`);
-					navigateToPanel(swiper, psychoClient, 'next');
-					if (onNavigationNext) {
-						onNavigationNext(swiper, psychoClient);
-					}
-				}}
-				onNavigationPrev={(swiper: Swiper) => {
-					debug && console.log(`**********onNavigationPrev**********`);
-					navigateToPanel(swiper, psychoClient, 'prev');
-					if (onNavigationPrev) {
-						onNavigationPrev(swiper, psychoClient);
-					}
 				}}
 				onSlideChangeTransitionEnd={(swiper: Swiper) => {
 					debug && console.log(`onSlideChangeTransitionEnd`);
@@ -190,7 +185,30 @@ export const PsychoReader = ({
 							</SwiperSlide>
 						);
 					})}
-				{/* <SwiperSlide /> */}
+				<button
+					type='button'
+					className='swiper-button-prev'
+					aria-label='Previous panel'
+					onClick={() => {
+						const swiper = swiperRef.current;
+						if (!swiper) return;
+						swiper.slidePrev();
+						navigateToPanel(swiper, psychoClient, 'prev');
+						onNavigationPrev?.(swiper, psychoClient);
+					}}
+				/>
+				<button
+					type='button'
+					className='swiper-button-next'
+					aria-label='Next panel'
+					onClick={() => {
+						const swiper = swiperRef.current;
+						if (!swiper) return;
+						swiper.slideNext();
+						navigateToPanel(swiper, psychoClient, 'next');
+						onNavigationNext?.(swiper, psychoClient);
+					}}
+				/>
 				{enableFullscreen && (
 					<FullScreenToggle
 						ButtonComponent={CustomFullscreenButton}
