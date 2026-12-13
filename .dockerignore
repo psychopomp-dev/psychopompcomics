@@ -6,3 +6,16 @@ Dockerfile
 docker-compose.yml
 node_modules/         # Installed inside container
 nginx/
+
+public/comes-an-upsr/issue1/*.jpg
+public/curse-of-strahd/issue1/*.jpg
+public/protocol-7/issue1/*.jpg
+public/seed-of-cain/issue1/*.jpg
+public/shoebox/issue1/*.jpg
+public/the-pilgrim/issue1/*.jpg
+images/comics/comes-an-upsr/issue1/cover.jpg
+images/comics/curse-of-strahd/issue1/cover.jpg
+images/comics/protocol-7/issue1/cover.jpg
+images/comics/seed-of-cain/issue1/cover.jpg
+images/comics/shoebox/issue1/cover.jpg
+images/comics/the-pilgrim/issue1/cover.jpg

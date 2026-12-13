@@ -64,9 +64,19 @@ it.each(series.issues)(
 				5, 6, 7, 7, 4, 5, 5, 5, 7, 5, 5, 5,
 			]);
 		for (const [i, page] of book.pages.entries()) {
-			expect(page.imageUrl).toBe(`/curse-of-strahd/issue${number}/${i}.jpg`);
+			const image = new URL(page.imageUrl);
+		expect(image.origin).toBe(
+			'https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com'
+		);
+		expect(image.pathname.split('/').slice(0, 4)).toEqual([
+			'',
+			'comics',
+			'curse-of-strahd',
+			`issue-${number}`,
+		]);
+		expect(image.pathname.endsWith(`/${i}.jpg`)).toBe(true);
 			const { width, height, format } = await sharp(
-				'public' + page.imageUrl
+				`public/curse-of-strahd/issue${number}/${i}.jpg`
 			).metadata();
 			expect(format).toBe('jpeg');
 			expect(page.pageDimensions).toEqual({ width, height });

@@ -1,4 +1,4 @@
-import firstCover from '../images/comics/curse-of-strahd/issue1/cover.jpg';
+import comicCovers from './comicCovers.json';
 
 export const series = {
 	title: 'The Mists Remember',
@@ -7,7 +7,7 @@ export const series = {
 		{
 			number: 1,
 			title: 'Five Hours Left',
-			cover: firstCover,
+			cover: comicCovers['curse-of-strahd'],
 			summary:
 				'Every room in Daggerford is taken. Six travelers settle for a dry hayloft. Then the mist rolls in, and a gust of wind carries Ru’s scarf all the way to a stranger’s door.',
 		},
