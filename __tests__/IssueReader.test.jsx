@@ -13,18 +13,20 @@ jest.mock('../components/comicReader/PsychoReader', () => {
 	const Container = React.forwardRef(({ children }, ref) => (
 		<div ref={ref}>{children}</div>
 	));
+	Container.displayName = 'Container';
+	const MockReader = ({ initialSlide, initialPanel, onSlideChange }) => (
+		<button
+			data-testid='reader'
+			data-page={initialSlide}
+			data-panel={initialPanel}
+			onClick={() => onSlideChange(0, 0)}
+		>
+			Next panel
+		</button>
+	);
 	return {
 		__esModule: true,
-		default: ({ initialSlide, initialPanel, onSlideChange }) => (
-			<button
-				data-testid='reader'
-				data-page={initialSlide}
-				data-panel={initialPanel}
-				onClick={() => onSlideChange(0, 0)}
-			>
-				Next panel
-			</button>
-		),
+		default: MockReader,
 		FullscreenButton: () => null,
 		StyledSwiperContainer: Container,
 		StyledSwiperElement: Container,

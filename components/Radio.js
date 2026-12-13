@@ -1,11 +1,9 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import Image from 'next/image';
 import radioImg from '../images/radio/radio.png';
 import radioOnImg from '../images/radio/radio_on.png';
 import radioKnobImg from '../images/radio/radio_knob.png';
 import radioKnobOnImg from '../images/radio/radio_knob_on.png';
-import { useMousePosition } from '../hooks/useMousePosition';
-import { useRotation } from '../hooks/useRotation';
 import {
 	StyledRadioBody,
 	FreqIndicator,
@@ -29,65 +27,33 @@ const getDegreeChange = function (previous, current) {
 	return degreeChange;
 };
 
-const RadioBody = function (props) {
+const RadioBody = function ({ powerOn, ...props }) {
 	return (
 		<StyledRadioBody
 			{...props}
-			className={props.powerOn ? 'power-on' : 'power-off'}
+			className={powerOn ? 'power-on' : 'power-off'}
 		/>
 	);
 };
 
-const DialContainer = function (props) {
-	const rotation = useRotation({ ...props });
-	const parentSetPreviousRotation = props.parentSetPreviousRotation;
-	useEffect(() => {
-		console.log(
-			`DG: ${props.dialDegrees}, min: ${props.dialMin}, max: ${props.dialMax}`
-		);
-		parentSetPreviousRotation(rotation);
-	}, [
-		parentSetPreviousRotation,
-		props.DialMin,
-		props.dialDegrees,
-		props.dialMax,
-		props.dialMin,
-		rotation,
-	]);
-
+const DialContainer = function ({ innerRef, dialDegrees, ...props }) {
 	return (
 		<StyledDialContainer
 			id='radio__dial'
-			style={{ transform: `rotate(${props.dialDegrees}deg)` }}
-			ref={props.innerRef}
+			style={{ transform: `rotate(${dialDegrees}deg)` }}
+			ref={innerRef}
 			{...props}
 		/>
 	);
 };
 
 export default function Radio({ sizes }) {
-	/* Dial controls */
-	const mousePosition = useMousePosition();
-	const [mouseDown, setMouseDown] = useState(false);
-	const [handleStop, setHandleStop] = useState(false);
-	const [rotationActive, setRotationActive] = useState(false);
-	const [startAngle, setStartAngle] = useState(0);
-	const [totalAngle, setTotalAngle] = useState(0);
-	const [currentRotation, setCurrentRotation] = useState(0);
-	const [previousRotation, setPreviousRotation] = useState(0);
+	const divEl = useRef();
+	const dragAngle = useRef(null);
+	const dialDegreesRef = useRef(0);
 	const [dialDegrees, setDialDegrees] = useState(0);
 	const dialMin = -720;
 	const dialMax = 720;
-	const setCurrentRotationWrapper = useCallback(
-		(val) => {
-			setCurrentRotation(val);
-		},
-		[setCurrentRotation]
-	);
-	const divEl = useRef();
-	const [dialCenterX, setDialCenterX] = useState();
-	const [dialCenterY, setDialCenterY] = useState();
-	const R2D = 180 / Math.PI;
 	/* Frequency controls */
 	const [freq, setFreq] = useState(1120);
 	const [currentAudio, setCurrentAudio] = useState();
@@ -105,6 +71,7 @@ export default function Radio({ sizes }) {
 					normalizeFromTo(freq, freqMax, freqMin, dialMax, dialMin)
 				);
 				console.log(`updating dial to ${rotation}`);
+				dialDegreesRef.current = rotation;
 				setDialDegrees(rotation);
 			}
 			const selectedAudio = document.getElementById(freq + 'am');
@@ -139,61 +106,41 @@ export default function Radio({ sizes }) {
 		return toMin + fromPercent * (toMax - toMin);
 	}
 
-	useEffect(() => {
-		function handleDialChange(degrees) {
-			const newFreq = normalizeFromTo(
-				degrees,
-				dialMax,
-				dialMin,
-				freqMax,
-				freqMin
-			);
-			const roundedFreq = Math.ceil(newFreq / freqStep) * freqStep;
-			console.log(roundedFreq);
-			handleFreqInputChange(roundedFreq, powerOn, false);
-		}
+	function pointerAngle(event) {
+		const box = divEl.current.getBoundingClientRect();
+		return (
+			(180 / Math.PI) *
+			Math.atan2(
+				event.clientY - (box.top + box.height / 2),
+				event.clientX - (box.left + box.width / 2)
+			)
+		);
+	}
 
-		if (currentRotation != previousRotation) {
-			const delta = getDegreeChange(previousRotation, currentRotation);
-			if (dialDegrees + delta <= dialMax && dialDegrees + delta >= dialMin) {
-				setDialDegrees((dg) => dg + delta);
-				console.log('totalDegrees: ' + dialDegrees);
-				setPreviousRotation(currentRotation);
-				handleDialChange(dialDegrees + delta);
-			} else {
-				const clampedRotation = Math.min(
-					Math.max(dialDegrees + delta),
-					dialMax
-				);
-				handleDialChange(clampedRotation);
-				setPreviousRotation(currentRotation);
-				setMouseDown(false);
-				setRotationActive(false);
-				setTotalAngle(currentRotation);
-			}
-		}
-
-		if (divEl.current) {
-			const box = divEl.current.getBoundingClientRect();
-			setDialCenterX(box.left + box.width / 2);
-			setDialCenterY(box.top + box.height / 2);
-		}
-		if (handleStop) {
-			setTotalAngle(currentRotation);
-			setHandleStop(false);
-		}
-	}, [
-		rotationActive,
-		mouseDown,
-		totalAngle,
-		handleStop,
-		currentRotation,
-		previousRotation,
-		dialDegrees,
-		dialMin,
-		handleFreqInputChange,
-		powerOn,
-	]);
+	function moveDial(event) {
+		if (dragAngle.current === null) return;
+		const angle = pointerAngle(event);
+		const delta = getDegreeChange(dragAngle.current + 360, angle + 360);
+		const degrees = Math.min(
+			dialMax,
+			Math.max(dialMin, dialDegreesRef.current + delta)
+		);
+		dragAngle.current = angle;
+		dialDegreesRef.current = degrees;
+		setDialDegrees(degrees);
+		const newFreq = normalizeFromTo(
+			degrees,
+			dialMax,
+			dialMin,
+			freqMax,
+			freqMin
+		);
+		handleFreqInputChange(
+			Math.ceil(newFreq / freqStep) * freqStep,
+			powerOn,
+			false
+		);
+	}
 
 	function togglePower() {
 		const isPowerOn = !powerOn;
@@ -241,42 +188,17 @@ export default function Radio({ sizes }) {
 				</FreqIndicator>
 				<DialContainer
 					innerRef={divEl}
-					centerX={dialCenterX}
-					centerY={dialCenterY}
-					mouseX={mousePosition.x}
-					mouseY={mousePosition.y}
-					isRotationActive={rotationActive}
-					startAngle={startAngle}
-					totalAngle={totalAngle}
-					parentSetPreviousRotation={setCurrentRotationWrapper}
 					dialDegrees={dialDegrees}
-					dialMin={dialMin}
-					dialMax={dialMax}
-					onMouseDown={(e) => {
-						e.preventDefault();
-						console.log('mousedown');
-						setMouseDown(true);
-						const x = mousePosition.x - dialCenterX;
-						const y = mousePosition.y - dialCenterY;
-						const angle = R2D * Math.atan2(y, x);
-						setStartAngle(angle);
+					onMouseDown={(event) => {
+						event.preventDefault();
+						dragAngle.current = pointerAngle(event);
 					}}
-					onMouseMove={(e) => {
-						e.preventDefault();
-						if (mouseDown) {
-							setRotationActive(true);
-						}
+					onMouseMove={moveDial}
+					onMouseLeave={() => {
+						dragAngle.current = null;
 					}}
-					onMouseOut={(e) => {
-						e.preventDefault();
-						setRotationActive(false);
-					}}
-					onMouseUp={(e) => {
-						e.preventDefault();
-						console.log('mouseup');
-						setMouseDown(false);
-						setRotationActive(false);
-						setHandleStop(true);
+					onMouseUp={() => {
+						dragAngle.current = null;
 					}}
 				>
 					<Image

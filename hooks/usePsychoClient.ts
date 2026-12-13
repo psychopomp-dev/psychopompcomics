@@ -1,5 +1,5 @@
 // usePsychoClient.ts
-import { useEffect, useRef, useCallback } from 'react';
+import { createRef, useEffect, useRef, useCallback, useState } from 'react';
 import {
 	Client,
 	PsychoReaderClient,
@@ -92,21 +92,20 @@ export const usePsychoClient = (
 	initialSlideNumber?: number,
 	initialPanelNumber?: number
 ) => {
-	const psychoClientRef = useRef<PsychoReaderClient | null>(null);
-	if (!psychoClientRef.current) {
-		psychoClientRef.current = Client(psychoReaderConfig);
-	}
-	const psychoClient = psychoClientRef.current!;
+	const [{ psychoClient, canvasRefs }] = useState(() => {
+		const psychoClient = Client(psychoReaderConfig);
+		const canvasRefs = psychoClient.book.pages.map((page) => {
+			const ref = createRef<HTMLCanvasElement>();
+			page.ref = ref;
+			return ref;
+		});
+		return { psychoClient, canvasRefs };
+	});
 
-	const canvasRefs = useRef<Array<React.RefObject<HTMLCanvasElement>>>([]);
 	const panelIdxRefs = useRef<Array<number>>([]);
 	const swiperRef = useRef<Swiper | null>(null);
 
 	useEffect(() => {
-		canvasRefs.current = canvasRefs.current.slice(
-			0,
-			psychoClient.book.pages.length
-		);
 		panelIdxRefs.current = new Array(psychoClient.book.pages.length).fill(
 			wholePageIndex
 		);
@@ -135,32 +134,30 @@ export const usePsychoClient = (
 		return { currentPage, currentPageIndex };
 	}, []);
 
-	const doResize = () => {
-		psychoClient.book.pages.forEach((page, index) => {
-			const canvas = canvasRefs.current[index]?.current;
-			const currentPanel = panelIdxRefs.current[index];
-
-			if (canvas && typeof currentPanel === 'number') {
-				handleResize(canvas, page, currentPanel);
-			}
-		});
-
-		if (swiperRef.current) {
-			const swiper = swiperRef.current;
-			setSwiperSlidePermissions(
-				swiper,
-				psychoClient.book,
-				panelIdxRefs.current
-			);
-		}
-	};
-
-	const debouncedResize = debounce(doResize, 100);
-
 	useEffect(() => {
+		const doResize = () => {
+			psychoClient.book.pages.forEach((page, index) => {
+				const canvas = canvasRefs[index]?.current;
+				const currentPanel = panelIdxRefs.current[index];
+
+				if (canvas && typeof currentPanel === 'number') {
+					handleResize(canvas, page, currentPanel);
+				}
+			});
+
+			if (swiperRef.current) {
+				const swiper = swiperRef.current;
+				setSwiperSlidePermissions(
+					swiper,
+					psychoClient.book,
+					panelIdxRefs.current
+				);
+			}
+		};
+
+		const debouncedResize = debounce(doResize, 100);
 		const handleResizeEvent = () => {
-			const canvas =
-				canvasRefs.current[swiperRef.current?.activeIndex]?.current;
+			const canvas = canvasRefs[swiperRef.current?.activeIndex]?.current;
 			if (canvas) {
 				const ctx: CanvasRenderingContext2D | null | undefined =
 					canvas.getContext('2d');
@@ -180,14 +177,7 @@ export const usePsychoClient = (
 			window.removeEventListener('resize', handleResizeEvent);
 			document.removeEventListener('fullscreenchange', handleFullscreenEvent);
 		};
-	}, [
-		psychoClient,
-		canvasRefs,
-		panelIdxRefs,
-		getPageInfo,
-		swiperRef,
-		debouncedResize,
-	]);
+	}, [psychoClient, canvasRefs, panelIdxRefs, getPageInfo, swiperRef]);
 
 	const isValidPage = (book: Book, index: number) => {
 		return index >= 0 && index < book.pages.length;

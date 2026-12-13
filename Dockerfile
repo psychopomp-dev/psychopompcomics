@@ -1,15 +1,15 @@
 # Install dependencies only when needed
-FROM node:20.19-alpine AS deps
+FROM node:24-alpine AS deps
 
 # Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
 RUN apk add --no-cache libc6-compat
 RUN corepack enable
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+RUN HUSKY=0 pnpm install --frozen-lockfile
 
 # Rebuild the source code only when needed
-FROM node:20.19-alpine AS builder
+FROM node:24-alpine AS builder
 RUN apk add --no-cache libc6-compat
 RUN corepack enable
 WORKDIR /app
@@ -24,11 +24,11 @@ ENV HUSKY=0
 RUN pnpm build \
 	&& pnpm pkg delete scripts.prepare \
 	&& pnpm prune --prod \
-	&& pnpm add sharp@0.35.3 --config.platform=linux --config.arch=x64 --config.libc=musl --save-prod --ignore-scripts \
+	&& pnpm add sharp@0.35.6 --config.platform=linux --config.arch=x64 --config.libc=musl --save-prod --ignore-scripts \
 	&& pnpm rebuild sharp
 
 # Production image, copy all the files and run next
-FROM node:20.19-alpine AS runner
+FROM node:24-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production

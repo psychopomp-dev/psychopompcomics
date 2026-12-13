@@ -32,8 +32,8 @@ fi
 HOMEPAGE_HTML="$(curl -sf "http://127.0.0.1:${PORT}/")"
 IMAGE_PATH="$(
 	printf '%s' "$HOMEPAGE_HTML" |
-		rg -o 'src="/_next/image[^"]+"' |
-		head -1 |
+		grep -o 'src="/_next/image[^"]*"' |
+		sed -n '1p' |
 		sed 's/^src="//;s/"$//;s/&amp;/\&/g'
 )"
 

@@ -58,7 +58,7 @@ export default function Comics() {
 						</TwoUpContainer>
 					</SectionContainer>
 				</StyledSection>
-				<StyledSection xxxlTop>
+				<StyledSection>
 					<SectionContainer>
 						<TwoUpContainer $reverseOnCollapse>
 							<TwoUp $twoUpWidth='67%'>
