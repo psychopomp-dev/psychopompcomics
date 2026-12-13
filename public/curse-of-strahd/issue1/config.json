@@ -60,7 +60,7 @@
 			}
 		},
 		{
-			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/f88dafcc04109922/1.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/04eb9cf6d3d06774/1.jpg",
 			"panels": [
 				{
 					"center": {
@@ -104,22 +104,32 @@
 				},
 				{
 					"center": {
-						"x": 266.0,
-						"y": 1288.0
+						"x": 235.5,
+						"y": 1182.5
 					},
 					"dimensions": {
-						"w": 532,
-						"h": 496
+						"w": 471,
+						"h": 285
 					}
 				},
 				{
 					"center": {
-						"x": 778.0,
-						"y": 1288.0
+						"x": 747.5,
+						"y": 1182.5
 					},
 					"dimensions": {
-						"w": 492,
-						"h": 496
+						"w": 553,
+						"h": 285
+					}
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1430.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 211
 					}
 				}
 			],
@@ -129,36 +139,56 @@
 			}
 		},
 		{
-			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/f88dafcc04109922/2.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/e9fb053e9234226b/2.jpg",
 			"panels": [
 				{
 					"center": {
-						"x": 256.5,
-						"y": 177.5
+						"x": 177.0,
+						"y": 177.0
 					},
 					"dimensions": {
-						"w": 513,
-						"h": 355
+						"w": 354,
+						"h": 354
 					}
 				},
 				{
 					"center": {
-						"x": 768.5,
-						"y": 177.5
+						"x": 522.0,
+						"y": 177.0
 					},
 					"dimensions": {
-						"w": 511,
-						"h": 355
+						"w": 336,
+						"h": 354
 					}
 				},
 				{
 					"center": {
-						"x": 512.0,
-						"y": 525.0
+						"x": 857.0,
+						"y": 177.0
 					},
 					"dimensions": {
-						"w": 1024,
-						"h": 340
+						"w": 334,
+						"h": 354
+					}
+				},
+				{
+					"center": {
+						"x": 188.0,
+						"y": 524.5
+					},
+					"dimensions": {
+						"w": 376,
+						"h": 341
+					}
+				},
+				{
+					"center": {
+						"x": 700.0,
+						"y": 524.5
+					},
+					"dimensions": {
+						"w": 648,
+						"h": 341
 					}
 				},
 				{

@@ -61,7 +61,7 @@ it.each(series.issues)(
 		const { book } = Client(config);
 		if (number === 1)
 			expect(book.pages.map((page) => page.panels.length)).toEqual([
-				5, 6, 7, 7, 4, 5, 5, 5, 7, 5, 5, 5,
+				5, 7, 9, 7, 4, 5, 5, 5, 7, 5, 5, 5,
 			]);
 		for (const [i, page] of book.pages.entries()) {
 			const image = new URL(page.imageUrl);
