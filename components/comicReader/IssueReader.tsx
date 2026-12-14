@@ -15,6 +15,7 @@ const Main = styled(MotionMain)<{ $hasFooter: boolean }>`
 		100dvh - ${({ $hasFooter }) => ($hasFooter ? '16.9rem' : '12.5rem')}
 	);
 	@media (max-width: ${({ theme }) => theme.breakpoints.sm}) {
+		padding-block-start: var(--space-md);
 		height: calc(
 			100dvh - ${({ $hasFooter }) => ($hasFooter ? '12.4rem' : '8rem')}
 		);
