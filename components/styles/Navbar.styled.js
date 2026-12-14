@@ -11,15 +11,14 @@ export const StyledMotionNavbar = styled(m.nav)`
     justify-content: center;
     align-items: center;
     background-color: var(--surface1);
-    box-shadow: var(--box-shadow-ms);
-    padding: var(--space-md) ${({ theme }) => theme.spaces.lg};
+    box-shadow: var(--box-shadow-xs);
+    padding: var(--space-ms) var(--space-lg);
     * {
         background-color: var(--surface1);
     }
     @media only screen and (max-width: ${({ theme }) => theme.breakpoints.sm}) {
         padding-bottom: var(--space-sm);
         padding-top: var(--space-sm);
-        box-shadow: var(--box-shadow-xs);
     }
     @media only screen and (max-width: ${({ theme }) =>
 			theme.breakpoints.xxs}) {
