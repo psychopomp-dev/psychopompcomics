@@ -157,6 +157,15 @@ it('lets fullscreen reopen after the browser exits it', async () => {
 		document.dispatchEvent(new Event('fullscreenchange'));
 		return Promise.resolve();
 	});
+	const exit = jest.fn(() => {
+		fullscreenElement = null;
+		document.dispatchEvent(new Event('fullscreenchange'));
+		return Promise.resolve();
+	});
+	const fullscreenExit = Object.getOwnPropertyDescriptor(
+		document,
+		'exitFullscreen'
+	);
 	const fullscreenGetter = Object.getOwnPropertyDescriptor(
 		document,
 		'fullscreenElement'
@@ -174,6 +183,10 @@ it('lets fullscreen reopen after the browser exits it', async () => {
 		configurable: true,
 		get: () => fullscreenElement,
 	});
+	Object.defineProperty(document, 'exitFullscreen', {
+		configurable: true,
+		value: exit,
+	});
 	Object.defineProperty(HTMLElement.prototype, 'requestFullscreen', {
 		configurable: true,
 		value: request,
@@ -183,16 +196,30 @@ it('lets fullscreen reopen after the browser exits it', async () => {
 		renderReader();
 		fireEvent.click(screen.getByRole('button', { name: 'Enter fullscreen' }));
 		expect(
-			screen.getByRole('button', { name: 'Exit fullscreen' })
+			screen.queryByRole('group', { name: 'Reading controls' })
+		).toBeNull();
+		fireEvent.click(
+			screen.getByRole('button', { name: 'Next panel from right edge' })
+		);
+		expectLocation('/comic?panel=0');
+		expect(
+			screen.queryByRole('group', { name: 'Reading controls' })
+		).toBeNull();
+		fireEvent.click(screen.getByRole('img', { name: /panel 1 of 2/i }));
+		expect(exit).toHaveBeenCalledTimes(1);
+		expect(
+			screen.getByRole('button', { name: 'Enter fullscreen' })
 		).toBeInTheDocument();
+		fireEvent.click(screen.getByRole('button', { name: 'Enter fullscreen' }));
 		act(() => {
 			fullscreenElement = null;
 			document.dispatchEvent(new Event('fullscreenchange'));
 		});
 		fireEvent.click(screen.getByRole('button', { name: 'Enter fullscreen' }));
-		expect(request).toHaveBeenCalledTimes(2);
+		expect(request).toHaveBeenCalledTimes(3);
 		await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
 	} finally {
+		restore(document, 'exitFullscreen', fullscreenExit);
 		restore(document, 'fullscreenElement', fullscreenGetter);
 		restore(HTMLElement.prototype, 'requestFullscreen', fullscreenRequest);
 	}
@@ -327,4 +354,39 @@ it('keeps the toolbar open while the reading options are in use', async () => {
 	} finally {
 		jest.useRealTimers();
 	}
+});
+
+it('uses the edge controls to move one panel without opening the toolbar', async () => {
+	renderReader();
+	await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
+	fireEvent.click(screen.getByRole('button', { name: 'Reading options' }));
+	fireEvent.click(screen.getByRole('button', { name: 'Hide controls' }));
+	const next = screen.getByRole('button', {
+		name: 'Next panel from right edge',
+	});
+	fireEvent.click(next);
+	expectLocation('/comic?panel=0');
+	fireEvent.click(next);
+	expectLocation('/comic?panel=1');
+	fireEvent.click(
+		screen.getByRole('button', { name: 'Previous panel from left edge' })
+	);
+	expectLocation('/comic?panel=0');
+	expect(screen.queryByRole('group', { name: 'Reading controls' })).toBeNull();
+	await act(async () => {});
+});
+
+it('uses the edge controls to move one page in an issue without mapped panels', async () => {
+	renderReader({
+		pages: [{ ...firstPage, panels: [] }, config.pages[1]],
+	});
+	fireEvent.click(
+		screen.getByRole('button', { name: 'Next page from right edge' })
+	);
+	expectLocation('/comic?page=1');
+	fireEvent.click(
+		screen.getByRole('button', { name: 'Previous page from left edge' })
+	);
+	expectLocation('/comic');
+	await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
 });
