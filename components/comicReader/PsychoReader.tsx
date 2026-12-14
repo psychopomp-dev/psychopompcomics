@@ -61,6 +61,7 @@ const ShowControls = styled.button`
 	right: 0.5rem;
 	z-index: 2;
 	opacity: 0;
+	pointer-events: none;
 	min-height: 44px;
 	border: 1px solid var(--brand);
 	border-radius: 4px;
@@ -68,8 +69,9 @@ const ShowControls = styled.button`
 	background: var(--surface1);
 	color: #fff;
 	cursor: pointer;
-	&:focus-visible {
+	&:focus {
 		opacity: 1;
+		pointer-events: auto;
 		outline: 3px solid var(--brand);
 	}
 `;
@@ -227,6 +229,8 @@ export default function PsychoReader({
 	const [controlsVisible, setControlsVisible] = useState(true);
 	const [optionsOpen, setOptionsOpen] = useState(false);
 	const optionsButton = useRef<HTMLButtonElement>(null);
+	const showControlsButton = useRef<HTMLButtonElement>(null);
+	const moveControlsFocus = useRef(false);
 	const suppressClick = useRef(false);
 	const [fallback, setFallback] = useState(false);
 	const readerRef = useRef<HTMLElement>(null);
@@ -318,12 +322,19 @@ export default function PsychoReader({
 				optionsButton.current?.focus();
 			} else if (event.key === 'Escape' && !fullscreen) {
 				if (fallback) setFallback(false);
+				if (!controlsVisible) moveControlsFocus.current = true;
 				setControlsVisible(true);
 			}
 		};
 		window.addEventListener('keydown', keydown);
 		return () => window.removeEventListener('keydown', keydown);
-	}, [navigate, fallback, fullscreen, hasPanels, optionsOpen]);
+	}, [navigate, fallback, fullscreen, hasPanels, optionsOpen, controlsVisible]);
+
+	useEffect(() => {
+		if (!moveControlsFocus.current) return;
+		moveControlsFocus.current = false;
+		(controlsVisible ? optionsButton : showControlsButton).current?.focus();
+	}, [controlsVisible]);
 
 	useEffect(() => {
 		const sync = () => {
@@ -505,10 +516,11 @@ export default function PsychoReader({
 				<canvas ref={canvasRef} role='img' aria-label={status} />
 				{!controlsVisible && (
 					<ShowControls
+						ref={showControlsButton}
 						type='button'
-						autoFocus
 						onClick={(event) => {
 							event.stopPropagation();
+							moveControlsFocus.current = event.detail === 0;
 							setControlsVisible(true);
 						}}
 					>
@@ -646,7 +658,8 @@ export default function PsychoReader({
 							)}
 							<button
 								type='button'
-								onClick={() => {
+								onClick={(event) => {
+									moveControlsFocus.current = event.detail === 0;
 									setControlsVisible(false);
 									setOptionsOpen(false);
 								}}

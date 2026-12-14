@@ -208,7 +208,10 @@ it('hides the controls and restores them at the same reading position', async ()
 	fireEvent.click(screen.getByRole('button', { name: 'Hide controls' }));
 	expect(screen.queryByRole('combobox', { name: 'Jump to page' })).toBeNull();
 	expect(screen.getByRole('img', { name: panel })).toBeInTheDocument();
-	fireEvent.click(screen.getByRole('button', { name: 'Show controls' }));
+	const reveal = screen.getByRole('button', { name: 'Show controls' });
+	expect(reveal).toHaveFocus();
+	fireEvent.click(reveal);
+	expect(screen.getByRole('button', { name: 'Reading options' })).toHaveFocus();
 	expect(
 		screen.getByRole('combobox', { name: 'Jump to page' })
 	).toBeInTheDocument();
