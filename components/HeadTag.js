@@ -1,34 +1,36 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import indexImg from '../images/pages/index.jpg';
-import aboutImg from '../images/pages/about.png';
+import { getShareMetadata, siteName } from '../lib/shareMetadata';
 
-const HeadTag = () => {
-	const { route } = useRouter();
-	let ogImg = indexImg;
-	if (route.includes('about')) {
-		ogImg = aboutImg;
-	}
+const HeadTag = ({ readerConfig }) => {
+	const { pathname, query } = useRouter();
+	const { title, description, image, imageAlt, url } = getShareMetadata(
+		pathname,
+		query,
+		readerConfig
+	);
 	return (
 		<Head>
-			<title>Psychopomp Comics</title>
-			{/** Social Meta**/}
-			<meta property='og:title' content='Psychopomp Comics' />
+			<title>{title === siteName ? siteName : `${title} | ${siteName}`}</title>
+			<meta name='description' content={description} />
+			<meta property='og:title' content={title} />
 			<meta property='og:type' content='website' />
+			<meta property='og:description' content={description} />
+			<meta property='og:image' content={image.src} />
+			<meta property='og:image:width' content={String(image.width)} />
+			<meta property='og:image:height' content={String(image.height)} />
+			<meta property='og:image:alt' content={imageAlt} />
+			<meta property='og:url' content={url} />
+			<meta property='og:site_name' content={siteName} />
 			<meta
-				property='og:description'
-				name='description'
-				content='Read independent comics from Psychopomp Comics, including The Seed of Cain, The Mists Remember, and Psycho Shorts.'
+				name='twitter:card'
+				content={image.width < image.height ? 'summary' : 'summary_large_image'}
 			/>
-			<meta property='og:image' content={ogImg.src} />
-			<meta
-				property='og:url'
-				content={`https://psychopompcomics.com${route}`}
-			/>
-			<meta property='og:site_name' content='Psychopomp Comics' />
-			<meta name='twitter:card' content='summary_large_image' />
 			<meta name='twitter:site' content='@PsychopompComix' />
-			{/** End Social Meta**/}
+			<meta name='twitter:title' content={title} />
+			<meta name='twitter:description' content={description} />
+			<meta name='twitter:image' content={image.src} />
+			<meta name='twitter:image:alt' content={imageAlt} />
 			<link
 				rel='apple-touch-icon'
 				sizes='180x180'
