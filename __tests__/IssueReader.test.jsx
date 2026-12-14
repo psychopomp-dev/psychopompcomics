@@ -291,3 +291,40 @@ it('uses horizontal arrows for panels and vertical arrows for full pages', async
 	).toBeInTheDocument();
 	await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
 });
+
+it('hides the idle toolbar and lets an artwork tap toggle it at the same page', async () => {
+	jest.useFakeTimers();
+	try {
+		mockRouter.query = { page: '1' };
+		renderReader();
+		await act(async () => {});
+		const toolbar = { name: 'Reading controls' };
+		const artwork = screen.getByRole('img', { name: /page 2 of 2/i });
+		expect(screen.getByRole('group', toolbar)).toBeInTheDocument();
+
+		act(() => jest.advanceTimersByTime(6500));
+		expect(screen.queryByRole('group', toolbar)).toBeNull();
+
+		fireEvent.click(artwork);
+		expect(screen.getByRole('group', toolbar)).toBeInTheDocument();
+		fireEvent.click(artwork);
+		expect(screen.queryByRole('group', toolbar)).toBeNull();
+		expect(mockRouter.replace).not.toHaveBeenCalled();
+	} finally {
+		jest.useRealTimers();
+	}
+});
+
+it('keeps the toolbar open while the reading options are in use', async () => {
+	jest.useFakeTimers();
+	try {
+		renderReader();
+		await act(async () => {});
+		fireEvent.click(screen.getByRole('button', { name: 'Reading options' }));
+
+		act(() => jest.advanceTimersByTime(6500));
+		expect(screen.getByRole('button', { name: 'Hide controls' })).toBeVisible();
+	} finally {
+		jest.useRealTimers();
+	}
+});

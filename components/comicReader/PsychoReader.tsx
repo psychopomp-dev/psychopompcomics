@@ -13,6 +13,7 @@ import { FullscreenIcon } from '../styles/FullScreenIcon';
 import { FullscreenExitIcon } from '../styles/FullScreenExitIcon';
 
 const Reader = styled.section<{ $fallback: boolean }>`
+	position: relative;
 	width: 100%;
 	height: 100%;
 	min-height: 0;
@@ -75,10 +76,16 @@ const ShowControls = styled.button`
 		outline: 3px solid var(--brand);
 	}
 `;
-const Controls = styled.div`
-	position: relative;
-	padding: 4px 8px max(4px, env(safe-area-inset-bottom));
-	background: var(--surface1);
+const Controls = styled.div<{ $bottom: number }>`
+	position: absolute;
+	left: 50%;
+	bottom: ${({ $bottom }) => $bottom}px;
+	transform: translateX(-50%);
+	z-index: 2;
+	width: max-content;
+	max-width: calc(100% - 16px);
+	border-radius: 6px;
+	background: rgba(0, 0, 0, 0.82);
 	font-size: 14px;
 	button {
 		border: 0;
@@ -166,12 +173,13 @@ const MoreIcon = styled.span`
 `;
 const Options = styled.div`
 	position: absolute;
-	right: max(8px, calc(50% - 174px));
+	right: 0;
 	bottom: calc(100% + 8px);
 	z-index: 3;
 	display: grid;
 	gap: 4px;
-	width: min(248px, calc(100% - 16px));
+	width: 248px;
+	max-width: calc(100vw - 16px);
 	padding: 8px;
 	border: 1px solid var(--brand);
 	border-radius: 6px;
@@ -191,11 +199,13 @@ const Options = styled.div`
 	}
 `;
 const EndLink = styled.a`
-	display: block;
-	width: max-content;
-	margin: 0 auto;
-	padding: 8px 12px;
+	display: grid;
+	place-items: center;
+	min-height: 44px;
+	padding-inline: 4px;
 	color: var(--brand);
+	font: inherit;
+	white-space: nowrap;
 `;
 
 type Position = { pageIndex: number; panelIndex: number };
@@ -228,6 +238,9 @@ export default function PsychoReader({
 	const [fullscreen, setFullscreen] = useState(false);
 	const [controlsVisible, setControlsVisible] = useState(true);
 	const [optionsOpen, setOptionsOpen] = useState(false);
+	const [controlsFocused, setControlsFocused] = useState(false);
+	const [activity, setActivity] = useState(0);
+	const [controlsBottom, setControlsBottom] = useState(0);
 	const optionsButton = useRef<HTMLButtonElement>(null);
 	const showControlsButton = useRef<HTMLButtonElement>(null);
 	const moveControlsFocus = useRef(false);
@@ -331,6 +344,13 @@ export default function PsychoReader({
 	}, [navigate, fallback, fullscreen, hasPanels, optionsOpen, controlsVisible]);
 
 	useEffect(() => {
+		if (!firstDrawn || !controlsVisible || optionsOpen || controlsFocused)
+			return;
+		const timer = window.setTimeout(() => setControlsVisible(false), 3000);
+		return () => window.clearTimeout(timer);
+	}, [firstDrawn, controlsVisible, optionsOpen, controlsFocused, activity]);
+
+	useEffect(() => {
 		if (!moveControlsFocus.current) return;
 		moveControlsFocus.current = false;
 		(controlsVisible ? optionsButton : showControlsButton).current?.focus();
@@ -430,23 +450,41 @@ export default function PsychoReader({
 			return;
 		let cancelled = false;
 		let timer: ReturnType<typeof setTimeout>;
+		const positionToolbar = () => {
+			if (!canvas.height) return;
+			const { offsetY, scaledHeight } = getDrawImagePropsFromPage(
+				page,
+				canvas,
+				panelIndex
+			);
+			const bottom = canvas.height - offsetY - scaledHeight;
+			setControlsBottom(
+				Math.max(0, (bottom * canvas.clientHeight) / canvas.height)
+			);
+		};
 		const resize = () => {
 			const rect = canvas.getBoundingClientRect();
 			const ratio = window.devicePixelRatio || 1;
 			if (
 				canvas.width === Math.floor(rect.width * ratio) &&
 				canvas.height === Math.floor(rect.height * ratio)
-			)
+			) {
+				positionToolbar();
 				return;
+			}
 			clearTimeout(timer);
-			timer = setTimeout(() => {
-				void drawCanvas(canvas, page, panelIndex).catch(() => {
+			timer = setTimeout(async () => {
+				try {
+					await drawCanvas(canvas, page, panelIndex);
+					if (!cancelled) positionToolbar();
+				} catch {
 					if (!cancelled) setLoadState('error');
-				});
+				}
 			}, 100);
 		};
 		const observer =
 			typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(resize);
+		resize();
 		observer?.observe(canvas);
 		window.addEventListener('resize', resize);
 		return () => {
@@ -455,16 +493,7 @@ export default function PsychoReader({
 			observer?.disconnect();
 			window.removeEventListener('resize', resize);
 		};
-	}, [
-		page,
-		pageIndex,
-		panelIndex,
-		fullscreen,
-		fallback,
-		loadState,
-		drawnPage,
-		controlsVisible,
-	]);
+	}, [page, pageIndex, panelIndex, fullscreen, fallback, loadState, drawnPage]);
 	useEffect(() => {
 		if (loadState !== 'ready' || drawnPage !== pageIndex) return;
 		let cancelled = false;
@@ -490,8 +519,9 @@ export default function PsychoReader({
 						suppressClick.current = false;
 						return;
 					}
-					if (!controlsVisible) setControlsVisible(true);
-					else if (optionsOpen) setOptionsOpen(false);
+					setControlsVisible((visible) => !visible);
+					setControlsFocused(false);
+					setOptionsOpen(false);
 				}}
 				onTouchStart={(event) => {
 					const touch = event.touches[0];
@@ -547,7 +577,20 @@ export default function PsychoReader({
 				)}
 			</Art>
 			{controlsVisible && (
-				<Controls role='group' aria-label='Reading controls'>
+				<Controls
+					$bottom={controlsBottom}
+					role='group'
+					aria-label='Reading controls'
+					onPointerMove={() => setActivity((value) => value + 1)}
+					onPointerDown={() => setActivity((value) => value + 1)}
+					onFocus={(event) =>
+						setControlsFocused(event.target.matches(':focus-visible'))
+					}
+					onBlur={(event) => {
+						if (!event.currentTarget.contains(event.relatedTarget))
+							setControlsFocused(false);
+					}}
+				>
 					<Toolbar>
 						<button
 							type='button'
@@ -583,15 +626,23 @@ export default function PsychoReader({
 								))}
 							</select>
 						</PagePicker>
-						<button
-							type='button'
-							aria-label={mode === 'page' ? 'Next page' : 'Next panel'}
-							title={mode === 'page' ? 'Next page' : 'Next panel'}
-							disabled={atEnd}
-							onClick={() => navigate(1)}
-						>
-							<Chevron $direction='right' aria-hidden='true' />
-						</button>
+						{atEnd ? (
+							<EndLink
+								href={nextIssue || '/comics'}
+								aria-label={nextIssue ? 'Next issue' : 'Back to comics'}
+							>
+								{nextIssue ? 'Next issue' : 'Comics'}
+							</EndLink>
+						) : (
+							<button
+								type='button'
+								aria-label={mode === 'page' ? 'Next page' : 'Next panel'}
+								title={mode === 'page' ? 'Next page' : 'Next panel'}
+								onClick={() => navigate(1)}
+							>
+								<Chevron $direction='right' aria-hidden='true' />
+							</button>
+						)}
 						<button
 							type='button'
 							aria-label={fullscreenLabel}
@@ -615,11 +666,6 @@ export default function PsychoReader({
 							<MoreIcon aria-hidden='true' />
 						</button>
 					</Toolbar>
-					{atEnd && (
-						<EndLink href={nextIssue || '/comics'}>
-							{nextIssue ? 'Next issue' : 'Back to comics'}
-						</EndLink>
-					)}
 					{optionsOpen && (
 						<Options role='group' aria-label='Reading options'>
 							{hasPanels && (
