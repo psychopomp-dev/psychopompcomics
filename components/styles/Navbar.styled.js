@@ -20,8 +20,4 @@ export const StyledMotionNavbar = styled(m.nav)`
         padding-bottom: var(--space-sm);
         padding-top: var(--space-sm);
     }
-    @media only screen and (max-width: ${({ theme }) =>
-			theme.breakpoints.xxs}) {
-        padding-bottom: 0;
-    }
 `;

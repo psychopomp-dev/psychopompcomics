@@ -219,12 +219,10 @@ export const GlobalStyle = createGlobalStyle`
 		& > footer {grid-area: footer; }
 	}
 
-	@media not all and (max-width: ${({ theme }) => theme.breakpoints.sm}) {
-		#__next:has(> main[data-comic-reader]) {
-			height: 100dvh;
-			min-height: 100dvh;
-			grid-template-rows: auto minmax(24rem, 1fr) auto;
-		}
+	#__next:has(> main[data-comic-reader]) {
+		height: 100dvh;
+		min-height: 100dvh;
+		grid-template-rows: auto minmax(24rem, 1fr) auto;
 	}
 
 	/* A elements that don't have a class get default styles */
