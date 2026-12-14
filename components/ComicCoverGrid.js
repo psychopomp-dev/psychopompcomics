@@ -75,12 +75,21 @@ export default function ComicCoverGrid({ comics, compact = false }) {
 				<Card key={comic.alt}>
 					<NoScrollLink href={comic.uri}>
 						<ImageContainer>
-							<Image
-								{...comic.src}
-								alt={comic.alt}
-								unoptimized
-								style={{ width: '100%', height: 'auto' }}
-							/>
+							<picture>
+								{comic.previewSrc && (
+									<source
+										type='image/webp'
+										srcSet={`${comic.previewSrc} 400w, ${comic.src.src} ${comic.src.width}w`}
+										sizes='(max-width: 456px) calc(50vw - 28px), 200px'
+									/>
+								)}
+								<Image
+									{...comic.src}
+									alt={comic.alt}
+									unoptimized
+									style={{ width: '100%', height: 'auto' }}
+								/>
+							</picture>
 						</ImageContainer>
 					</NoScrollLink>
 					<NoScrollLink href={comic.uri}>
