@@ -3,6 +3,9 @@ import { fireEvent, render } from '@testing-library/react';
 import { usePsychoClient } from '../hooks/usePsychoClient';
 import minimalConfig from './fixtures/minimal-reader-config.json';
 
+jest.mock('../utils/CanvasHelper', () => ({ drawCanvas: jest.fn() }));
+import { drawCanvas } from '../utils/CanvasHelper';
+
 it('navigates the first and last page panels with the keyboard', () => {
 	const onSlideChange = jest.fn();
 	const swiper = {
@@ -80,4 +83,40 @@ it('allows navigation when the host does not provide a change callback', () => {
 
 	render(<Reader />);
 	expect(() => fireEvent.keyDown(window, { key: 'ArrowRight' })).not.toThrow();
+});
+
+it('redraws the page when its canvas layout changes', async () => {
+	let onResize;
+	const originalResizeObserver = global.ResizeObserver;
+	const observe = jest.fn();
+	const disconnect = jest.fn();
+	global.ResizeObserver = class {
+		constructor(callback) {
+			onResize = callback;
+		}
+		observe = observe;
+		disconnect = disconnect;
+	};
+	function Reader() {
+		const { canvasRefs } = usePsychoClient(minimalConfig, false, undefined, 0, -1);
+		return <canvas ref={canvasRefs[0]} />;
+	}
+
+	const { container, unmount } = render(<Reader />);
+	const canvas = container.querySelector('canvas');
+	expect(observe).toHaveBeenCalledWith(canvas);
+
+	jest.useFakeTimers();
+	onResize([{ target: canvas }]);
+	jest.advanceTimersByTime(100);
+	expect(drawCanvas).toHaveBeenCalledWith(
+		canvas,
+		expect.anything(),
+		-1
+	);
+
+	unmount();
+	jest.useRealTimers();
+	global.ResizeObserver = originalResizeObserver;
+	expect(disconnect).toHaveBeenCalled();
 });

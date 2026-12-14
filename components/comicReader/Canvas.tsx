@@ -13,6 +13,7 @@ const CanvasContainer = styled.div`
 const StyledCanvas = styled.canvas`
 	width: 100%;
 	height: 100%;
+	object-fit: contain;
 `;
 
 const LoadingOverlay = styled.div<{ $visible: boolean }>`
