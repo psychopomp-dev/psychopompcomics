@@ -33,6 +33,13 @@ export default function Episode({ number, title, config }: Props) {
 				psychoReaderConfig={config}
 				path={issuePath(number)}
 				hasFooter
+				nextIssue={
+					series.issues.find((issue) => issue.number > number)
+						? issuePath(
+								series.issues.find((issue) => issue.number > number)!.number
+							)
+						: undefined
+				}
 			/>
 			<footer className='text-center'>
 				<nav aria-label='Series'>

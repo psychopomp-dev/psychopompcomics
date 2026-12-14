@@ -1,70 +1,293 @@
-import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import {
+	act,
+	fireEvent,
+	render,
+	screen,
+	waitFor,
+} from '@testing-library/react';
 import { ThemeProvider } from 'styled-components';
 import { themeDark } from '../components/themes/DefaultTheme';
 import IssueReader from '../components/comicReader/IssueReader';
+import { drawCanvas } from '../utils/CanvasHelper';
+import { loadImageAndCache } from '../utils/imageCache';
 import minimalConfig from './fixtures/minimal-reader-config.json';
 
 const mockRouter = { query: {}, replace: jest.fn() };
 
 jest.mock('next/router', () => ({ useRouter: () => mockRouter }));
-jest.mock('../components/comicReader/PsychoReader', () => {
-	const React = require('react');
-	const Container = React.forwardRef(({ children }, ref) => (
-		<div ref={ref}>{children}</div>
-	));
-	Container.displayName = 'Container';
-	const MockReader = ({ initialSlide, initialPanel, onSlideChange }) => (
-		<button
-			data-testid='reader'
-			data-page={initialSlide}
-			data-panel={initialPanel}
-			onClick={() => onSlideChange(0, 0)}
-		>
-			Next panel
-		</button>
-	);
-	return {
-		__esModule: true,
-		default: MockReader,
-		FullscreenButton: () => null,
-		StyledSwiperContainer: Container,
-		StyledSwiperElement: Container,
-	};
-});
+jest.mock('../utils/CanvasHelper', () => ({
+	...jest.requireActual('../utils/CanvasHelper'),
+	drawCanvas: jest.fn(),
+}));
+jest.mock('../utils/imageCache', () => ({ loadImageAndCache: jest.fn() }));
+jest.mock('../components/styles/MotionLogo.styled', () => ({
+	__esModule: true,
+	default: ({ loop }) => (
+		<div data-testid='motion-logo' data-loop={String(loop)} />
+	),
+}));
 
-const renderReader = () =>
-	render(
+const firstPage = minimalConfig.pages[0];
+const config = {
+	pages: [
+		{ ...firstPage, panels: [firstPage.panels[0], firstPage.panels[0]] },
+		{ ...firstPage, imageUrl: '/images/test/page-2.jpg', panels: [] },
+	],
+};
+
+function renderReader(psychoReaderConfig = config) {
+	return render(
 		<ThemeProvider theme={themeDark}>
-			<IssueReader psychoReaderConfig={minimalConfig} path='/comic' />
+			<IssueReader psychoReaderConfig={psychoReaderConfig} path='/comic' />
 		</ThemeProvider>
 	);
+}
+
+function expectLocation(path) {
+	expect(mockRouter.replace).toHaveBeenLastCalledWith(path, undefined, {
+		shallow: true,
+		scroll: false,
+	});
+}
 
 beforeEach(() => {
 	mockRouter.query = {};
 	mockRouter.replace.mockReset();
+	drawCanvas.mockReset().mockResolvedValue(undefined);
+	loadImageAndCache.mockReset().mockResolvedValue({});
 });
 
-it('keeps the initial page view when navigation updates the URL', () => {
-	const view = renderReader();
-	expect(screen.getByTestId('reader')).toHaveAttribute('data-panel', '-1');
-	fireEvent.click(screen.getByText('Next panel'));
-	expect(mockRouter.replace).toHaveBeenCalledWith('/comic?panel=0', undefined, {
-		shallow: true,
-		scroll: false,
-	});
-	mockRouter.query = { panel: '0' };
-	view.rerender(
-		<ThemeProvider theme={themeDark}>
-			<IssueReader psychoReaderConfig={minimalConfig} path='/comic' />
-		</ThemeProvider>
-	);
-	expect(screen.getByTestId('reader')).toHaveAttribute('data-panel', '-1');
-});
-
-it('opens a panel from a direct link', () => {
-	mockRouter.query = { page: '0', panel: '0' };
+it('advances whole pages by default and offers the catalog at the end', async () => {
 	renderReader();
-	expect(screen.getByTestId('reader')).toHaveAttribute('data-page', '0');
-	expect(screen.getByTestId('reader')).toHaveAttribute('data-panel', '0');
+	expect(screen.getByRole('button', { name: 'Previous page' })).toBeDisabled();
+	fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+	expectLocation('/comic?page=1');
+	expect(screen.getByRole('img', { name: /page 2 of 2/i })).toBeInTheDocument();
+	expect(screen.getByRole('link', { name: 'Back to comics' })).toHaveAttribute(
+		'href',
+		'/comics'
+	);
+
+	fireEvent.keyDown(window, { key: 'ArrowUp' });
+	expectLocation('/comic');
+	expect(screen.getByRole('img', { name: /page 1 of 2/i })).toBeInTheDocument();
+	await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
+});
+
+it('opens a panel link in guided view and advances by panel', async () => {
+	mockRouter.query = { panel: '0' };
+	renderReader();
+	expect(
+		screen.getByRole('img', { name: /page 1 of 2.*panel 1 of 2/i })
+	).toBeInTheDocument();
+
+	fireEvent.keyDown(window, { key: 'ArrowRight' });
+	expectLocation('/comic?panel=1');
+	expect(
+		screen.getByRole('img', { name: /page 1 of 2.*panel 2 of 2/i })
+	).toBeInTheDocument();
+
+	fireEvent.click(screen.getByRole('button', { name: 'Next panel' }));
+	expectLocation('/comic?page=1');
+	expect(screen.getByRole('img', { name: /page 2 of 2/i })).toBeInTheDocument();
+	await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
+});
+
+it('opens the chosen whole page and keeps the select usable with arrow keys', async () => {
+	renderReader();
+	const pageSelect = screen.getByRole('combobox', { name: 'Jump to page' });
+	fireEvent.keyDown(pageSelect, { key: 'ArrowRight' });
+	expect(mockRouter.replace).not.toHaveBeenCalled();
+
+	fireEvent.change(pageSelect, {
+		target: { value: screen.getAllByRole('option')[1].value },
+	});
+	expectLocation('/comic?page=1');
+	expect(screen.getByRole('img', { name: /page 2 of 2/i })).toBeInTheDocument();
+	await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
+});
+
+it('keeps the big loader for the first draw and retries a later failed page in place', async () => {
+	let finishFirstDraw;
+	const firstDraw = new Promise((resolve) => {
+		finishFirstDraw = resolve;
+	});
+	drawCanvas.mockImplementation((_canvas, page) => {
+		if (page.imageUrl === firstPage.imageUrl) return firstDraw;
+		return Promise.reject(new Error('Image download failed'));
+	});
+
+	renderReader();
+	expect(screen.getByTestId('motion-logo')).toHaveAttribute(
+		'data-loop',
+		'true'
+	);
+	await act(async () => finishFirstDraw());
+	await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
+
+	fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+	const retry = await screen.findByRole('button', { name: 'Retry page' });
+	expect(screen.queryByTestId('motion-logo')).toBeNull();
+	expectLocation('/comic?page=1');
+
+	drawCanvas.mockResolvedValue(undefined);
+	fireEvent.click(retry);
+	await waitFor(() =>
+		expect(screen.queryByRole('button', { name: 'Retry page' })).toBeNull()
+	);
+	expectLocation('/comic?page=1');
+	expect(screen.getByRole('img', { name: /page 2 of 2/i })).toBeInTheDocument();
+});
+
+it('offers page navigation alone when an issue has no mapped panels', async () => {
+	renderReader({ pages: [config.pages[1]] });
+	fireEvent.click(screen.getByRole('button', { name: 'Reading options' }));
+	expect(screen.queryByRole('button', { name: 'Guided view' })).toBeNull();
+	expect(screen.getByRole('img', { name: /page 1 of 1/i })).toBeInTheDocument();
+	expect(
+		screen.getByRole('link', { name: 'Back to comics' })
+	).toBeInTheDocument();
+	await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
+});
+
+it('lets fullscreen reopen after the browser exits it', async () => {
+	let fullscreenElement = null;
+	const request = jest.fn(function () {
+		fullscreenElement = this;
+		document.dispatchEvent(new Event('fullscreenchange'));
+		return Promise.resolve();
+	});
+	const fullscreenGetter = Object.getOwnPropertyDescriptor(
+		document,
+		'fullscreenElement'
+	);
+	const fullscreenRequest = Object.getOwnPropertyDescriptor(
+		HTMLElement.prototype,
+		'requestFullscreen'
+	);
+	const restore = (object, key, descriptor) => {
+		if (descriptor) Object.defineProperty(object, key, descriptor);
+		else delete object[key];
+	};
+
+	Object.defineProperty(document, 'fullscreenElement', {
+		configurable: true,
+		get: () => fullscreenElement,
+	});
+	Object.defineProperty(HTMLElement.prototype, 'requestFullscreen', {
+		configurable: true,
+		value: request,
+	});
+
+	try {
+		renderReader();
+		fireEvent.click(screen.getByRole('button', { name: 'Enter fullscreen' }));
+		expect(
+			screen.getByRole('button', { name: 'Exit fullscreen' })
+		).toBeInTheDocument();
+		act(() => {
+			fullscreenElement = null;
+			document.dispatchEvent(new Event('fullscreenchange'));
+		});
+		fireEvent.click(screen.getByRole('button', { name: 'Enter fullscreen' }));
+		expect(request).toHaveBeenCalledTimes(2);
+		await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
+	} finally {
+		restore(document, 'fullscreenElement', fullscreenGetter);
+		restore(HTMLElement.prototype, 'requestFullscreen', fullscreenRequest);
+	}
+});
+
+it('hides the controls and restores them at the same reading position', async () => {
+	mockRouter.query = { panel: '1' };
+	renderReader();
+	const panel = /page 1 of 2.*panel 2 of 2/i;
+	await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
+
+	fireEvent.click(screen.getByRole('button', { name: 'Reading options' }));
+	fireEvent.click(screen.getByRole('button', { name: 'Hide controls' }));
+	expect(screen.queryByRole('combobox', { name: 'Jump to page' })).toBeNull();
+	expect(screen.getByRole('img', { name: panel })).toBeInTheDocument();
+	const reveal = screen.getByRole('button', { name: 'Show controls' });
+	expect(reveal).toHaveFocus();
+	fireEvent.click(reveal);
+	expect(screen.getByRole('button', { name: 'Reading options' })).toHaveFocus();
+	expect(
+		screen.getByRole('combobox', { name: 'Jump to page' })
+	).toBeInTheDocument();
+	expect(screen.getByRole('img', { name: panel })).toBeInTheDocument();
+	expect(mockRouter.replace).not.toHaveBeenCalled();
+});
+
+it('redraws the same panel after the viewport changes', async () => {
+	mockRouter.query = { panel: '1' };
+	renderReader();
+	await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
+	const canvas = screen.getByRole('img', { name: /panel 2 of 2/i });
+	drawCanvas.mockClear();
+
+	fireEvent(window, new Event('resize'));
+
+	await waitFor(() =>
+		expect(drawCanvas).toHaveBeenCalledWith(
+			canvas,
+			expect.objectContaining({ imageUrl: firstPage.imageUrl }),
+			1
+		)
+	);
+	expect(mockRouter.replace).not.toHaveBeenCalled();
+});
+
+it('draws the linked page before loading the next page and then the rest', async () => {
+	let finishFirstDraw;
+	let finishNextImage;
+	drawCanvas.mockReturnValue(
+		new Promise((resolve) => {
+			finishFirstDraw = resolve;
+		})
+	);
+	loadImageAndCache.mockReturnValueOnce(
+		new Promise((resolve) => {
+			finishNextImage = resolve;
+		})
+	);
+
+	mockRouter.query = { page: '1' };
+	const lastPage = { ...firstPage, imageUrl: '/images/test/page-3.jpg' };
+	renderReader({ pages: [...config.pages, lastPage] });
+	expect(screen.getByRole('img', { name: /page 2 of 3/i })).toBeInTheDocument();
+	expect(screen.getByTestId('motion-logo')).toBeInTheDocument();
+	expect(loadImageAndCache).not.toHaveBeenCalled();
+
+	await act(async () => finishFirstDraw());
+	expect(loadImageAndCache.mock.calls).toEqual([[lastPage.imageUrl, 'low']]);
+
+	await act(async () => finishNextImage({}));
+	expect(loadImageAndCache.mock.calls).toEqual([
+		[lastPage.imageUrl, 'low'],
+		[firstPage.imageUrl, 'low'],
+	]);
+});
+
+it('uses horizontal arrows for panels and vertical arrows for full pages', async () => {
+	renderReader();
+
+	fireEvent.keyDown(window, { key: 'ArrowRight' });
+	expectLocation('/comic?panel=0');
+	expect(
+		screen.getByRole('img', { name: /panel 1 of 2/i })
+	).toBeInTheDocument();
+
+	fireEvent.keyDown(window, { key: 'ArrowDown' });
+	expectLocation('/comic?page=1');
+	expect(
+		screen.getByRole('button', { name: 'Previous page' })
+	).toBeInTheDocument();
+
+	fireEvent.keyDown(window, { key: 'ArrowLeft' });
+	expectLocation('/comic?panel=1');
+	expect(
+		screen.getByRole('img', { name: /panel 2 of 2/i })
+	).toBeInTheDocument();
+	await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
 });
