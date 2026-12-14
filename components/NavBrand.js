@@ -19,9 +19,15 @@ const NavBrandContainer = styled.div`
 		position: initial;
 		transform: none;
 
+		a {
+			display: grid;
+			place-items: center;
+			min-width: 4.4rem;
+			min-height: 4.4rem;
+		}
+
 		svg {
-			height: auto;
-			width: 4rem;
+			width: 3.2rem;
 		}
 	}
 `;

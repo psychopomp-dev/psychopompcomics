@@ -14,11 +14,20 @@ export const HamburgerMenu = {
 			stroke-width: 1;
 		}
 		@media only screen and (max-width: ${({ theme }) => theme.breakpoints.sm}) {
-			display: block;
+			display: grid;
+			place-items: center;
+			width: 4.4rem;
+			height: 4.4rem;
+			padding: 0;
+
+			&:focus-visible {
+				outline: 2px solid var(--brand);
+				outline-offset: 2px;
+			}
 
 			svg {
 				height: auto;
-				width: 4.2rem;
+				width: 3.6rem;
 			}
 		}
 	`,

@@ -5,7 +5,7 @@ import PsychoReader from './PsychoReader';
 import { IConfig } from './IConfig';
 import MotionMain from '../styles/MotionMain.styled';
 
-const Main = styled(MotionMain)<{ $hasFooter: boolean }>`
+const Main = styled(MotionMain)`
 	position: relative;
 	flex: 1;
 	display: flex;
@@ -14,20 +14,15 @@ const Main = styled(MotionMain)<{ $hasFooter: boolean }>`
 	padding-block-start: var(--space-ml);
 	@media (max-width: ${({ theme }) => theme.breakpoints.sm}) {
 		padding-block-start: var(--space-md);
-		height: calc(
-			100dvh - ${({ $hasFooter }) => ($hasFooter ? '12.4rem' : '8rem')}
-		);
 	}
 `;
 export default function IssueReader({
 	psychoReaderConfig,
 	path,
-	hasFooter = false,
 	nextIssue,
 }: {
 	psychoReaderConfig: IConfig;
 	path: string;
-	hasFooter?: boolean;
 	nextIssue?: string;
 }) {
 	const router = useRouter();
@@ -58,7 +53,7 @@ export default function IssueReader({
 		});
 	};
 	return (
-		<Main data-comic-reader $hasFooter={hasFooter}>
+		<Main data-comic-reader>
 			<PsychoReader
 				psychoReaderConfig={psychoReaderConfig}
 				onSlideChange={handleSlideChange}
