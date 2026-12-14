@@ -156,13 +156,25 @@ export const usePsychoClient = (
 		};
 
 		const debouncedResize = debounce(doResize, 100);
+		const resizeObserver =
+			typeof ResizeObserver === 'undefined'
+				? null
+				: new ResizeObserver((entries) => {
+					const pixelRatio = window.devicePixelRatio || 1;
+					const needsRedraw = entries.some((entry) => {
+						const canvas = entry.target as HTMLCanvasElement;
+						const rect = canvas.getBoundingClientRect();
+						return (
+							canvas.width !== Math.floor(rect.width * pixelRatio) ||
+							canvas.height !== Math.floor(rect.height * pixelRatio)
+						);
+					});
+					if (needsRedraw) debouncedResize();
+				});
+		canvasRefs.forEach((ref) => {
+			if (ref.current) resizeObserver?.observe(ref.current);
+		});
 		const handleResizeEvent = () => {
-			const canvas = canvasRefs[swiperRef.current?.activeIndex]?.current;
-			if (canvas) {
-				const ctx: CanvasRenderingContext2D | null | undefined =
-					canvas.getContext('2d');
-				ctx.clearRect(0, 0, canvas.width, canvas.height);
-			}
 			debouncedResize();
 		};
 
@@ -176,6 +188,7 @@ export const usePsychoClient = (
 		return () => {
 			window.removeEventListener('resize', handleResizeEvent);
 			document.removeEventListener('fullscreenchange', handleFullscreenEvent);
+			resizeObserver?.disconnect();
 		};
 	}, [psychoClient, canvasRefs, panelIdxRefs, getPageInfo, swiperRef]);
 
