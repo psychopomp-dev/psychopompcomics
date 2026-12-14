@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { usePsychoClient } from '../../hooks/usePsychoClient';
 import { Swiper as SwiperElement, SwiperSlide } from 'swiper/react';
 import Swiper from 'swiper';
@@ -11,6 +11,7 @@ import { Canvas } from './Canvas';
 import { IConfig } from './IConfig';
 import styled from 'styled-components';
 import FullScreenToggle, { FullscreenButton } from '../FullScreenToggle';
+import { loadImageAndCache } from '../../utils/imageCache';
 
 const StyledSwiperContainer = styled.div`
 	display: flex;
@@ -75,11 +76,14 @@ export const PsychoReader = ({
 	...swiperProps
 }: PsychoReaderProps) => {
 	const [{ initialSlide, initialPanel }] = useState(() => ({
-		initialSlide: initialSlideProp,
+		initialSlide: psychoReaderConfig.pages[initialSlideProp]
+			? initialSlideProp
+			: 0,
 		initialPanel: initialPanelProp,
 	}));
 	const {
 		canvasRefs,
+		panelIdxRefs,
 		psychoClient,
 		swiperRef,
 		handleOnSlideChangeEnd,
@@ -93,6 +97,34 @@ export const PsychoReader = ({
 		initialSlide,
 		initialPanel
 	);
+
+	const pages = psychoClient.book.pages;
+	const [activeSlide, setActiveSlide] = useState(initialSlide);
+	const [drawnPage, setDrawnPage] = useState<Page>();
+	const [preloadedNext, setPreloadedNext] = useState<Page>();
+	const preloadTask = useRef(Promise.resolve());
+
+	useEffect(() => {
+		if (!drawnPage || pages[activeSlide] !== drawnPage) return;
+		let cancelled = false;
+
+		async function preload() {
+			for (let step = 1; step < pages.length && !cancelled; step++) {
+				if (swiperRef.current && swiperRef.current.activeIndex !== activeSlide)
+					return;
+				const page = pages[(activeSlide + step) % pages.length];
+				const image = await loadImageAndCache(page.imageUrl, 'low').catch(
+					() => undefined
+				);
+				if (step === 1 && image && !cancelled) setPreloadedNext(page);
+			}
+		}
+
+		preloadTask.current = preloadTask.current.then(preload);
+		return () => {
+			cancelled = true;
+		};
+	}, [activeSlide, drawnPage, pages, swiperRef]);
 
 	const isFullScreenRef = useRef(false);
 	const swiperContainerRef = useRef(null);
@@ -137,6 +169,7 @@ export const PsychoReader = ({
 				}}
 				onSwiper={(swiper: Swiper) => {
 					swiperRef.current = swiper;
+					setActiveSlide(swiper.activeIndex);
 				}}
 				onSlideChangeTransitionEnd={(swiper: Swiper) => {
 					debug && console.log(`onSlideChangeTransitionEnd`);
@@ -158,6 +191,9 @@ export const PsychoReader = ({
 					}
 				}}
 				{...swiperProps}
+				onActiveIndexChange={(swiper: Swiper) =>
+					setActiveSlide(swiper.activeIndex)
+				}
 				slidesPerView={1}
 				spaceBetween={0}
 				centeredSlides={true}
@@ -175,6 +211,13 @@ export const PsychoReader = ({
 									objectPosition='contain'
 									page={page}
 									canvasRef={canvasRefs[index]}
+									active={index === activeSlide}
+									preloaded={
+										index === activeSlide + 1 && page === preloadedNext
+									}
+									pageIndex={index}
+									panelIndices={panelIdxRefs}
+									onDrawn={setDrawnPage}
 									initialPanel={index === initialSlide ? initialPanel : -1}
 								/>
 							</SwiperSlide>

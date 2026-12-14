@@ -44,6 +44,11 @@ interface BaseImageProps {
 	page: Page;
 	canvasRef: React.RefObject<HTMLCanvasElement>;
 	initialPanel?: number;
+	active?: boolean;
+	preloaded?: boolean;
+	pageIndex?: number;
+	panelIndices?: React.RefObject<number[]>;
+	onDrawn?: (page: Page) => void;
 }
 
 interface CanvasProps extends PropsWithRef<BaseImageProps> {}
@@ -59,6 +64,11 @@ export const Canvas = (props: CanvasProps) => {
 		objectPosition,
 		page,
 		initialPanel,
+		active = true,
+		preloaded = false,
+		pageIndex = 0,
+		panelIndices,
+		onDrawn,
 		...other
 	} = props;
 
@@ -75,38 +85,43 @@ export const Canvas = (props: CanvasProps) => {
 		loaded.page !== page ||
 		loaded.src !== src ||
 		loaded.initialPanel !== initialPanel;
-	const showOverlay = isLoading || hiddenOverlay !== loaded;
+	const showOverlay = active && (isLoading || hiddenOverlay !== loaded);
 
 	useEffect(() => {
+		const canvas = canvasRef.current;
+		if ((!active && !preloaded) || !canvas) return;
+
 		let cancelled = false;
-
-		const current: HTMLCanvasElement | null = canvasRef?.current;
+		const selectedPanel = panelIndices?.current[pageIndex] ?? initialPanel;
 		const panelIndex =
-			page.panels[initialPanel] === undefined ? -1 : initialPanel;
+			page.panels[selectedPanel] === undefined ? -1 : selectedPanel;
 
-		(async () => {
+		async function draw() {
 			try {
-				if (current) {
-					await drawCanvas(current, page, panelIndex);
-				}
+				await drawCanvas(canvas, page, panelIndex);
+				if (active && !cancelled) onDrawn?.(page);
 			} catch (error) {
 				console.error('Failed to draw comic page:', error);
 			} finally {
-				if (!cancelled) {
-					setLoaded({ canvasRef, page, src, initialPanel });
-				}
+				if (!cancelled) setLoaded({ canvasRef, page, src, initialPanel });
 			}
-		})();
+		}
 
+		void draw();
 		return () => {
 			cancelled = true;
-			const ctx: CanvasRenderingContext2D | null | undefined =
-				current?.getContext('2d');
-			if (current && ctx) {
-				ctx.clearRect(0, 0, current.width, current.height);
-			}
 		};
-	}, [canvasRef, initialPanel, page, src]);
+	}, [
+		active,
+		canvasRef,
+		initialPanel,
+		onDrawn,
+		page,
+		pageIndex,
+		panelIndices,
+		preloaded,
+		src,
+	]);
 
 	useEffect(() => {
 		if (!isLoading) {

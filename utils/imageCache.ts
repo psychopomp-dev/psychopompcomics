@@ -1,26 +1,29 @@
-// Initialize an empty object to store images
-const imageCache: { [url: string]: HTMLImageElement } = {};
+const imageCache = new Map<
+	string,
+	{ image: HTMLImageElement; loaded: Promise<HTMLImageElement> }
+>();
 
-// A function to load an image and cache it
-export async function loadImageAndCache(
-	url: string
+export function loadImageAndCache(
+	url: string,
+	priority: 'high' | 'low' = 'high'
 ): Promise<HTMLImageElement> {
-	// If the image is already in the cache, return the cached image
-	if (imageCache[url]) {
-		return imageCache[url];
+	const cached = imageCache.get(url);
+	if (cached) {
+		if (priority === 'high') cached.image.fetchPriority = 'high';
+		return cached.loaded;
 	}
 
-	// Otherwise, load the image
-	const img = new Image();
-	img.src = url;
-
-	// Wait for the image to load
-	await new Promise((resolve, reject) => {
-		img.onload = resolve;
-		img.onerror = reject;
+	const image = new Image();
+	image.fetchPriority = priority;
+	const loaded = new Promise<HTMLImageElement>((resolve, reject) => {
+		image.onload = () => resolve(image);
+		image.onerror = () => {
+			imageCache.delete(url);
+			reject(new Error(`Failed to load comic image: ${url}`));
+		};
 	});
 
-	// Store the loaded image in the cache and return it
-	imageCache[url] = img;
-	return img;
+	imageCache.set(url, { image, loaded });
+	image.src = url;
+	return loaded;
 }
