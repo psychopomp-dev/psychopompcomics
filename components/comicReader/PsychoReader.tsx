@@ -42,6 +42,21 @@ const Art = styled.div`
 		object-fit: contain;
 	}
 `;
+const EdgeButton = styled.button<{ $side: 'left' | 'right' }>`
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	${({ $side }) => $side}: 0;
+	width: 25%;
+	border: 0;
+	padding: 0;
+	background: transparent;
+	cursor: pointer;
+	&:focus-visible {
+		outline: 3px solid var(--brand);
+		outline-offset: -3px;
+	}
+`;
 const Overlay = styled.div`
 	position: absolute;
 	inset: 0;
@@ -362,10 +377,8 @@ export default function PsychoReader({
 				document.fullscreenElement === readerRef.current ||
 				(document as any).webkitFullscreenElement === readerRef.current;
 			setFullscreen(active);
-			if (!active) {
-				setControlsVisible(true);
-				setOptionsOpen(false);
-			}
+			setControlsVisible(!active);
+			setOptionsOpen(false);
 		};
 		document.addEventListener('fullscreenchange', sync);
 		document.addEventListener('webkitfullscreenchange', sync);
@@ -388,9 +401,17 @@ export default function PsychoReader({
 			} else if (element?.requestFullscreen) await element.requestFullscreen();
 			else if (element?.webkitRequestFullscreen)
 				await element.webkitRequestFullscreen();
-			else setFallback(true);
+			else {
+				setFallback(true);
+				setControlsVisible(false);
+				setOptionsOpen(false);
+			}
 		} catch {
-			if (!fullscreen) setFallback(true);
+			if (!fullscreen) {
+				setFallback(true);
+				setControlsVisible(false);
+				setOptionsOpen(false);
+			}
 		}
 	};
 
@@ -519,6 +540,10 @@ export default function PsychoReader({
 						suppressClick.current = false;
 						return;
 					}
+					if (fullscreen || fallback) {
+						void toggleFullscreen();
+						return;
+					}
 					setControlsVisible((visible) => !visible);
 					setControlsFocused(false);
 					setOptionsOpen(false);
@@ -534,17 +559,34 @@ export default function PsychoReader({
 					if (!start || !touch) return;
 					const dx = touch.clientX - start.x;
 					const dy = touch.clientY - start.y;
+					suppressClick.current = Math.abs(dx) > 10 || Math.abs(dy) > 10;
+					if (!suppressClick.current) return;
+					window.setTimeout(() => {
+						suppressClick.current = false;
+					}, 500);
 					if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
-						suppressClick.current = true;
-						window.setTimeout(() => {
-							suppressClick.current = false;
-						}, 500);
 						navigate(dx < 0 ? 1 : -1);
-					} else suppressClick.current = false;
+					}
 				}}
 			>
 				<canvas ref={canvasRef} role='img' aria-label={status} />
-				{!controlsVisible && (
+				{([-1, 1] as const).map((direction) => (
+					<EdgeButton
+						key={direction}
+						type='button'
+						$side={direction === -1 ? 'left' : 'right'}
+						aria-label={`${direction === -1 ? 'Previous' : 'Next'} ${hasPanels ? 'panel' : 'page'} from ${direction === -1 ? 'left' : 'right'} edge`}
+						onClick={(event) => {
+							event.stopPropagation();
+							if (suppressClick.current) {
+								suppressClick.current = false;
+								return;
+							}
+							navigate(direction, hasPanels ? 'guided' : 'page');
+						}}
+					/>
+				))}
+				{!controlsVisible && !fullscreen && !fallback && (
 					<ShowControls
 						ref={showControlsButton}
 						type='button'
@@ -576,7 +618,7 @@ export default function PsychoReader({
 					</Overlay>
 				)}
 			</Art>
-			{controlsVisible && (
+			{controlsVisible && !fullscreen && !fallback && (
 				<Controls
 					$bottom={controlsBottom}
 					role='group'
@@ -712,6 +754,10 @@ export default function PsychoReader({
 							>
 								Hide controls
 							</button>
+							<p>
+								Tap either edge to turn. Tap the center for controls, or to exit
+								fullscreen.
+							</p>
 							<p>
 								{hasPanels
 									? 'Left and right arrows step through panels. Up and down arrows turn pages.'
