@@ -135,15 +135,17 @@ export const usePsychoClient = (
 	}, []);
 
 	useEffect(() => {
+		const getActiveIndex = () =>
+			swiperRef.current?.activeIndex ?? initialSlideNumber ?? 0;
 		const doResize = () => {
-			psychoClient.book.pages.forEach((page, index) => {
-				const canvas = canvasRefs[index]?.current;
-				const currentPanel = panelIdxRefs.current[index];
+			const index = getActiveIndex();
+			const canvas = canvasRefs[index]?.current;
+			const page = psychoClient.book.pages[index];
+			const currentPanel = panelIdxRefs.current[index];
 
-				if (canvas && typeof currentPanel === 'number') {
-					handleResize(canvas, page, currentPanel);
-				}
-			});
+			if (canvas && page && typeof currentPanel === 'number') {
+				handleResize(canvas, page, currentPanel);
+			}
 
 			if (swiperRef.current) {
 				const swiper = swiperRef.current;
@@ -160,17 +162,18 @@ export const usePsychoClient = (
 			typeof ResizeObserver === 'undefined'
 				? null
 				: new ResizeObserver((entries) => {
-					const pixelRatio = window.devicePixelRatio || 1;
-					const needsRedraw = entries.some((entry) => {
-						const canvas = entry.target as HTMLCanvasElement;
+						const canvas = canvasRefs[getActiveIndex()]?.current;
+						if (!canvas || !entries.some(({ target }) => target === canvas))
+							return;
 						const rect = canvas.getBoundingClientRect();
-						return (
+						const pixelRatio = window.devicePixelRatio || 1;
+						if (
 							canvas.width !== Math.floor(rect.width * pixelRatio) ||
 							canvas.height !== Math.floor(rect.height * pixelRatio)
-						);
+						) {
+							debouncedResize();
+						}
 					});
-					if (needsRedraw) debouncedResize();
-				});
 		canvasRefs.forEach((ref) => {
 			if (ref.current) resizeObserver?.observe(ref.current);
 		});
@@ -190,7 +193,7 @@ export const usePsychoClient = (
 			document.removeEventListener('fullscreenchange', handleFullscreenEvent);
 			resizeObserver?.disconnect();
 		};
-	}, [psychoClient, canvasRefs, panelIdxRefs, getPageInfo, swiperRef]);
+	}, [psychoClient, canvasRefs, initialSlideNumber, swiperRef]);
 
 	const isValidPage = (book: Book, index: number) => {
 		return index >= 0 && index < book.pages.length;
