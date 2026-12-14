@@ -40,9 +40,8 @@ const MobileSocialContainer = () => {
 
 const MotionNavLinks = ({ openmenu, mobile, onClick }) => {
 	const links = [
-		'about',
 		'comics',
-		'collectibles',
+		'about',
 		// 'characters',
 		// 'artists',
 		// 'news',
@@ -65,7 +64,7 @@ const MotionNavLinks = ({ openmenu, mobile, onClick }) => {
 						ease: 'easeInOut',
 					},
 				},
-		  }
+			}
 		: {
 				visible: {
 					opacity: 1,
@@ -78,7 +77,7 @@ const MotionNavLinks = ({ openmenu, mobile, onClick }) => {
 					opacity: 0,
 					transition: { ease: 'easeInOut' },
 				},
-		  };
+			};
 	return (
 		<StyledMotionNavLinkList
 			animate={openmenu || !mobile ? 'visible' : 'hidden'}

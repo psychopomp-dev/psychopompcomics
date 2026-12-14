@@ -7,13 +7,21 @@ import SectionContainer from '../components/styles/SectionContainer.styled';
 import SeedOfCainHero from '../components/styles/SeedOfCainHero.styled';
 import { m } from 'framer-motion';
 import { FadeInDelay } from '../components/themes/MotionVariants';
+import ComicCoverGrid from '../components/ComicCoverGrid';
+import { series } from '../data/curseOfStrahd';
+import comicCovers from '../data/comicCovers.json';
 
 const DynamicPsychoDescription = dynamic(
 	() => import('../components/styles/PsychoDescription.styled')
 );
-const DynamicThreeUpNft = dynamic(
-	() => import('../components/styles/ThreeUpNft.styled')
-);
+const moreToRead = [
+	{ src: series.issues[0].cover, alt: series.title, uri: series.path },
+	{
+		src: comicCovers['shoebox'],
+		alt: 'Psycho Shorts',
+		uri: '/comics#psycho-shorts',
+	},
+];
 
 export default function Home() {
 	return (
@@ -31,7 +39,12 @@ export default function Home() {
 						>
 							<DynamicPsychoDescription />
 						</m.div>
-						<DynamicThreeUpNft />
+						<div
+							style={{ maxWidth: '72rem', margin: 'var(--space-xl) auto 0' }}
+						>
+							<h2>More to read</h2>
+							<ComicCoverGrid comics={moreToRead} compact />
+						</div>
 					</SectionContainer>
 				</StyledSection>
 			</MotionMain>

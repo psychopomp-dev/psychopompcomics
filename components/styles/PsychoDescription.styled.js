@@ -1,6 +1,7 @@
 import styled, { useTheme } from 'styled-components';
 import LogoWithText from '../LogoWithText';
 import { m } from 'framer-motion';
+import ReadIssueLink from './ReadIssueLink.styled';
 
 const PsychoDescriptionContainer = styled.div`
 	display: flex;
@@ -50,13 +51,15 @@ export default function PsychoDescription() {
 				/>
 			</PsychoDescriptionImage>
 			<PsychoDescriptionText>
-				<h2>A New Kind of Comic Studio</h2>
+				<h2>The Seed of Cain</h2>
 				<hr />
 				<p>
-					{
-						'Psychopomp Comics will guide you into another realm. We are digitally native, NFT-powered and artist-centric. We use these values to disrupt the industry and provide unique experiene that bridges the legacy and digital world'
-					}
+					After something goes wrong with Levitron’s Cogs, a late-night radio
+					broadcast may be the only clue to what happened.
 				</p>
+				<ReadIssueLink href='/comics/seed-of-cain/issue1'>
+					Read issue 1 →
+				</ReadIssueLink>
 			</PsychoDescriptionText>
 		</PsychoDescriptionContainer>
 	);

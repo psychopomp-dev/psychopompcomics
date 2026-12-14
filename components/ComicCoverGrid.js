@@ -1,0 +1,93 @@
+import styled, { css } from 'styled-components';
+import Image from 'next/image';
+import NoScrollLink from './NoScrollLink';
+
+const Grid = styled.div`
+	margin-top: var(--space-lg);
+	width: 100%;
+	display: grid;
+	grid-gap: var(--space-lg);
+	overflow: visible;
+	margin-bottom: var(--space-ms);
+
+	${({ $compact, theme }) =>
+		$compact
+			? css`
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				`
+			: css`
+					max-width: calc(80rem + (var(--space-lg) * 3));
+					grid-template-columns: repeat(4, 1fr);
+
+					@media (max-width: ${theme.breakpoints.md}) {
+						max-width: calc(60rem + (var(--space-lg) * 2));
+						grid-template-columns: repeat(3, 1fr);
+					}
+
+					@media (max-width: ${theme.breakpoints.sm}) {
+						max-width: calc(40rem + (var(--space-lg)));
+						grid-template-columns: repeat(2, 1fr);
+						margin-left: auto;
+						margin-right: auto;
+					}
+				`}
+`;
+
+const Card = styled.article`
+	background-color: var(--surface2);
+	box-shadow: var(--box-shadow-xs);
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	padding-bottom: var(--space-md);
+	align-self: end;
+
+	&:hover {
+		transition: all 0.2s ease-in-out;
+		box-shadow: var(--box-shadow-ms);
+	}
+
+	&:active {
+		transition: all 0.2s ease-in-out;
+		box-shadow: var(--box-shadow-xxs);
+	}
+
+	span {
+		flex-grow: 1;
+	}
+
+	img,
+	h4 {
+		cursor: pointer;
+		padding-left: var(--space-md);
+		padding-right: var(--space-md);
+	}
+`;
+
+const ImageContainer = styled.div`
+	position: relative;
+`;
+
+export default function ComicCoverGrid({ comics, compact = false }) {
+	return (
+		<Grid $compact={compact}>
+			{comics.map((comic) => (
+				<Card key={comic.alt}>
+					<NoScrollLink href={comic.uri}>
+						<ImageContainer>
+							<Image
+								{...comic.src}
+								alt={comic.alt}
+								unoptimized
+								style={{ width: '100%', height: 'auto' }}
+							/>
+						</ImageContainer>
+					</NoScrollLink>
+					<NoScrollLink href={comic.uri}>
+						<h4>{comic.alt}</h4>
+					</NoScrollLink>
+				</Card>
+			))}
+		</Grid>
+	);
+}

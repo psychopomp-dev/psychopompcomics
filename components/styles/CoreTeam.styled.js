@@ -95,7 +95,6 @@ export default function CoreTeam() {
 					/>
 				</CoreTeamMemberImage>
 				<h4>Ian</h4>
-				<h4>Chief Wagmi Officer</h4>
 				<h4>
 					<a
 						href='https://twitter.com/RoninRosewater'
