@@ -108,13 +108,8 @@ const NavInnerContainer = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	@media only screen and (max-width: ${({ theme }) => theme.breakpoints.md}) {
-		width: 100%;
-		padding-bottom: var(--space-lg);
-	}
 	@media (max-width: ${({ theme }) => theme.breakpoints.sm}) {
 		justify-content: space-between;
-		padding-bottom: initial;
 	}
 `;
 

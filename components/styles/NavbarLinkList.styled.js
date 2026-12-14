@@ -26,6 +26,22 @@ export const StyledMotionNavLinkList = styled(m.ul)`
 		margin: 0 1rem;
 		height: 80%;
 	}
+	@media not all and (max-width: ${({ theme }) => theme.breakpoints.sm}) {
+		margin: 0;
+		li > div {
+			padding-block: 0;
+		}
+		li > div > a {
+			display: grid;
+			align-items: center;
+			min-height: 4.4rem;
+			font-size: var(--font-size-ms);
+		}
+		li + li:before {
+			height: 2.2rem;
+		}
+	}
+
 	@media only screen and (max-width: ${({ theme }) => theme.breakpoints.sm}) {
 		li:last-child {
 			display: initial;

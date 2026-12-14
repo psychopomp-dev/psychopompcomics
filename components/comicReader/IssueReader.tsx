@@ -11,9 +11,7 @@ const Main = styled(MotionMain)<{ $hasFooter: boolean }>`
 	display: flex;
 	flex-direction: column;
 	min-height: 24rem;
-	height: calc(
-		100dvh - ${({ $hasFooter }) => ($hasFooter ? '16.9rem' : '12.5rem')}
-	);
+	padding-block-start: var(--space-ml);
 	@media (max-width: ${({ theme }) => theme.breakpoints.sm}) {
 		padding-block-start: var(--space-md);
 		height: calc(
@@ -60,7 +58,7 @@ export default function IssueReader({
 		});
 	};
 	return (
-		<Main $hasFooter={hasFooter}>
+		<Main data-comic-reader $hasFooter={hasFooter}>
 			<PsychoReader
 				psychoReaderConfig={psychoReaderConfig}
 				onSlideChange={handleSlideChange}
