@@ -43,7 +43,7 @@ export default function App({ Component, pageProps }) {
 	}, [router.events]);
 	return (
 		<>
-			<HeadTag />
+			<HeadTag readerConfig={pageProps.config ?? pageProps.psychoReaderConfig} />
 			{/* Google Tag Manager - Global base code */}
 			<Script
 				id='google-tag-manager'
