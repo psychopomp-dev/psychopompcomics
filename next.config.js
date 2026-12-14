@@ -41,7 +41,10 @@ let nextConfig = {
 		],
 	},
 	async redirects() {
-		return comicImageRedirects();
+		return [
+			...comicImageRedirects(),
+			{ source: '/collectibles', destination: '/comics', permanent: true },
+		];
 	},
 	reactStrictMode: true,
 	compiler: {

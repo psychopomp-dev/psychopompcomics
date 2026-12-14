@@ -15,8 +15,8 @@ describe('Home Page', () => {
 				</ThemeProvider>
 			</>
 		);
-		await screen.findByRole('heading', { name: 'A New Kind of Comic Studio' });
-		await screen.findByRole('heading', { name: 'Digitally Native' });
+		await screen.findByRole('heading', { name: 'The Seed of Cain' });
+		await screen.findByRole('heading', { name: 'More to read' });
 	};
 
 	it('should render the hero banner', async () => {
@@ -33,6 +33,23 @@ describe('Home Page', () => {
 			name: /seed of cain logo/i,
 		});
 		expect(socLogo).toBeInTheDocument();
+	});
+
+	it('links readers to the first issue and more comics', async () => {
+		await renderHomePage();
+		expect(
+			screen.getByRole('link', { name: 'Read issue 1 →' })
+		).toHaveAttribute('href', '/comics/seed-of-cain/issue1');
+		expect(
+			screen
+				.getAllByRole('link', { name: 'The Mists Remember' })
+				.some((link) => link.getAttribute('href') === '/curse-of-strahd')
+		).toBe(true);
+		expect(
+			screen
+				.getAllByRole('link', { name: 'Psycho Shorts' })
+				.some((link) => link.getAttribute('href') === '/comics#psycho-shorts')
+		).toBe(true);
 	});
 
 	it('should render an email input', async () => {
