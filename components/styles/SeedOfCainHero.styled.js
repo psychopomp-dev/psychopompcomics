@@ -3,10 +3,10 @@ import styled from 'styled-components';
 import Image from 'next/image';
 
 // Import images
-import SeedOfCainSuperNear from '../../images/seed-of-cain/super-near.png';
-import SeedOfCainNear from '../../images/seed-of-cain/near.png';
-import SeedOfCainMid from '../../images/seed-of-cain/mid.png';
-import SeedOfCainFar from '../../images/seed-of-cain/far.png';
+import SeedOfCainSuperNear from '../../images/seed-of-cain/super-near-lossless.webp';
+import SeedOfCainNear from '../../images/seed-of-cain/near-high.webp';
+import SeedOfCainMid from '../../images/seed-of-cain/mid-high.webp';
+import SeedOfCainFar from '../../images/seed-of-cain/far-high.webp';
 import SeedOfCainLogo from '../../images/seed-of-cain/logo.png';
 
 // Styled components
@@ -50,9 +50,6 @@ const SeedOfCainLogoContainer = styled(m.div)`
 // Component
 export default function SeedOfCainHero() {
 	const { scrollY } = useScroll();
-	const aspectRatio = 3076 / 1649;
-	const imageWidthVh = 140 * aspectRatio;
-	const imageWidth = `${imageWidthVh}vh`;
 
 	// Framer motion transforms for each layer
 	const superNearTransform = useTransform(scrollY, [0, 500], [0, -2000]);
@@ -70,7 +67,7 @@ export default function SeedOfCainHero() {
 					src={SeedOfCainSuperNear}
 					alt='Specs and dust, top most image layer'
 					fill
-					sizes={imageWidth}
+					unoptimized
 				/>
 			</ParallaxLayer>
 			<ParallaxLayer style={{ y: nearTransform, zIndex: 3, translateX: '-50%' }} topoffsetrem={10}>
@@ -78,7 +75,7 @@ export default function SeedOfCainHero() {
 					src={SeedOfCainNear}
 					alt='Colonel Frost holding a pistol and standing in a pile of dead robots, second image layer'
 					fill
-					sizes={imageWidth}
+					unoptimized
 				/>
 			</ParallaxLayer>
 			<ParallaxLayer style={{ y: midTransform, zIndex: 2, translateX: '-50%' }}>
@@ -86,7 +83,7 @@ export default function SeedOfCainHero() {
 					src={SeedOfCainMid}
 					alt='Robots stand menacingly in a row behind Colonel Frost, third image layer'
 					fill
-					sizes={imageWidth}
+					unoptimized
 				/>
 			</ParallaxLayer>
 			<ParallaxLayer style={{ y: farTransform, zIndex: 1, translateX: '-50%' }}>
@@ -94,7 +91,7 @@ export default function SeedOfCainHero() {
 					src={SeedOfCainFar}
 					alt='A city scape with a red sky and smoldering buildings, fourth image layer '
 					fill
-					sizes={imageWidth}
+					unoptimized
 				/>
 			</ParallaxLayer>
 			<SeedOfCainLogoContainer
