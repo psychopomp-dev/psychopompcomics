@@ -1,267 +1,667 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { usePsychoClient } from '../../hooks/usePsychoClient';
-import { Swiper as SwiperElement, SwiperSlide } from 'swiper/react';
-import Swiper from 'swiper';
-import { Pagination, A11y } from 'swiper/modules';
-import Page from './Page';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-import { Canvas } from './Canvas';
-import { IConfig } from './IConfig';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
-import FullScreenToggle, { FullscreenButton } from '../FullScreenToggle';
+import { IConfig } from './IConfig';
+import { Client } from './PsychoClient';
+import {
+	drawCanvas,
+	zoomPan,
+	getDrawImagePropsFromPage,
+} from '../../utils/CanvasHelper';
 import { loadImageAndCache } from '../../utils/imageCache';
+import MotionLogo from '../styles/MotionLogo.styled';
+import { FullscreenIcon } from '../styles/FullScreenIcon';
+import { FullscreenExitIcon } from '../styles/FullScreenExitIcon';
 
-const StyledSwiperContainer = styled.div`
+const Reader = styled.section<{ $fallback: boolean }>`
+	width: 100%;
+	height: 100%;
+	min-height: 0;
 	display: flex;
-	flex-wrap: wrap;
-	align-items: stretch;
-	width: 100%;
-	height: 100%;
-
-	.swiperSlide {
-		display: flex;
-		justify-content: center;
+	flex-direction: column;
+	background: ${({ theme }) => theme.texturedBackground};
+	background-size: ${({ theme }) => theme.texturedBackgroundSize};
+	color: #fff;
+	${({ $fallback }) =>
+		$fallback &&
+		'position: fixed; inset: 0; z-index: var(--z-index-fullscreen); width: 100%; height: 100dvh;'}
+	&:fullscreen {
+		width: 100%;
+		height: 100%;
 	}
 `;
-
-const StyledSwiperElement = styled(SwiperElement)`
-	width: 100%;
-	height: 100%;
-
-	.swiper-button-prev,
-	.swiper-button-next {
+const Art = styled.div`
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	touch-action: pan-y;
+	canvas {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+`;
+const Overlay = styled.div`
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--surface1);
+	text-align: center;
+	padding: 1rem;
+	svg {
+		width: 35%;
+		max-width: 12rem;
+	}
+`;
+const ShowControls = styled.button`
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+	z-index: 2;
+	opacity: 0;
+	min-height: 44px;
+	border: 1px solid var(--brand);
+	border-radius: 4px;
+	padding: 0.5rem;
+	background: var(--surface1);
+	color: #fff;
+	cursor: pointer;
+	&:focus-visible {
+		opacity: 1;
+		outline: 3px solid var(--brand);
+	}
+`;
+const Controls = styled.div`
+	position: relative;
+	padding: 4px 8px max(4px, env(safe-area-inset-bottom));
+	background: var(--surface1);
+	font-size: 14px;
+	button {
 		border: 0;
+		border-radius: 4px;
 		background: transparent;
+		color: inherit;
+		cursor: pointer;
+		font: inherit;
+		&:hover:not(:disabled) {
+			color: var(--brand);
+		}
+		&:disabled {
+			opacity: 0.35;
+			cursor: default;
+		}
+	}
+	button:focus-visible,
+	a:focus-visible {
+		outline: 2px solid var(--brand);
+		outline-offset: 2px;
 	}
 `;
+const Toolbar = styled.div`
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	button {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		flex: 0 0 44px;
+		padding: 0;
+	}
+`;
+const Chevron = styled.span<{ $direction: 'left' | 'right' | 'down' }>`
+	display: inline-block;
+	width: 9px;
+	height: 9px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(
+		${({ $direction }) => ({ left: '135deg', right: '-45deg', down: '45deg' })[$direction]}
+	);
+`;
+const PagePicker = styled.label`
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 10px;
+	min-height: 44px;
+	border-radius: 4px;
+	font-variant-numeric: tabular-nums;
+	&:hover {
+		color: var(--brand);
+	}
+	&:focus-within {
+		outline: 2px solid var(--brand);
+		outline-offset: 2px;
+	}
+	select {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		opacity: 0;
+		cursor: pointer;
+		font-size: 16px;
+	}
+	small {
+		display: block;
+		font-size: 0.85em;
+		text-align: center;
+	}
+`;
+const MoreIcon = styled.span`
+	width: 3px;
+	height: 3px;
+	border-radius: 50%;
+	background: currentColor;
+	box-shadow:
+		-5px 0 currentColor,
+		5px 0 currentColor;
+`;
+const Options = styled.div`
+	position: absolute;
+	right: max(8px, calc(50% - 174px));
+	bottom: calc(100% + 8px);
+	z-index: 3;
+	display: grid;
+	gap: 4px;
+	width: min(248px, calc(100% - 16px));
+	padding: 8px;
+	border: 1px solid var(--brand);
+	border-radius: 6px;
+	background: var(--surface1);
+	button {
+		min-height: 44px;
+		padding: 6px 12px;
+		text-align: left;
+	}
+	button[aria-pressed='true'] {
+		background: var(--brand);
+		color: var(--text-on-brand);
+	}
+	p {
+		margin: 4px 12px;
+		font-size: 13px;
+	}
+`;
+const EndLink = styled.a`
+	display: block;
+	width: max-content;
+	margin: 0 auto;
+	padding: 8px 12px;
+	color: var(--brand);
+`;
 
-interface FullscreenOptions {
-	enable?: boolean;
-	ButtonComponent?: React.ElementType;
-	handleFullscreen?: (containerRef: React.RefObject<any>) => void;
-}
-interface PsychoReaderProps {
+type Position = { pageIndex: number; panelIndex: number };
+type Mode = 'page' | 'guided';
+type LoadState = 'loading' | 'ready' | 'error';
+
+export default function PsychoReader({
+	psychoReaderConfig,
+	initialSlide = 0,
+	initialPanel = -1,
+	onSlideChange,
+	nextIssue,
+}: {
 	psychoReaderConfig: IConfig;
-	debug?: boolean;
-	onNavigationNext?: (swiper: any, psychoClient: any) => void;
-	onNavigationPrev?: (swiper: any, psychoClient: any) => void;
-	onSlideChangeEnd?: (swiper: any, psychoClient: any) => void;
-	onTouchStart?: (swiper: any, psychoClient: any) => void;
-	onTouchEnd?: (swiper: any, psychoClient: any) => void;
-	onSlideChange?: (slideNumber: number, panelNumber: number) => void;
-	CustomSwiperContainer?: React.ElementType;
-	CustomSwiperElement?: React.ElementType;
-	CustomFullscreenButton?: React.ElementType;
-	fullscreen?: boolean | FullscreenOptions;
 	initialSlide?: number;
 	initialPanel?: number;
-}
-
-export const PsychoReader = ({
-	psychoReaderConfig,
-	debug = false,
-	onNavigationNext,
-	onNavigationPrev,
-	onSlideChangeEnd,
-	onTouchStart,
-	onTouchEnd,
-	onSlideChange,
-	CustomSwiperContainer = StyledSwiperContainer,
-	CustomSwiperElement = StyledSwiperElement,
-	fullscreen = false,
-	initialSlide: initialSlideProp = 0,
-	initialPanel: initialPanelProp = -1,
-	...swiperProps
-}: PsychoReaderProps) => {
-	const [{ initialSlide, initialPanel }] = useState(() => ({
-		initialSlide: psychoReaderConfig.pages[initialSlideProp]
-			? initialSlideProp
-			: 0,
-		initialPanel: initialPanelProp,
+	onSlideChange?: (page: number, panel: number) => void;
+	nextIssue?: string;
+}) {
+	const [pages] = useState(() => Client(psychoReaderConfig).book.pages);
+	const [position, setPosition] = useState<Position>(() => ({
+		pageIndex: initialSlide,
+		panelIndex: initialPanel,
 	}));
-	const {
-		canvasRefs,
-		panelIdxRefs,
-		psychoClient,
-		swiperRef,
-		handleOnSlideChangeEnd,
-		navigateToPanel,
-		handleOnSliderStart,
-		handleOnSliderEnd,
-	} = usePsychoClient(
-		psychoReaderConfig,
-		debug,
-		onSlideChange,
-		initialSlide,
-		initialPanel
+	const [mode, setMode] = useState<Mode>(initialPanel >= 0 ? 'guided' : 'page');
+	const [loadState, setLoadState] = useState<LoadState>('loading');
+	const [retry, setRetry] = useState(0);
+	const [firstDrawn, setFirstDrawn] = useState(false);
+	const [showProgress, setShowProgress] = useState(false);
+	const [fullscreen, setFullscreen] = useState(false);
+	const [controlsVisible, setControlsVisible] = useState(true);
+	const [optionsOpen, setOptionsOpen] = useState(false);
+	const optionsButton = useRef<HTMLButtonElement>(null);
+	const suppressClick = useRef(false);
+	const [fallback, setFallback] = useState(false);
+	const readerRef = useRef<HTMLElement>(null);
+	const canvasRef = useRef<HTMLCanvasElement>(null);
+	const touchRef = useRef<{ x: number; y: number } | null>(null);
+	const drawn = useRef<Position | null>(null);
+	const [drawnPage, setDrawnPage] = useState<number | null>(null);
+	const preloadTask = useRef(Promise.resolve());
+	const { pageIndex, panelIndex } = position;
+	const page = pages[pageIndex];
+	const hasPanels = pages.some((item) => item.panels.length > 0);
+	const atStart = pageIndex === 0 && (mode === 'page' || panelIndex <= 0);
+	const atEnd =
+		pageIndex === pages.length - 1 &&
+		(mode === 'page' || panelIndex >= page.panels.length - 1);
+	const pageStatus = `Page ${pageIndex + 1} of ${pages.length}`;
+	const panelStatus =
+		panelIndex >= 0 ? `Panel ${panelIndex + 1} of ${page.panels.length}` : '';
+	const status = panelStatus ? `${pageStatus}, ${panelStatus}` : pageStatus;
+	const fullscreenLabel =
+		fullscreen || fallback ? 'Exit fullscreen' : 'Enter fullscreen';
+
+	const update = useCallback(
+		(next: Position) => {
+			setPosition(next);
+			onSlideChange?.(next.pageIndex, next.panelIndex);
+		},
+		[onSlideChange]
+	);
+	const navigate = useCallback(
+		(direction: -1 | 1, navigationMode = mode) => {
+			let next: Position;
+			if (
+				navigationMode === 'guided' &&
+				direction === 1 &&
+				panelIndex < page.panels.length - 1
+			) {
+				next = { pageIndex, panelIndex: panelIndex + 1 };
+			} else if (
+				navigationMode === 'guided' &&
+				direction === -1 &&
+				panelIndex > 0
+			) {
+				next = { pageIndex, panelIndex: panelIndex - 1 };
+			} else {
+				const index = pageIndex + direction;
+				if (index < 0 || index >= pages.length) return;
+				const count = pages[index].panels.length;
+				next = {
+					pageIndex: index,
+					panelIndex:
+						navigationMode === 'guided' && count
+							? direction === 1
+								? 0
+								: count - 1
+							: -1,
+				};
+			}
+			setMode(navigationMode);
+			update(next);
+		},
+		[mode, page, pageIndex, pages, panelIndex, update]
 	);
 
-	const pages = psychoClient.book.pages;
-	const [activeSlide, setActiveSlide] = useState(initialSlide);
-	const [drawnPage, setDrawnPage] = useState<Page>();
-	const [preloadedNext, setPreloadedNext] = useState<Page>();
-	const preloadTask = useRef(Promise.resolve());
+	useEffect(() => {
+		const keydown = (event: KeyboardEvent) => {
+			const target = event.target as HTMLElement;
+			if (
+				target &&
+				(target.isContentEditable ||
+					/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))
+			)
+				return;
+			if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+				return;
+			if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+				event.preventDefault();
+				navigate(
+					event.key === 'ArrowRight' ? 1 : -1,
+					hasPanels ? 'guided' : 'page'
+				);
+			}
+			if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+				event.preventDefault();
+				navigate(event.key === 'ArrowDown' ? 1 : -1, 'page');
+			}
+			if (event.key === 'Escape' && optionsOpen) {
+				setOptionsOpen(false);
+				optionsButton.current?.focus();
+			} else if (event.key === 'Escape' && !fullscreen) {
+				if (fallback) setFallback(false);
+				setControlsVisible(true);
+			}
+		};
+		window.addEventListener('keydown', keydown);
+		return () => window.removeEventListener('keydown', keydown);
+	}, [navigate, fallback, fullscreen, hasPanels, optionsOpen]);
 
 	useEffect(() => {
-		if (!drawnPage || pages[activeSlide] !== drawnPage) return;
-		let cancelled = false;
-
-		async function preload() {
-			for (let step = 1; step < pages.length && !cancelled; step++) {
-				if (swiperRef.current && swiperRef.current.activeIndex !== activeSlide)
-					return;
-				const page = pages[(activeSlide + step) % pages.length];
-				const image = await loadImageAndCache(page.imageUrl, 'low').catch(
-					() => undefined
-				);
-				if (step === 1 && image && !cancelled) setPreloadedNext(page);
+		const sync = () => {
+			const active =
+				document.fullscreenElement === readerRef.current ||
+				(document as any).webkitFullscreenElement === readerRef.current;
+			setFullscreen(active);
+			if (!active) {
+				setControlsVisible(true);
+				setOptionsOpen(false);
 			}
+		};
+		document.addEventListener('fullscreenchange', sync);
+		document.addEventListener('webkitfullscreenchange', sync);
+		return () => {
+			document.removeEventListener('fullscreenchange', sync);
+			document.removeEventListener('webkitfullscreenchange', sync);
+		};
+	}, []);
+	const toggleFullscreen = async () => {
+		const element = readerRef.current as any;
+		if (fallback) {
+			setFallback(false);
+			setControlsVisible(true);
+			return;
 		}
+		try {
+			if (fullscreen) {
+				if (document.exitFullscreen) await document.exitFullscreen();
+				else await (document as any).webkitExitFullscreen?.();
+			} else if (element?.requestFullscreen) await element.requestFullscreen();
+			else if (element?.webkitRequestFullscreen)
+				await element.webkitRequestFullscreen();
+			else setFallback(true);
+		} catch {
+			if (!fullscreen) setFallback(true);
+		}
+	};
 
+	useEffect(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		let cancelled = false;
+		setLoadState('loading');
+		setShowProgress(false);
+		const timer = window.setTimeout(() => setShowProgress(true), 500);
+		const draw = async () => {
+			try {
+				const previous = drawn.current;
+				const reduced = window.matchMedia?.(
+					'(prefers-reduced-motion: reduce)'
+				).matches;
+				if (
+					previous &&
+					previous.pageIndex === pageIndex &&
+					previous.panelIndex !== panelIndex &&
+					!reduced
+				) {
+					await zoomPan(
+						canvas,
+						page.imageUrl,
+						getDrawImagePropsFromPage(page, canvas, previous.panelIndex),
+						getDrawImagePropsFromPage(page, canvas, panelIndex)
+					);
+				} else await drawCanvas(canvas, page, panelIndex);
+				if (!cancelled) {
+					drawn.current = { pageIndex, panelIndex };
+					setDrawnPage(pageIndex);
+					setLoadState('ready');
+					setFirstDrawn(true);
+				}
+			} catch {
+				if (!cancelled) {
+					drawn.current = null;
+					setLoadState('error');
+				}
+			}
+		};
+		void draw();
+		return () => {
+			cancelled = true;
+			window.clearTimeout(timer);
+		};
+	}, [page, pageIndex, panelIndex, retry]);
+	useEffect(() => {
+		const canvas = canvasRef.current;
+		if (
+			!canvas ||
+			loadState !== 'ready' ||
+			drawnPage !== pageIndex ||
+			drawn.current?.panelIndex !== panelIndex
+		)
+			return;
+		let cancelled = false;
+		let timer: ReturnType<typeof setTimeout>;
+		const resize = () => {
+			const rect = canvas.getBoundingClientRect();
+			const ratio = window.devicePixelRatio || 1;
+			if (
+				canvas.width === Math.floor(rect.width * ratio) &&
+				canvas.height === Math.floor(rect.height * ratio)
+			)
+				return;
+			clearTimeout(timer);
+			timer = setTimeout(() => {
+				void drawCanvas(canvas, page, panelIndex).catch(() => {
+					if (!cancelled) setLoadState('error');
+				});
+			}, 100);
+		};
+		const observer =
+			typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(resize);
+		observer?.observe(canvas);
+		window.addEventListener('resize', resize);
+		return () => {
+			cancelled = true;
+			clearTimeout(timer);
+			observer?.disconnect();
+			window.removeEventListener('resize', resize);
+		};
+	}, [
+		page,
+		pageIndex,
+		panelIndex,
+		fullscreen,
+		fallback,
+		loadState,
+		drawnPage,
+		controlsVisible,
+	]);
+	useEffect(() => {
+		if (loadState !== 'ready' || drawnPage !== pageIndex) return;
+		let cancelled = false;
+		const preload = async () => {
+			for (let step = 1; step < pages.length && !cancelled; step++) {
+				await loadImageAndCache(
+					pages[(pageIndex + step) % pages.length].imageUrl,
+					'low'
+				).catch(() => undefined);
+			}
+		};
 		preloadTask.current = preloadTask.current.then(preload);
 		return () => {
 			cancelled = true;
 		};
-	}, [activeSlide, drawnPage, pages, swiperRef]);
-
-	const isFullScreenRef = useRef(false);
-	const swiperContainerRef = useRef(null);
-
-	const handleFullscreen = () => {
-		if (!swiperContainerRef.current) return;
-
-		if (isFullScreenRef.current) {
-			// Exit fullscreen mode
-			document.exitFullscreen?.();
-			(document as any).webkitExitFullscreen?.(); // Safari
-		} else {
-			// Enter fullscreen mode
-			swiperContainerRef.current.requestFullscreen?.();
-			(swiperContainerRef.current as any).webkitRequestFullscreen?.(); // Safari
-		}
-
-		// We're toggling, so just invert the current value
-		isFullScreenRef.current = !isFullScreenRef.current;
-	};
-
-	let enableFullscreen = false;
-	let CustomFullscreenButton: React.ElementType = FullscreenButton;
-	let customHandleFullscreen:
-		((containerRef: React.RefObject<any>) => void) | null = null;
-
-	if (typeof fullscreen === 'boolean') {
-		enableFullscreen = fullscreen;
-	} else if (typeof fullscreen === 'object') {
-		enableFullscreen = fullscreen.enable || false;
-		CustomFullscreenButton = fullscreen.ButtonComponent || FullscreenButton;
-		customHandleFullscreen = fullscreen.handleFullscreen || null;
-	}
+	}, [loadState, drawnPage, pageIndex, pages]);
 
 	return (
-		<CustomSwiperContainer ref={swiperContainerRef}>
-			<CustomSwiperElement
-				allowTouchMove={true}
-				modules={[Pagination, A11y]}
-				pagination={{
-					type: 'fraction',
-				}}
-				onSwiper={(swiper: Swiper) => {
-					swiperRef.current = swiper;
-					setActiveSlide(swiper.activeIndex);
-				}}
-				onSlideChangeTransitionEnd={(swiper: Swiper) => {
-					debug && console.log(`onSlideChangeTransitionEnd`);
-					handleOnSlideChangeEnd(swiper, psychoClient);
-					if (onSlideChangeEnd) {
-						onSlideChangeEnd(swiper, psychoClient);
+		<Reader ref={readerRef} $fallback={fallback} aria-label='Comic reader'>
+			<Art
+				onClick={() => {
+					if (suppressClick.current) {
+						suppressClick.current = false;
+						return;
 					}
+					if (!controlsVisible) setControlsVisible(true);
+					else if (optionsOpen) setOptionsOpen(false);
 				}}
-				onTouchStart={(swiper: Swiper) => {
-					handleOnSliderStart(swiper);
-					if (onTouchStart) {
-						onTouchStart(swiper, psychoClient);
-					}
+				onTouchStart={(event) => {
+					const touch = event.touches[0];
+					touchRef.current = { x: touch.clientX, y: touch.clientY };
 				}}
-				onTouchEnd={(swiper: Swiper) => {
-					handleOnSliderEnd(swiper);
-					if (onTouchEnd) {
-						onTouchEnd(swiper, psychoClient);
-					}
+				onTouchEnd={(event) => {
+					const start = touchRef.current;
+					const touch = event.changedTouches[0];
+					touchRef.current = null;
+					if (!start || !touch) return;
+					const dx = touch.clientX - start.x;
+					const dy = touch.clientY - start.y;
+					if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+						suppressClick.current = true;
+						window.setTimeout(() => {
+							suppressClick.current = false;
+						}, 500);
+						navigate(dx < 0 ? 1 : -1);
+					} else suppressClick.current = false;
 				}}
-				{...swiperProps}
-				onActiveIndexChange={(swiper: Swiper) =>
-					setActiveSlide(swiper.activeIndex)
-				}
-				slidesPerView={1}
-				spaceBetween={0}
-				centeredSlides={true}
-				initialSlide={initialSlide}
 			>
-				{!!psychoClient.book &&
-					psychoClient.book.pages.map((page: Page, index: number) => {
-						debug && console.log(`page.displayImage ${page.displayImage}`);
-						return (
-							<SwiperSlide key={page.imageUrl}>
-								<Canvas
-									src={page.displayImage}
-									width={page.pageDimensions.width}
-									height={page.pageDimensions.height}
-									objectPosition='contain'
-									page={page}
-									canvasRef={canvasRefs[index]}
-									active={index === activeSlide}
-									preloaded={
-										index === activeSlide + 1 && page === preloadedNext
-									}
-									pageIndex={index}
-									panelIndices={panelIdxRefs}
-									onDrawn={setDrawnPage}
-									initialPanel={index === initialSlide ? initialPanel : -1}
-								/>
-							</SwiperSlide>
-						);
-					})}
-				<button
-					type='button'
-					className='swiper-button-prev'
-					aria-label='Previous panel'
-					onClick={() => {
-						const swiper = swiperRef.current;
-						if (!swiper) return;
-						swiper.slidePrev();
-						navigateToPanel(swiper, psychoClient, 'prev');
-						onNavigationPrev?.(swiper, psychoClient);
-					}}
-				/>
-				<button
-					type='button'
-					className='swiper-button-next'
-					aria-label='Next panel'
-					onClick={() => {
-						const swiper = swiperRef.current;
-						if (!swiper) return;
-						swiper.slideNext();
-						navigateToPanel(swiper, psychoClient, 'next');
-						onNavigationNext?.(swiper, psychoClient);
-					}}
-				/>
-				{enableFullscreen && (
-					<FullScreenToggle
-						ButtonComponent={CustomFullscreenButton}
-						handleFullscreen={() => {
-							handleFullscreen();
-							if (customHandleFullscreen) {
-								customHandleFullscreen(swiperContainerRef);
-							}
+				<canvas ref={canvasRef} role='img' aria-label={status} />
+				{!controlsVisible && (
+					<ShowControls
+						type='button'
+						autoFocus
+						onClick={(event) => {
+							event.stopPropagation();
+							setControlsVisible(true);
 						}}
-					/>
+					>
+						Show controls
+					</ShowControls>
 				)}
-			</CustomSwiperElement>
-		</CustomSwiperContainer>
+				{loadState === 'loading' && (!firstDrawn || showProgress) && (
+					<Overlay role='status' aria-label='Loading page'>
+						{!firstDrawn ? <MotionLogo loop /> : 'Loading page…'}
+					</Overlay>
+				)}
+				{loadState === 'error' && (
+					<Overlay>
+						<div>
+							<p role='alert'>Could not load this page.</p>
+							<button
+								type='button'
+								onClick={() => setRetry((value) => value + 1)}
+							>
+								Retry page
+							</button>
+						</div>
+					</Overlay>
+				)}
+			</Art>
+			{controlsVisible && (
+				<Controls role='group' aria-label='Reading controls'>
+					<Toolbar>
+						<button
+							type='button'
+							aria-label={mode === 'page' ? 'Previous page' : 'Previous panel'}
+							title={mode === 'page' ? 'Previous page' : 'Previous panel'}
+							disabled={atStart}
+							onClick={() => navigate(-1)}
+						>
+							<Chevron $direction='left' aria-hidden='true' />
+						</button>
+						<PagePicker>
+							<span aria-live='polite' aria-atomic='true'>
+								{pageStatus}
+								{panelStatus && <small>{panelStatus}</small>}
+							</span>
+							<Chevron $direction='down' aria-hidden='true' />
+							<select
+								aria-label='Jump to page'
+								value={pageIndex}
+								onChange={(event) => {
+									const index = Number(event.target.value);
+									update({
+										pageIndex: index,
+										panelIndex:
+											mode === 'guided' && pages[index].panels.length ? 0 : -1,
+									});
+								}}
+							>
+								{pages.map((_, index) => (
+									<option key={index} value={index}>
+										{index + 1}
+									</option>
+								))}
+							</select>
+						</PagePicker>
+						<button
+							type='button'
+							aria-label={mode === 'page' ? 'Next page' : 'Next panel'}
+							title={mode === 'page' ? 'Next page' : 'Next panel'}
+							disabled={atEnd}
+							onClick={() => navigate(1)}
+						>
+							<Chevron $direction='right' aria-hidden='true' />
+						</button>
+						<button
+							type='button'
+							aria-label={fullscreenLabel}
+							title={fullscreenLabel}
+							onClick={toggleFullscreen}
+						>
+							{fullscreen || fallback ? (
+								<FullscreenExitIcon alt='' />
+							) : (
+								<FullscreenIcon alt='' />
+							)}
+						</button>
+						<button
+							type='button'
+							ref={optionsButton}
+							aria-label='Reading options'
+							title='Reading options'
+							aria-expanded={optionsOpen}
+							onClick={() => setOptionsOpen(!optionsOpen)}
+						>
+							<MoreIcon aria-hidden='true' />
+						</button>
+					</Toolbar>
+					{atEnd && (
+						<EndLink href={nextIssue || '/comics'}>
+							{nextIssue ? 'Next issue' : 'Back to comics'}
+						</EndLink>
+					)}
+					{optionsOpen && (
+						<Options role='group' aria-label='Reading options'>
+							{hasPanels && (
+								<>
+									<button
+										type='button'
+										aria-pressed={mode === 'page'}
+										onClick={() => {
+											setMode('page');
+											update({ pageIndex, panelIndex: -1 });
+											setOptionsOpen(false);
+											optionsButton.current?.focus();
+										}}
+									>
+										Page view
+									</button>
+									<button
+										type='button'
+										aria-pressed={mode === 'guided'}
+										onClick={() => {
+											setMode('guided');
+											const nextPanel =
+												mode === 'guided'
+													? panelIndex
+													: page.panels.length
+														? 0
+														: -1;
+											update({ pageIndex, panelIndex: nextPanel });
+											setOptionsOpen(false);
+											optionsButton.current?.focus();
+										}}
+									>
+										Guided view
+									</button>
+								</>
+							)}
+							<button
+								type='button'
+								onClick={() => {
+									setControlsVisible(false);
+									setOptionsOpen(false);
+								}}
+							>
+								Hide controls
+							</button>
+							<p>
+								{hasPanels
+									? 'Left and right arrows step through panels. Up and down arrows turn pages.'
+									: 'Use the arrow keys to turn pages.'}
+							</p>
+						</Options>
+					)}
+				</Controls>
+			)}
+		</Reader>
 	);
-};
-
-export default PsychoReader;
-export { FullscreenButton, StyledSwiperContainer, StyledSwiperElement };
+}
