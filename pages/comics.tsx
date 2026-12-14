@@ -3,6 +3,7 @@ const DynamicFooter = dynamic(() => import('../components/Footer'));
 import MotionMain from '../components/styles/MotionMain.styled';
 import { series } from '../data/curseOfStrahd';
 import comicCovers from '../data/comicCovers.json';
+import coverPreviews from '../data/comicCoverPreviews.json';
 import StyledSection from '../components/styles/StyledSection.styled';
 import SectionContainer from '../components/styles/SectionContainer.styled';
 import ComicCoverGrid from '../components/ComicCoverGrid';
@@ -10,30 +11,40 @@ import ComicCoverGrid from '../components/ComicCoverGrid';
 const psychoShorts = [
 	{
 		src: comicCovers['protocol-7'],
+		previewSrc: coverPreviews['protocol-7'],
 		alt: 'Protocol 7',
 		uri: '/comics/protocol-7/issue1',
 	},
 	{
 		src: comicCovers['comes-an-upsr'],
+		previewSrc: coverPreviews['comes-an-upsr'],
 		alt: 'Comes an Upsr',
 		uri: '/comics/comes-an-upsr/issue1',
 	},
 	{
 		src: comicCovers['the-pilgrim'],
+		previewSrc: coverPreviews['the-pilgrim'],
 		alt: 'The Pilgrim',
 		uri: '/comics/the-pilgrim/issue1',
 	},
 	{
 		src: comicCovers['shoebox'],
+		previewSrc: coverPreviews['shoebox'],
 		alt: 'Shoebox',
 		uri: '/comics/shoebox/issue1',
 	},
 ];
 
 const comics = [
-	{ src: series.issues[0].cover, alt: series.title, uri: series.path },
+	{
+		src: series.issues[0].cover,
+		previewSrc: coverPreviews['curse-of-strahd'],
+		alt: series.title,
+		uri: series.path,
+	},
 	{
 		src: comicCovers['seed-of-cain'],
+		previewSrc: coverPreviews['seed-of-cain'],
 		alt: 'Seed Of Cain',
 		uri: '/seed-of-cain',
 	},
