@@ -92,7 +92,7 @@ class Page {
 				this.ref.current,
 				to
 			);
-			zoomPan(this.ref.current, this.imageUrl, canvasPropsOld, canvasPropsNew);
+			zoomPan(this.ref.current, this, canvasPropsOld, canvasPropsNew, to);
 			// this.currentPanel = to;
 			// console.log('currentPanel NOW: ' + to);
 			return to;

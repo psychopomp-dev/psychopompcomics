@@ -9,6 +9,7 @@ export interface IDimensions {
 }
 
 export interface IPanel {
+	imageUrl?: string;
 	center: ICenter;
 	dimensions: IDimensions;
 }

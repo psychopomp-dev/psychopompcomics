@@ -1,7 +1,7 @@
 {
 	"pages": [
 		{
-			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/f88dafcc04109922/0.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/0.jpg",
 			"panels": [
 				{
 					"center": {
@@ -11,7 +11,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 337
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/0-0.jpg"
 				},
 				{
 					"center": {
@@ -21,7 +22,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 377
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/0-1.jpg"
 				},
 				{
 					"center": {
@@ -31,7 +33,8 @@
 					"dimensions": {
 						"w": 516,
 						"h": 431
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/0-2.jpg"
 				},
 				{
 					"center": {
@@ -41,7 +44,8 @@
 					"dimensions": {
 						"w": 508,
 						"h": 431
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/0-3.jpg"
 				},
 				{
 					"center": {
@@ -51,7 +55,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 391
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/0-4.jpg"
 				}
 			],
 			"pageDimensions": {
@@ -60,7 +65,7 @@
 			}
 		},
 		{
-			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/04eb9cf6d3d06774/1.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/1.jpg",
 			"panels": [
 				{
 					"center": {
@@ -70,7 +75,8 @@
 					"dimensions": {
 						"w": 445,
 						"h": 356
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/1-0.jpg"
 				},
 				{
 					"center": {
@@ -80,7 +86,8 @@
 					"dimensions": {
 						"w": 579,
 						"h": 356
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/1-1.jpg"
 				},
 				{
 					"center": {
@@ -90,7 +97,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 395
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/1-2.jpg"
 				},
 				{
 					"center": {
@@ -100,7 +108,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 289
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/1-3.jpg"
 				},
 				{
 					"center": {
@@ -110,7 +119,8 @@
 					"dimensions": {
 						"w": 471,
 						"h": 285
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/1-4.jpg"
 				},
 				{
 					"center": {
@@ -120,7 +130,8 @@
 					"dimensions": {
 						"w": 553,
 						"h": 285
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/1-5.jpg"
 				},
 				{
 					"center": {
@@ -130,7 +141,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 211
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/1-6.jpg"
 				}
 			],
 			"pageDimensions": {
@@ -139,176 +151,117 @@
 			}
 		},
 		{
-			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/e9fb053e9234226b/2.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/2.jpg",
 			"panels": [
 				{
 					"center": {
-						"x": 177.0,
-						"y": 177.0
+						"x": 170.0,
+						"y": 153.5
 					},
 					"dimensions": {
-						"w": 354,
-						"h": 354
-					}
+						"w": 340,
+						"h": 307
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/2-0.jpg"
 				},
 				{
 					"center": {
-						"x": 522.0,
-						"y": 177.0
+						"x": 510.0,
+						"y": 153.5
 					},
 					"dimensions": {
-						"w": 336,
-						"h": 354
-					}
+						"w": 340,
+						"h": 307
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/2-1.jpg"
 				},
 				{
 					"center": {
-						"x": 857.0,
-						"y": 177.0
+						"x": 852.0,
+						"y": 153.5
 					},
 					"dimensions": {
-						"w": 334,
-						"h": 354
-					}
+						"w": 344,
+						"h": 307
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/2-2.jpg"
 				},
 				{
 					"center": {
-						"x": 188.0,
-						"y": 524.5
+						"x": 133.5,
+						"y": 441.0
 					},
 					"dimensions": {
-						"w": 376,
-						"h": 341
-					}
+						"w": 267,
+						"h": 268
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/2-3.jpg"
 				},
 				{
 					"center": {
-						"x": 700.0,
-						"y": 524.5
+						"x": 645.5,
+						"y": 441.0
 					},
 					"dimensions": {
-						"w": 648,
-						"h": 341
-					}
-				},
-				{
-					"center": {
-						"x": 256.5,
-						"y": 855.5
+						"w": 757,
+						"h": 268
 					},
-					"dimensions": {
-						"w": 513,
-						"h": 321
-					}
-				},
-				{
-					"center": {
-						"x": 768.5,
-						"y": 855.5
-					},
-					"dimensions": {
-						"w": 511,
-						"h": 321
-					}
-				},
-				{
-					"center": {
-						"x": 139.0,
-						"y": 1276.0
-					},
-					"dimensions": {
-						"w": 278,
-						"h": 520
-					}
-				},
-				{
-					"center": {
-						"x": 651.0,
-						"y": 1276.0
-					},
-					"dimensions": {
-						"w": 746,
-						"h": 520
-					}
-				}
-			],
-			"pageDimensions": {
-				"w": 1024,
-				"h": 1536
-			}
-		},
-		{
-			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/f88dafcc04109922/3.jpg",
-			"panels": [
-				{
-					"center": {
-						"x": 257.0,
-						"y": 181.0
-					},
-					"dimensions": {
-						"w": 514,
-						"h": 362
-					}
-				},
-				{
-					"center": {
-						"x": 769.0,
-						"y": 181.0
-					},
-					"dimensions": {
-						"w": 510,
-						"h": 362
-					}
-				},
-				{
-					"center": {
-						"x": 257.0,
-						"y": 538.0
-					},
-					"dimensions": {
-						"w": 514,
-						"h": 352
-					}
-				},
-				{
-					"center": {
-						"x": 769.0,
-						"y": 538.0
-					},
-					"dimensions": {
-						"w": 510,
-						"h": 352
-					}
-				},
-				{
-					"center": {
-						"x": 257.0,
-						"y": 873.0
-					},
-					"dimensions": {
-						"w": 514,
-						"h": 318
-					}
-				},
-				{
-					"center": {
-						"x": 769.0,
-						"y": 873.0
-					},
-					"dimensions": {
-						"w": 510,
-						"h": 318
-					}
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/2-4.jpg"
 				},
 				{
 					"center": {
 						"x": 512.0,
-						"y": 1284.0
+						"y": 734.0
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 504
-					}
+						"h": 318
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/2-5.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1051.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 316
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/2-6.jpg"
+				},
+				{
+					"center": {
+						"x": 195.0,
+						"y": 1372.5
+					},
+					"dimensions": {
+						"w": 390,
+						"h": 327
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/2-7.jpg"
+				},
+				{
+					"center": {
+						"x": 581.0,
+						"y": 1372.5
+					},
+					"dimensions": {
+						"w": 382,
+						"h": 327
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/2-8.jpg"
+				},
+				{
+					"center": {
+						"x": 898.0,
+						"y": 1372.5
+					},
+					"dimensions": {
+						"w": 252,
+						"h": 327
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/2-9.jpg"
 				}
 			],
 			"pageDimensions": {
@@ -317,7 +270,157 @@
 			}
 		},
 		{
-			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/f88dafcc04109922/4.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/3.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 512.0,
+						"y": 153.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 307
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/3-0.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 460.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 307
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/3-1.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 767.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 307
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/3-2.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1074.5
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 307
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/3-3.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1382.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 308
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/3-4.jpg"
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		},
+		{
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/4.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 512.0,
+						"y": 152.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 304
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/4-0.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 451.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 294
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/4-1.jpg"
+				},
+				{
+					"center": {
+						"x": 256.0,
+						"y": 760.5
+					},
+					"dimensions": {
+						"w": 512,
+						"h": 325
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/4-2.jpg"
+				},
+				{
+					"center": {
+						"x": 768.0,
+						"y": 760.5
+					},
+					"dimensions": {
+						"w": 512,
+						"h": 325
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/4-3.jpg"
+				},
+				{
+					"center": {
+						"x": 247.0,
+						"y": 1074.5
+					},
+					"dimensions": {
+						"w": 494,
+						"h": 303
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/4-4.jpg"
+				},
+				{
+					"center": {
+						"x": 759.0,
+						"y": 1074.5
+					},
+					"dimensions": {
+						"w": 530,
+						"h": 303
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/4-5.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1381.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 310
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/4-6.jpg"
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		},
+		{
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/5.jpg",
 			"panels": [
 				{
 					"center": {
@@ -327,7 +430,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 355
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/5-0.jpg"
 				},
 				{
 					"center": {
@@ -337,7 +441,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 101
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/5-1.jpg"
 				},
 				{
 					"center": {
@@ -347,7 +452,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 680
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/5-2.jpg"
 				},
 				{
 					"center": {
@@ -357,7 +463,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 400
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/5-3.jpg"
 				}
 			],
 			"pageDimensions": {
@@ -366,57 +473,73 @@
 			}
 		},
 		{
-			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/f88dafcc04109922/5.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/6.jpg",
 			"panels": [
 				{
 					"center": {
 						"x": 512.0,
-						"y": 187.0
+						"y": 164.0
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 374
-					}
+						"h": 328
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/6-0.jpg"
 				},
 				{
 					"center": {
 						"x": 512.0,
-						"y": 559.5
+						"y": 480.0
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 371
-					}
-				},
-				{
-					"center": {
-						"x": 240.0,
-						"y": 928.0
+						"h": 304
 					},
-					"dimensions": {
-						"w": 480,
-						"h": 366
-					}
-				},
-				{
-					"center": {
-						"x": 752.0,
-						"y": 928.0
-					},
-					"dimensions": {
-						"w": 544,
-						"h": 366
-					}
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/6-1.jpg"
 				},
 				{
 					"center": {
 						"x": 512.0,
-						"y": 1323.5
+						"y": 776.5
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 425
-					}
+						"h": 289
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/6-2.jpg"
+				},
+				{
+					"center": {
+						"x": 232.5,
+						"y": 1077.5
+					},
+					"dimensions": {
+						"w": 465,
+						"h": 313
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/6-3.jpg"
+				},
+				{
+					"center": {
+						"x": 744.5,
+						"y": 1077.5
+					},
+					"dimensions": {
+						"w": 559,
+						"h": 313
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/6-4.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1385.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 302
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/6-5.jpg"
 				}
 			],
 			"pageDimensions": {
@@ -425,7 +548,7 @@
 			}
 		},
 		{
-			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/f88dafcc04109922/6.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/7.jpg",
 			"panels": [
 				{
 					"center": {
@@ -435,7 +558,8 @@
 					"dimensions": {
 						"w": 513,
 						"h": 456
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/7-0.jpg"
 				},
 				{
 					"center": {
@@ -445,7 +569,8 @@
 					"dimensions": {
 						"w": 511,
 						"h": 456
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/7-1.jpg"
 				},
 				{
 					"center": {
@@ -455,7 +580,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 157
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/7-2.jpg"
 				},
 				{
 					"center": {
@@ -465,7 +591,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 586
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/7-3.jpg"
 				},
 				{
 					"center": {
@@ -475,7 +602,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 337
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/7-4.jpg"
 				}
 			],
 			"pageDimensions": {
@@ -484,57 +612,126 @@
 			}
 		},
 		{
-			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/f88dafcc04109922/7.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/8.jpg",
 			"panels": [
 				{
 					"center": {
 						"x": 512.0,
-						"y": 225.0
+						"y": 186.0
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 450
-					}
+						"h": 372
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/8-0.jpg"
 				},
 				{
 					"center": {
-						"x": 235.5,
-						"y": 642.0
+						"x": 248.0,
+						"y": 480.5
 					},
 					"dimensions": {
-						"w": 471,
-						"h": 384
-					}
+						"w": 496,
+						"h": 217
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/8-1.jpg"
 				},
 				{
 					"center": {
-						"x": 747.5,
-						"y": 642.0
+						"x": 760.0,
+						"y": 480.5
 					},
 					"dimensions": {
-						"w": 553,
-						"h": 384
-					}
+						"w": 528,
+						"h": 217
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/8-2.jpg"
+				},
+				{
+					"center": {
+						"x": 272.5,
+						"y": 706.5
+					},
+					"dimensions": {
+						"w": 545,
+						"h": 235
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/8-3.jpg"
+				},
+				{
+					"center": {
+						"x": 784.5,
+						"y": 706.5
+					},
+					"dimensions": {
+						"w": 479,
+						"h": 235
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/8-4.jpg"
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 824
+			}
+		},
+		{
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/9.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 512.0,
+						"y": 140.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 280
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/9-0.jpg"
 				},
 				{
 					"center": {
 						"x": 512.0,
-						"y": 1026.5
+						"y": 420.0
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 385
-					}
+						"h": 280
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/9-1.jpg"
 				},
 				{
 					"center": {
 						"x": 512.0,
-						"y": 1377.5
+						"y": 700.0
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 317
-					}
+						"h": 280
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/9-2.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 990.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 300
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/9-3.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1338.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 396
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/9-4.jpg"
 				}
 			],
 			"pageDimensions": {
@@ -543,77 +740,84 @@
 			}
 		},
 		{
-			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/f88dafcc04109922/8.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/10.jpg",
 			"panels": [
 				{
 					"center": {
 						"x": 256.0,
-						"y": 150.0
+						"y": 146.5
 					},
 					"dimensions": {
 						"w": 512,
-						"h": 300
-					}
+						"h": 293
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/10-0.jpg"
 				},
 				{
 					"center": {
 						"x": 768.0,
-						"y": 150.0
+						"y": 146.5
 					},
 					"dimensions": {
 						"w": 512,
-						"h": 300
-					}
+						"h": 293
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/10-1.jpg"
 				},
 				{
 					"center": {
 						"x": 512.0,
-						"y": 457.5
+						"y": 439.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 292
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/10-2.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 742.5
 					},
 					"dimensions": {
 						"w": 1024,
 						"h": 315
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/10-3.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1034.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 268
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/10-4.jpg"
 				},
 				{
 					"center": {
 						"x": 256.0,
-						"y": 765.0
+						"y": 1352.0
 					},
 					"dimensions": {
 						"w": 512,
-						"h": 300
-					}
+						"h": 368
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/10-5.jpg"
 				},
 				{
 					"center": {
 						"x": 768.0,
-						"y": 765.0
+						"y": 1352.0
 					},
 					"dimensions": {
 						"w": 512,
-						"h": 300
-					}
-				},
-				{
-					"center": {
-						"x": 512.0,
-						"y": 1101.5
+						"h": 368
 					},
-					"dimensions": {
-						"w": 1024,
-						"h": 373
-					}
-				},
-				{
-					"center": {
-						"x": 512.0,
-						"y": 1412.0
-					},
-					"dimensions": {
-						"w": 1024,
-						"h": 248
-					}
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/10-6.jpg"
 				}
 			],
 			"pageDimensions": {
@@ -622,57 +826,62 @@
 			}
 		},
 		{
-			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/f88dafcc04109922/9.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/11.jpg",
 			"panels": [
 				{
 					"center": {
 						"x": 512.0,
-						"y": 163.5
+						"y": 168.5
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 327
-					}
-				},
-				{
-					"center": {
-						"x": 256.5,
-						"y": 485.5
+						"h": 337
 					},
-					"dimensions": {
-						"w": 513,
-						"h": 317
-					}
-				},
-				{
-					"center": {
-						"x": 768.5,
-						"y": 485.5
-					},
-					"dimensions": {
-						"w": 511,
-						"h": 317
-					}
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/11-0.jpg"
 				},
 				{
 					"center": {
 						"x": 512.0,
-						"y": 941.0
+						"y": 492.5
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 594
-					}
+						"h": 311
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/11-1.jpg"
 				},
 				{
 					"center": {
 						"x": 512.0,
-						"y": 1387.0
+						"y": 820.0
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 298
-					}
+						"h": 344
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/11-2.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1128.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 272
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/11-3.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1400.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 272
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/11-4.jpg"
 				}
 			],
 			"pageDimensions": {
@@ -681,7 +890,93 @@
 			}
 		},
 		{
-			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/f88dafcc04109922/10.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/12.jpg",
+			"panels": [
+				{
+					"center": {
+						"x": 268.5,
+						"y": 146.5
+					},
+					"dimensions": {
+						"w": 537,
+						"h": 293
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/12-0.jpg"
+				},
+				{
+					"center": {
+						"x": 780.5,
+						"y": 146.5
+					},
+					"dimensions": {
+						"w": 487,
+						"h": 293
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/12-1.jpg"
+				},
+				{
+					"center": {
+						"x": 265.5,
+						"y": 426.5
+					},
+					"dimensions": {
+						"w": 531,
+						"h": 267
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/12-2.jpg"
+				},
+				{
+					"center": {
+						"x": 777.5,
+						"y": 426.5
+					},
+					"dimensions": {
+						"w": 493,
+						"h": 267
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/12-3.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 700.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 280
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/12-4.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1040.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 400
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/12-5.jpg"
+				},
+				{
+					"center": {
+						"x": 512.0,
+						"y": 1388.0
+					},
+					"dimensions": {
+						"w": 1024,
+						"h": 296
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/12-6.jpg"
+				}
+			],
+			"pageDimensions": {
+				"w": 1024,
+				"h": 1536
+			}
+		},
+		{
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/13.jpg",
 			"panels": [
 				{
 					"center": {
@@ -691,7 +986,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 325
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/13-0.jpg"
 				},
 				{
 					"center": {
@@ -701,7 +997,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 336
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/13-1.jpg"
 				},
 				{
 					"center": {
@@ -711,7 +1008,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 309
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/13-2.jpg"
 				},
 				{
 					"center": {
@@ -721,7 +1019,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 272
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/13-3.jpg"
 				},
 				{
 					"center": {
@@ -731,7 +1030,8 @@
 					"dimensions": {
 						"w": 1024,
 						"h": 294
-					}
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/13-4.jpg"
 				}
 			],
 			"pageDimensions": {
@@ -740,57 +1040,62 @@
 			}
 		},
 		{
-			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/f88dafcc04109922/11.jpg",
+			"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/14.jpg",
 			"panels": [
 				{
 					"center": {
 						"x": 512.0,
-						"y": 174.5
+						"y": 168.0
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 349
-					}
+						"h": 336
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/14-0.jpg"
 				},
 				{
 					"center": {
 						"x": 512.0,
-						"y": 494.0
+						"y": 506.5
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 290
-					}
+						"h": 341
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/14-1.jpg"
 				},
 				{
 					"center": {
 						"x": 512.0,
-						"y": 801.0
+						"y": 835.5
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 324
-					}
+						"h": 317
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/14-2.jpg"
 				},
 				{
 					"center": {
 						"x": 512.0,
-						"y": 1168.0
+						"y": 1164.5
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 410
-					}
+						"h": 341
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/14-3.jpg"
 				},
 				{
 					"center": {
 						"x": 512.0,
-						"y": 1454.5
+						"y": 1435.5
 					},
 					"dimensions": {
 						"w": 1024,
-						"h": 163
-					}
+						"h": 201
+					},
+					"imageUrl": "https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-1/ed4-9f8465450aa2/panels/14-4.jpg"
 				}
 			],
 			"pageDimensions": {

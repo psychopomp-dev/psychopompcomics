@@ -19,17 +19,47 @@ function stateFor(canvas: HTMLCanvasElement): CanvasState {
 	return state;
 }
 
+function loadPanelOverlay(
+	canvas: HTMLCanvasElement,
+	ctx: CanvasRenderingContext2D,
+	page: Page,
+	panelIndex: number,
+	version: number
+) {
+	const panel = page.panels[panelIndex];
+	if (!panel?.imageUrl) return;
+
+	const detail = loadImageAndCache(panel.imageUrl).catch(() => null);
+	const { width, height } = panel.panelDimensions;
+	return (view: DrawImageProps) => {
+		void detail.then((image) => {
+			if (!image || stateFor(canvas).version !== version) return;
+			const scaleX = view.scaledWidth / page.pageDimensions.width;
+			const scaleY = view.scaledHeight / page.pageDimensions.height;
+			ctx.drawImage(
+				image,
+				view.offsetX + (panel.center.x - width / 2) * scaleX,
+				view.offsetY + (panel.center.y - height / 2) * scaleY,
+				width * scaleX,
+				height * scaleY
+			);
+		});
+	};
+}
+
 export async function zoomPan(
 	canvas: HTMLCanvasElement,
-	imgUrl: string,
+	page: Page,
 	canvasPropsStart: DrawImageProps,
-	canvasPropsEnd: DrawImageProps
+	canvasPropsEnd: DrawImageProps,
+	panelIndex: number
 ) {
 	const state = stateFor(canvas);
 	const version = ++state.version;
 	const ctx = canvas.getContext('2d');
 	if (!ctx) return;
-	const img = await loadImageAndCache(imgUrl);
+	const overlay = loadPanelOverlay(canvas, ctx, page, panelIndex, version);
+	const img = await loadImageAndCache(page.imageUrl);
 	if (state.version !== version) return;
 	const start = state.current || canvasPropsStart;
 	let frame = 0;
@@ -62,6 +92,7 @@ export async function zoomPan(
 		);
 		state.current = current;
 		if (frame < 60) window.requestAnimationFrame(animate);
+		else overlay?.(current);
 	}
 
 	window.requestAnimationFrame(animate);
@@ -187,12 +218,12 @@ export async function drawCanvas(
 	// update the canvas dimensions
 	canvas.width = getCanvasDimension(canvas, Dimension.Width);
 	canvas.height = getCanvasDimension(canvas, Dimension.Height);
-	// redraw the current panel
-	let ctx: CanvasRenderingContext2D | null | undefined =
-		canvas.getContext('2d');
+	const ctx = canvas.getContext('2d');
+	if (!ctx) return;
+	const overlay = loadPanelOverlay(canvas, ctx, page, panelIndex, version);
 	const img = await loadImageAndCache(page.imageUrl);
 
-	if (ctx && state.version === version) {
+	if (state.version === version) {
 		const { offsetX, offsetY, scaledWidth, scaledHeight } =
 			getDrawImagePropsFromPage(page, canvas, panelIndex);
 
@@ -204,6 +235,7 @@ export async function drawCanvas(
 			scaledWidth, //scales the image up/down to fit the canvas
 			scaledHeight //scales the image up/down to fit the canvas
 		);
+		overlay?.(state.current);
 	}
 }
 
