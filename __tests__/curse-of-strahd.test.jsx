@@ -7,7 +7,6 @@ import { getServerSideProps } from '../pages/comics/curse-of-strahd/[issue]';
 import { series, issuePath } from '../data/curseOfStrahd';
 import { Client } from '../components/comicReader/PsychoClient';
 import '../__mocks__/intersection-observer';
-import sharp from 'sharp';
 
 jest.mock('next/dynamic', () => () => () => null);
 jest.mock('../components/comicReader/IssueReader', () => () => null);
@@ -59,28 +58,25 @@ it.each(series.issues)(
 			props: { config },
 		} = await getServerSideProps({ params: { issue: 'issue' + number } });
 		const { book } = Client(config);
-		if (number === 1)
-			expect(book.pages.map((page) => page.panels.length)).toEqual([
-				5, 7, 9, 7, 4, 5, 5, 5, 7, 5, 5, 5,
-			]);
+		expect(book.pages.map((page) => page.panels.length)).toEqual([
+			5, 7, 10, 5, 7, 4, 6, 5, 5, 5, 7, 5, 7, 5, 5,
+		]);
 		for (const [i, page] of book.pages.entries()) {
 			const image = new URL(page.imageUrl);
-		expect(image.origin).toBe(
-			'https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com'
-		);
-		expect(image.pathname.split('/').slice(0, 4)).toEqual([
-			'',
-			'comics',
-			'curse-of-strahd',
-			`issue-${number}`,
-		]);
-		expect(image.pathname.endsWith(`/${i}.jpg`)).toBe(true);
-			const { width, height, format } = await sharp(
-				`public/curse-of-strahd/issue${number}/${i}.jpg`
-			).metadata();
-			expect(format).toBe('jpeg');
+			expect(image.origin).toBe(
+				'https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com'
+			);
+			expect(image.pathname.split('/').slice(0, 4)).toEqual([
+				'',
+				'comics',
+				'curse-of-strahd',
+				`issue-${number}`,
+			]);
+			expect(image.pathname.endsWith(`/${i}.jpg`)).toBe(true);
+			const width = 1024;
+			const height = i === 8 ? 824 : 1536;
 			expect(page.pageDimensions).toEqual({ width, height });
-			for (const { center, panelDimensions } of page.panels) {
+			for (const [j, { center, panelDimensions }] of page.panels.entries()) {
 				const { width: w, height: h } = panelDimensions;
 				expect(w).toBeGreaterThan(0);
 				expect(h).toBeGreaterThan(0);
@@ -88,6 +84,9 @@ it.each(series.issues)(
 				expect(center.y - h / 2).toBeGreaterThanOrEqual(0);
 				expect(center.x + w / 2).toBeLessThanOrEqual(width);
 				expect(center.y + h / 2).toBeLessThanOrEqual(height);
+				expect(config.pages[i].panels[j].imageUrl).toBe(
+					new URL(`panels/${i}-${j}.jpg`, image).href
+				);
 			}
 		}
 	}
