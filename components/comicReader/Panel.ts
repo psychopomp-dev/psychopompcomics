@@ -13,10 +13,12 @@ interface Point {
 }
 
 class Panel {
+	imageUrl?: string;
 	panelDimensions: PanelDimension;
 	center: Point;
 
 	constructor(options: IPanel) {
+		this.imageUrl = options.imageUrl;
 		this.panelDimensions = {
 			width: options.dimensions.w,
 			height: options.dimensions.h,

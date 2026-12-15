@@ -436,9 +436,10 @@ export default function PsychoReader({
 				) {
 					await zoomPan(
 						canvas,
-						page.imageUrl,
+						page,
 						getDrawImagePropsFromPage(page, canvas, previous.panelIndex),
-						getDrawImagePropsFromPage(page, canvas, panelIndex)
+						getDrawImagePropsFromPage(page, canvas, panelIndex),
+						panelIndex
 					);
 				} else await drawCanvas(canvas, page, panelIndex);
 				if (!cancelled) {
