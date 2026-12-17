@@ -390,3 +390,48 @@ it('uses the edge controls to move one page in an issue without mapped panels', 
 	expectLocation('/comic');
 	await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
 });
+
+it('zooms into the tapped panel and returns to the whole page on a second tap', async () => {
+	const rect = jest
+		.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect')
+		.mockReturnValue({ left: 100, top: 40, width: 1000, height: 800 });
+	const context = jest
+		.spyOn(HTMLCanvasElement.prototype, 'getContext')
+		.mockReturnValue({ drawImage: jest.fn() });
+	const matchMedia = window.matchMedia;
+	window.matchMedia = jest.fn().mockReturnValue({ matches: true });
+	drawCanvas.mockImplementation(
+		jest.requireActual('../utils/CanvasHelper').drawCanvas
+	);
+
+	const panels = [250, 750].map((x) => ({
+		center: { x, y: 750 },
+		dimensions: { w: 400, h: 1000 },
+	}));
+
+	try {
+		renderReader({ pages: [{ ...firstPage, panels }] });
+		await screen.findByRole('img', { name: 'Page 1 of 1' });
+		await waitFor(() => expect(screen.queryByTestId('motion-logo')).toBeNull());
+		const canvas = screen.getByRole('img', { name: 'Page 1 of 1' });
+
+		fireEvent.click(canvas, { clientX: 150, clientY: 440 });
+		expect(mockRouter.replace).not.toHaveBeenCalled();
+
+		await act(async () =>
+			fireEvent.click(canvas, { clientX: 735, clientY: 440 })
+		);
+		expectLocation('/comic?panel=1');
+		expect(canvas).toHaveAccessibleName('Page 1 of 1, Panel 2 of 2');
+
+		await act(async () =>
+			fireEvent.click(canvas, { clientX: 600, clientY: 440 })
+		);
+		expectLocation('/comic');
+		expect(canvas).toHaveAccessibleName('Page 1 of 1');
+	} finally {
+		rect.mockRestore();
+		context.mockRestore();
+		window.matchMedia = matchMedia;
+	}
+});

@@ -19,6 +19,41 @@ function stateFor(canvas: HTMLCanvasElement): CanvasState {
 	return state;
 }
 
+export function panelAtPoint(
+	canvas: HTMLCanvasElement,
+	page: Page,
+	clientX: number,
+	clientY: number,
+	activePanel: number
+): number {
+	const view = canvasStates.get(canvas)?.current;
+	if (!view?.scaledWidth || !view.scaledHeight) return -1;
+
+	const bounds = canvas.getBoundingClientRect();
+	const scale = Math.min(
+		bounds.width / canvas.width,
+		bounds.height / canvas.height
+	);
+	if (!scale) return -1;
+
+	const canvasX =
+		(clientX - bounds.left - (bounds.width - canvas.width * scale) / 2) / scale;
+	const canvasY =
+		(clientY - bounds.top - (bounds.height - canvas.height * scale) / 2) /
+		scale;
+	const x =
+		((canvasX - view.offsetX) * page.pageDimensions.width) / view.scaledWidth;
+	const y =
+		((canvasY - view.offsetY) * page.pageDimensions.height) / view.scaledHeight;
+
+	return page.panels.findIndex(
+		({ center, panelDimensions }, index) =>
+			(activePanel < 0 || activePanel === index) &&
+			Math.abs(x - center.x) <= panelDimensions.width / 2 &&
+			Math.abs(y - center.y) <= panelDimensions.height / 2
+	);
+}
+
 function loadPanelOverlay(
 	canvas: HTMLCanvasElement,
 	ctx: CanvasRenderingContext2D,

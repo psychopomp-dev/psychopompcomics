@@ -6,6 +6,7 @@ import {
 	drawCanvas,
 	zoomPan,
 	getDrawImagePropsFromPage,
+	panelAtPoint,
 } from '../../utils/CanvasHelper';
 import { loadImageAndCache } from '../../utils/imageCache';
 import MotionLogo from '../styles/MotionLogo.styled';
@@ -47,7 +48,7 @@ const EdgeButton = styled.button<{ $side: 'left' | 'right' }>`
 	top: 0;
 	bottom: 0;
 	${({ $side }) => $side}: 0;
-	width: 25%;
+	width: clamp(44px, 12%, 88px);
 	border: 0;
 	padding: 0;
 	background: transparent;
@@ -73,11 +74,11 @@ const Overlay = styled.div`
 `;
 const ShowControls = styled.button`
 	position: absolute;
-	top: 0.5rem;
-	right: 0.5rem;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
 	z-index: 2;
 	opacity: 0;
-	pointer-events: none;
 	min-height: 44px;
 	border: 1px solid var(--brand);
 	border-radius: 4px;
@@ -87,7 +88,6 @@ const ShowControls = styled.button`
 	cursor: pointer;
 	&:focus {
 		opacity: 1;
-		pointer-events: auto;
 		outline: 3px solid var(--brand);
 	}
 `;
@@ -278,8 +278,8 @@ export default function PsychoReader({
 	const panelStatus =
 		panelIndex >= 0 ? `Panel ${panelIndex + 1} of ${page.panels.length}` : '';
 	const status = panelStatus ? `${pageStatus}, ${panelStatus}` : pageStatus;
-	const fullscreenLabel =
-		fullscreen || fallback ? 'Exit fullscreen' : 'Enter fullscreen';
+	const inFullscreen = fullscreen || fallback;
+	const fullscreenLabel = inFullscreen ? 'Exit fullscreen' : 'Enter fullscreen';
 
 	const update = useCallback(
 		(next: Position) => {
@@ -536,12 +536,32 @@ export default function PsychoReader({
 	return (
 		<Reader ref={readerRef} $fallback={fallback} aria-label='Comic reader'>
 			<Art
-				onClick={() => {
+				onClick={(event) => {
 					if (suppressClick.current) {
 						suppressClick.current = false;
 						return;
 					}
-					if (fullscreen || fallback) {
+					const canvas = canvasRef.current;
+					if (
+						canvas &&
+						event.target === canvas &&
+						drawn.current?.pageIndex === pageIndex
+					) {
+						const hit = panelAtPoint(
+							canvas,
+							page,
+							event.clientX,
+							event.clientY,
+							panelIndex
+						);
+						if (hit >= 0) {
+							const nextPanel = panelIndex < 0 ? hit : -1;
+							setMode(nextPanel < 0 ? 'page' : 'guided');
+							update({ pageIndex, panelIndex: nextPanel });
+							return;
+						}
+					}
+					if (inFullscreen) {
 						void toggleFullscreen();
 						return;
 					}
@@ -587,17 +607,25 @@ export default function PsychoReader({
 						}}
 					/>
 				))}
-				{!controlsVisible && !fullscreen && !fallback && (
+				{(!controlsVisible || inFullscreen) && (
 					<ShowControls
 						ref={showControlsButton}
 						type='button'
 						onClick={(event) => {
 							event.stopPropagation();
+							if (suppressClick.current) {
+								suppressClick.current = false;
+								return;
+							}
+							if (inFullscreen) {
+								void toggleFullscreen();
+								return;
+							}
 							moveControlsFocus.current = event.detail === 0;
 							setControlsVisible(true);
 						}}
 					>
-						Show controls
+						{inFullscreen ? 'Exit fullscreen' : 'Show controls'}
 					</ShowControls>
 				)}
 				{loadState === 'loading' && (!firstDrawn || showProgress) && (
@@ -756,8 +784,8 @@ export default function PsychoReader({
 								Hide controls
 							</button>
 							<p>
-								Tap either edge to turn. Tap the center for controls, or to exit
-								fullscreen.
+								Tap a panel to zoom in or out. Tap either edge to turn. Tap the
+								top center for controls or to exit fullscreen.
 							</p>
 							<p>
 								{hasPanels
