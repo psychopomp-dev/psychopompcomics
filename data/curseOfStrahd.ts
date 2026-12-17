@@ -5,6 +5,17 @@ export const series = {
 	path: '/curse-of-strahd',
 	issues: [
 		{
+			number: 0,
+			title: 'The Hollow Farm Rescue',
+			cover: {
+				src: 'https://psychopomp-comics-assets.sfo3.cdn.digitaloceanspaces.com/comics/curse-of-strahd/issue-0/covers/d0a66de37031ba0e/cover-d0a66de37031.webp',
+				width: 640,
+				height: 960,
+			},
+			summary:
+				'When a boy disappears into a sinkhole at Hollow Farm, six travelers follow him underground. They find him alive on a ledge, with something moving in the dark.',
+		},
+		{
 			number: 1,
 			title: 'Five Hours Left',
 			cover: comicCovers['curse-of-strahd'],
