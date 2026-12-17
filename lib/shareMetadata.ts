@@ -81,7 +81,7 @@ const pageShares = new Map<string, ShareInfo>([
 		series.path,
 		comicShare(
 			series.title,
-			'A comic based on our Curse of Strahd campaign. Start with Five Hours Left.',
+			`A comic based on our Curse of Strahd campaign. Start with ${series.issues[0].title}.`,
 			series.issues[0].cover
 		),
 	],

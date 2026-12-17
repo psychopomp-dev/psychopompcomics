@@ -72,4 +72,5 @@ for slug in comes-an-upsr curse-of-strahd protocol-7 seed-of-cain shoebox the-pi
 	docker exec "$CONTAINER_NAME" test ! -e "public/${slug}/issue1/0.jpg"
 	curl -fsS -o /dev/null "http://127.0.0.1:${PORT}/comics/${slug}/issue1"
 done
+curl -fsS -o /dev/null "http://127.0.0.1:${PORT}/comics/curse-of-strahd/issue0"
 echo "Comic readers passed with CDN redirects and no bundled page JPEGs."

@@ -4,7 +4,7 @@ import { themeDark } from '../components/themes/DefaultTheme';
 import Comics from '../pages/comics';
 import Series from '../pages/curse-of-strahd';
 import { getServerSideProps } from '../pages/comics/curse-of-strahd/[issue]';
-import { series, issuePath } from '../data/curseOfStrahd';
+import { series } from '../data/curseOfStrahd';
 import { Client } from '../components/comicReader/PsychoClient';
 import '../__mocks__/intersection-observer';
 
@@ -37,12 +37,14 @@ it('links each issue to its permanent reader URL', () => {
 	expect(screen.getByText(/unofficial fan comic/i)).toHaveTextContent(
 		'Curse of Strahd'
 	);
-	expect(issuePath(1)).toBe('/comics/curse-of-strahd/issue1');
-	for (const issue of series.issues) {
-		expect(
-			screen.getByRole('link', { name: `Read issue ${issue.number} →` })
-		).toHaveAttribute('href', issuePath(issue.number));
-	}
+	expect(
+		screen
+			.getAllByRole('link', { name: /^Read issue \d+ →$/ })
+			.map((link) => link.getAttribute('href'))
+	).toEqual([
+		'/comics/curse-of-strahd/issue0',
+		'/comics/curse-of-strahd/issue1',
+	]);
 });
 
 it('rejects unlisted issue paths', async () => {
@@ -51,16 +53,23 @@ it('rejects unlisted issue paths', async () => {
 	);
 });
 
-it.each(series.issues)(
-	'opens $title with ordered, in-bounds panel artwork',
-	async ({ number }) => {
+it.each([
+	{
+		number: 0,
+		panelCounts: [
+			4, 5, 4, 6, 5, 1, 4, 1, 5, 5, 5, 1, 4, 1, 4, 1, 3, 4, 1, 7, 6, 4, 4, 3, 5,
+			5,
+		],
+	},
+	{ number: 1, panelCounts: [5, 7, 10, 5, 7, 4, 6, 5, 5, 5, 7, 5, 7, 5, 5] },
+])(
+	'opens issue $number with ordered, in-bounds panel artwork',
+	async ({ number, panelCounts }) => {
 		const {
 			props: { config },
 		} = await getServerSideProps({ params: { issue: 'issue' + number } });
 		const { book } = Client(config);
-		expect(book.pages.map((page) => page.panels.length)).toEqual([
-			5, 7, 10, 5, 7, 4, 6, 5, 5, 5, 7, 5, 7, 5, 5,
-		]);
+		expect(book.pages.map((page) => page.panels.length)).toEqual(panelCounts);
 		for (const [i, page] of book.pages.entries()) {
 			const image = new URL(page.imageUrl);
 			expect(image.origin).toBe(
@@ -74,7 +83,7 @@ it.each(series.issues)(
 			]);
 			expect(image.pathname.endsWith(`/${i}.jpg`)).toBe(true);
 			const width = 1024;
-			const height = i === 8 ? 824 : 1536;
+			const height = number === 1 && i === 8 ? 824 : 1536;
 			expect(page.pageDimensions).toEqual({ width, height });
 			for (const [j, { center, panelDimensions }] of page.panels.entries()) {
 				const { width: w, height: h } = panelDimensions;
