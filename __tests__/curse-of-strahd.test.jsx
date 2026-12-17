@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import { ThemeProvider } from 'styled-components';
 import { themeDark } from '../components/themes/DefaultTheme';
 import Comics from '../pages/comics';
@@ -45,6 +46,22 @@ it('links each issue to its permanent reader URL', () => {
 		'/comics/curse-of-strahd/issue0',
 		'/comics/curse-of-strahd/issue1',
 	]);
+});
+
+it('renders the series and issue links visibly before JavaScript runs', () => {
+	const markup = renderToString(
+		<ThemeProvider theme={themeDark}>
+			<Series />
+		</ThemeProvider>
+	);
+	const page = document.createElement('div');
+	page.innerHTML = markup;
+	const main = within(page).getByRole('main');
+
+	expect(Number(main.style.opacity || '1')).toBe(1);
+	expect(
+		within(main).getByRole('link', { name: 'Read issue 1 →' })
+	).toHaveAttribute('href', '/comics/curse-of-strahd/issue1');
 });
 
 it('rejects unlisted issue paths', async () => {

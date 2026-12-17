@@ -108,7 +108,7 @@ export default function CurseOfStrahd() {
 			<Head>
 				<title>{`${series.title} | Psychopomp Comics`}</title>
 			</Head>
-			<MotionMain>
+			<MotionMain initial={false}>
 				<StyledSection>
 					<Archive>
 						<header>
