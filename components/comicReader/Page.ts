@@ -68,16 +68,16 @@ class Page {
 		if (this.hasNextPanel(currentPanel)) {
 			currentPanel = this.nextPanel(currentPanel);
 			// console.log('currentPanel NOW: ' + currentPanel);
-			return currentPanel;
 		}
+		return currentPanel;
 	}
 
 	goToPrevPanel(currentPanel: number): number {
 		if (this.hasPrevPanel(currentPanel)) {
 			currentPanel = this.prevPanel(currentPanel);
 			// console.log('currentPanel NOW: ' + currentPanel);
-			return currentPanel;
 		}
+		return currentPanel;
 	}
 
 	goToPanel(from: number, to: number): number {
@@ -97,6 +97,7 @@ class Page {
 			// console.log('currentPanel NOW: ' + to);
 			return to;
 		}
+		return from;
 	}
 
 	nextPanel(currentPanel: number): number {

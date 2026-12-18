@@ -67,7 +67,12 @@ it.each(['-1', '2', 'junk', ['0', '1']])(
 );
 
 it('uses a compact share-only image for a large reader source', () => {
-	const preview = articlePreviews[pilgrim.pages[3].imageUrl];
+	const preview = new Map(Object.entries(articlePreviews)).get(
+		pilgrim.pages[3].imageUrl
+	);
+	if (!preview) {
+		throw new Error('Expected share preview for Pilgrim page 4');
+	}
 	expect(preview.src).toMatch(/^\/share\/comics\/the-pilgrim\//);
 	expect(
 		getShareMetadata('/comics/the-pilgrim/issue1', { page: '3' }, pilgrim)
