@@ -10,7 +10,7 @@ export default function LogoTextImage(props) {
 		width = 2413,
 		height = 541,
 		src = logo,
-		alt = 'Psychopomp Compics',
+		alt = 'Psychopomp Comics',
 		fill,
 		...other
 	} = props;
