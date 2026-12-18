@@ -22,12 +22,12 @@
 		"lint": "eslint . --max-warnings=0",
 		"format": "prettier --write .",
 		"analyze": "cross-env ANALYZE=true pnpm build",
-		"doc-up": "docker-compose up -d --remove-orphans",
-		"doc-dev": "docker-compose down && docker-compose up -d --build --remove-orphans",
-		"doc-down": "docker-compose down",
-		"doc-build": "docker-compose build",
-		"doc-build-psy": "docker-compose build psychopompcomics",
-		"doc-build-nginx": "docker-compose build nginx",
+		"doc-up": "docker compose up -d --remove-orphans",
+		"doc-dev": "docker compose down && docker compose up -d --build --remove-orphans",
+		"doc-down": "docker compose down",
+		"doc-build": "docker compose build",
+		"doc-build-psy": "docker compose build psychopompcomics",
+		"doc-build-nginx": "docker compose build nginx",
 		"prepare": "husky",
 		"precommit": "lint-staged"
 	},
@@ -37,10 +37,11 @@
 		]
 	},
 	"lint-staged": {
-		"*.js": [
-			"eslint --fix"
+		"*.{js,jsx,ts,tsx,mjs,cjs}": [
+			"eslint --fix",
+			"prettier --write"
 		],
-		"*.{html,js}": [
+		"*.html": [
 			"prettier --write"
 		]
 	},
