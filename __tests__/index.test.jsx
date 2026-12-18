@@ -7,7 +7,7 @@ import '../__mocks__/intersection-observer';
 
 describe('Home Page', () => {
 	const renderHomePage = async () => {
-		render(
+		const view = render(
 			<>
 				<GlobalStyle />
 				<ThemeProvider theme={themeDark}>
@@ -17,6 +17,7 @@ describe('Home Page', () => {
 		);
 		await screen.findByRole('heading', { name: 'The Seed of Cain' });
 		await screen.findByRole('heading', { name: 'More to read' });
+		return view;
 	};
 
 	it('should render the hero banner', async () => {
@@ -52,10 +53,9 @@ describe('Home Page', () => {
 		).toBe(true);
 	});
 
-	it('should render an email input', async () => {
-		await renderHomePage();
-		const textbox = screen.getByRole('textbox', { type: 'email' });
-		expect(textbox).toBeInTheDocument();
-		expect(textbox).not.toBeDisabled();
+	it('renders zero form or input elements', async () => {
+		const { container } = await renderHomePage();
+		expect(container.querySelectorAll('form')).toHaveLength(0);
+		expect(container.querySelectorAll('input')).toHaveLength(0);
 	});
 });
