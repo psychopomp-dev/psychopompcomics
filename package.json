@@ -37,11 +37,11 @@
 		]
 	},
 	"lint-staged": {
-		"*.{js,jsx,ts,tsx,mjs,cjs}": [
+		"*.{js,jsx,ts,tsx,mjs,mts,cts}": [
 			"eslint --fix",
 			"prettier --write"
 		],
-		"*.html": [
+		"*.{html,cjs}": [
 			"prettier --write"
 		]
 	},

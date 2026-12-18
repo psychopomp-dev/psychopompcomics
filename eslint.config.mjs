@@ -11,6 +11,7 @@ const jsxA11y = require(
 const config = [
 	...nextVitals,
 	{
+		files: ['**/*.{js,jsx,mjs,ts,tsx,mts,cts}'],
 		rules: {
 			...jsxA11y.flatConfigs.recommended.rules,
 			'jsx-a11y/alt-text': [
