@@ -52,3 +52,13 @@ jobs:
 
       - name: Smoke test production image
         run: bash scripts/smoke-prod-image.sh
+
+  nginx-image-smoke:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Smoke test nginx image
+        run: bash scripts/smoke-nginx-image.sh
