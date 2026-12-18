@@ -1,7 +1,6 @@
 import styled, { useTheme } from 'styled-components';
 import { m } from 'framer-motion';
 import LogoTextImage from '../components/LogoTextImage';
-import { MobileNavNewsletterSubscribe } from './NewsletterSubscribe';
 import {
 	StyledFooter,
 	StyledCopyrightContainer,
@@ -25,9 +24,6 @@ const SocialContainer = styled.div`
 	grid-column-start: 2;
 	grid-row-start: 1;
 	justify-self: start;
-	p {
-		margin-bottom: var(--space-md);
-	}
 	@media only screen and (max-width: ${({ theme }) => theme.breakpoints.sm}) {
 		grid-column-start: 1;
 		grid-row-start: 2;
@@ -61,10 +57,6 @@ const FooterSocialContainer = () => {
 						<DiscordIcon onClick={handleClick} />
 						<TwitterIcon onClick={handleClick} />
 					</IconContainer>
-				</li>
-				<li>
-					<p>Sign Up for our Newsletter</p>
-					<MobileNavNewsletterSubscribe />
 				</li>
 			</SocialList>
 		</SocialContainer>

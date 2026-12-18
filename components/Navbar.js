@@ -8,15 +8,11 @@ import { HamburgerMenu } from './HamburgerMenu';
 import { DiscordIcon, TwitterIcon } from './SocialIcons';
 import { StyledMotionNavbar } from '../components/styles/Navbar.styled';
 import { StyledMotionNavLinkList } from '../components/styles/NavbarLinkList.styled';
-import { MobileNavNewsletterSubscribe } from './NewsletterSubscribe';
 import { PrimaryLink, PrimaryLinkNoScroll } from './styles/StyledLink.styled';
 import { PrimaryLinkLgNoScroll } from './styles/StyledLink.styled';
 
 const SocialContainer = styled.div`
 	margin: var(--space-md) auto;
-	p {
-		margin-bottom: var(--space-md);
-	}
 `;
 
 const IconContainer = styled.div`
@@ -28,8 +24,6 @@ const MobileSocialContainer = () => {
 	const handleClick = (e) => {};
 	return (
 		<SocialContainer>
-			<p>Sign Up for our Newsletter</p>
-			<MobileNavNewsletterSubscribe />
 			<IconContainer>
 				<DiscordIcon onClick={handleClick} />
 				<TwitterIcon onClick={handleClick} />
