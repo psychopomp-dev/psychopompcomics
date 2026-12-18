@@ -74,3 +74,14 @@ for slug in comes-an-upsr curse-of-strahd protocol-7 seed-of-cain shoebox the-pi
 done
 curl -fsS -o /dev/null "http://127.0.0.1:${PORT}/comics/curse-of-strahd/issue0"
 echo "Comic readers passed with CDN redirects and no bundled page JPEGs."
+
+ROBOTS_FILE="$(mktemp)"
+ROBOTS_CODE="$(curl -sS -o "$ROBOTS_FILE" -w '%{http_code}' "http://127.0.0.1:${PORT}/robots.txt")"
+ROBOTS_BODY="$(tr -d '\r' < "$ROBOTS_FILE")"
+rm -f "$ROBOTS_FILE"
+if [ "$ROBOTS_CODE" != "200" ] || ! grep -qF 'User-agent: *' <<< "$ROBOTS_BODY"; then
+	echo "robots.txt check failed (status=${ROBOTS_CODE}):" >&2
+	printf '%s\n' "$ROBOTS_BODY" >&2
+	exit 1
+fi
+echo "robots.txt check passed (status=200)."

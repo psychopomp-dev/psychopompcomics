@@ -166,9 +166,22 @@ if printf '%s\n' "$LEGACY_OUT" | grep -qE '(Cipher[[:space:]]*:[[:space:]]*|Ciph
 fi
 echo "Legacy CBC cipher ECDHE-RSA-AES256-SHA384 rejection check passed."
 
-PROBE_CODE="$(curl -sS --cacert "${CERT_DIR}/fullchain.pem" --resolve "psychopompcomics.com:${HTTPS_PORT}:127.0.0.1" -o /dev/null -w '%{http_code}' "https://psychopompcomics.com:${HTTPS_PORT}/_ops/reboot-check/0123456789abcdef0123456789abcdef0123456789abcdef")"
+PROBE_HEADERS_FILE="${TMP_DIR}/reboot-check-headers.txt"
+PROBE_CODE="$(curl -sS --cacert "${CERT_DIR}/fullchain.pem" --resolve "psychopompcomics.com:${HTTPS_PORT}:127.0.0.1" -D "$PROBE_HEADERS_FILE" -o /dev/null -w '%{http_code}' "https://psychopompcomics.com:${HTTPS_PORT}/_ops/reboot-check/0123456789abcdef0123456789abcdef0123456789abcdef")"
 if [ "$PROBE_CODE" != "404" ]; then
 	echo "Expected 404 from /_ops/reboot-check over HTTPS, got ${PROBE_CODE}" >&2
 	exit 1
 fi
-echo "HTTPS /_ops/reboot-check probe check passed (status=404)."
+PROBE_HEADERS="$(tr -d '\r' < "$PROBE_HEADERS_FILE")"
+for expected_header in \
+	'strict-transport-security:[[:space:]]*max-age=31536000;[[:space:]]*includeSubdomains' \
+	'x-content-type-options:[[:space:]]*nosniff' \
+	'x-frame-options:[[:space:]]*SAMEORIGIN' \
+	'referrer-policy:[[:space:]]*strict-origin-when-cross-origin'; do
+	if ! grep -qiE "^${expected_header}$" <<< "$PROBE_HEADERS"; then
+		echo "Missing expected header (${expected_header}) in HTTPS /_ops/reboot-check response:" >&2
+		printf '%s\n' "$PROBE_HEADERS" >&2
+		exit 1
+	fi
+done
+echo "HTTPS /_ops/reboot-check probe check passed (status=404, security headers present)."
