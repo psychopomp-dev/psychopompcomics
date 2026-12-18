@@ -50,29 +50,61 @@ jobs:
       - name: Push IMAGE_NAME_SERVER:latest to registry
         run: docker push "${REGISTRY}${IMAGE_NAME_SERVER}:latest"
 
-      - name: Copy the compose file
-        uses: appleboy/scp-action@master
-        with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
-          key: ${{ secrets.SSH_KEY }}
-          port: ${{ secrets.SSH_PORT }}
-          source: 'docker-compose.prod.yml'
-          target: '~/psychopompcomics'
-          timeout: 120s
+      - name: Deploy via SSH
+        shell: bash
+        env:
+          SSH_HOST: ${{ secrets.HOST }}
+          SSH_USERNAME: ${{ secrets.USERNAME }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+        run: |
+          set -euo pipefail
 
-      - name: Deploy via SSH action
-        uses: appleboy/ssh-action@master
-        with:
-          HOST: ${{ secrets.HOST }}
-          USERNAME: ${{ secrets.USERNAME }}
-          KEY: ${{ secrets.SSH_KEY }}
-          envs: REGISTRY,IMAGE_NAME,IMAGE_NAME_SERVER,GITHUB_SHA
-          script: |
-            set -eu
-            export APP_ENV=prod COMMIT="${GITHUB_SHA:0:7}"
-            cd psychopompcomics
+          : "${SSH_HOST:?secrets.HOST is required}"
+          : "${SSH_USERNAME:?secrets.USERNAME is required}"
+          : "${SSH_KEY:?secrets.SSH_KEY is required}"
 
+          ssh_port=${SSH_PORT:-22}
+          commit="${GITHUB_SHA:0:7}"
+
+          key_file=$(mktemp)
+          cleanup() {
+            rm -f "$key_file"
+          }
+          trap cleanup EXIT
+          trap 'cleanup; exit 129' HUP
+          trap 'cleanup; exit 130' INT
+          trap 'cleanup; exit 143' TERM
+
+          chmod 600 "$key_file"
+          printf '%s\n' "${SSH_KEY//$'\r'/}" > "$key_file"
+
+          sh_quote() {
+            printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"
+          }
+
+          remote_script=$(cat <<'EOF'
+            mkdir -p ~/psychopompcomics
+            cat > ~/psychopompcomics/docker-compose.prod.yml.tmp
+            mv -f ~/psychopompcomics/docker-compose.prod.yml.tmp ~/psychopompcomics/docker-compose.prod.yml
+            cd ~/psychopompcomics
+            export REGISTRY="$1" IMAGE_NAME="$2" IMAGE_NAME_SERVER="$3" COMMIT="$4" APP_ENV=prod
             doctl registry login --expiry-seconds 600
             docker compose -f docker-compose.prod.yml pull
             docker compose -f docker-compose.prod.yml up -d --no-build --pull never
+            docker image prune -af --filter "until=168h" || echo "::warning::docker image prune failed"
+          EOF
+          )
+
+          remote_cmd="sh -eu -c $(sh_quote "$remote_script") _ $(sh_quote "$REGISTRY") $(sh_quote "$IMAGE_NAME") $(sh_quote "$IMAGE_NAME_SERVER") $(sh_quote "$commit")"
+
+          ssh \
+            -T \
+            -i "$key_file" \
+            -p "$ssh_port" \
+            -o StrictHostKeyChecking=accept-new \
+            -o BatchMode=yes \
+            -o ConnectTimeout=30 \
+            -o IdentitiesOnly=yes \
+            "${SSH_USERNAME}@${SSH_HOST}" \
+            "$remote_cmd" < docker-compose.prod.yml
