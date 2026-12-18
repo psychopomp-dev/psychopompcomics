@@ -32,6 +32,7 @@ export default function Episode({ number, title, config }: Props) {
 				key={number}
 				psychoReaderConfig={config}
 				path={issuePath(number)}
+				title={`${series.title} #${number}: ${title}`}
 				nextIssue={
 					series.issues.find((issue) => issue.number > number)
 						? issuePath(

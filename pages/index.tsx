@@ -10,6 +10,7 @@ import { FadeInDelay } from '../components/themes/MotionVariants';
 import ComicCoverGrid from '../components/ComicCoverGrid';
 import { series } from '../data/curseOfStrahd';
 import comicCovers from '../data/comicCovers.json';
+import SrOnly from '../components/styles/SrOnly.styled';
 
 const DynamicPsychoDescription = dynamic(
 	() => import('../components/styles/PsychoDescription.styled')
@@ -27,6 +28,7 @@ export default function Home() {
 	return (
 		<>
 			<MotionMain>
+				<SrOnly as='h1'>Psychopomp Comics</SrOnly>
 				<StyledHeader>
 					<SeedOfCainHero />
 				</StyledHeader>

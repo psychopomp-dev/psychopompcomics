@@ -21,6 +21,7 @@ export default function Issue({
 		<IssueReader
 			psychoReaderConfig={psychoReaderConfig}
 			path='/comics/protocol-7/issue1'
+			title='Protocol 7 #1'
 		/>
 	);
 }

@@ -1,11 +1,21 @@
+import styled from 'styled-components';
 import { TwoUpContainer, TwoUp } from './TwoUp.styled';
 import CoreTeam from './CoreTeam.styled';
+
+const SectionHeading = styled.h1`
+	font-size: ${({ theme }) => theme.fonts.sizes.ms};
+	line-height: 1.27;
+	margin-top: ${({ theme }) => theme.spaces.ml};
+	&:first-child {
+		margin-top: 0;
+	}
+`;
 
 export default function TwoUpAbout() {
 	return (
 		<TwoUpContainer $divided>
 			<TwoUp>
-				<h3>About Psychopomp Comics</h3>
+				<SectionHeading>About Psychopomp Comics</SectionHeading>
 				<p>
 					Psychopomp Comics started with a few friends making comics together.
 					You can read those stories here, along with newer work like The Mists
@@ -13,7 +23,9 @@ export default function TwoUpAbout() {
 				</p>
 			</TwoUp>
 			<TwoUp>
-				<h3 className='text-center'>Core Team</h3>
+				<SectionHeading as='h2' className='text-center'>
+					Core Team
+				</SectionHeading>
 				<CoreTeam />
 			</TwoUp>
 		</TwoUpContainer>

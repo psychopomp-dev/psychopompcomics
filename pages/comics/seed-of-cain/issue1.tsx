@@ -23,6 +23,7 @@ export default function SeedOfCainIssue1({ config }: Props) {
 			<IssueReader
 				psychoReaderConfig={config}
 				path='/comics/seed-of-cain/issue1'
+				title='The Seed of Cain #1'
 			/>
 			<footer className='text-center'>
 				<nav aria-label='Series'>

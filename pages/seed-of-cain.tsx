@@ -14,6 +14,7 @@ import { TwoUp, TwoUpContainer } from '../components/styles/TwoUp.styled';
 import { m } from 'framer-motion';
 import { FadeInLeft } from '../components/themes/MotionVariants';
 import ReadIssueLink from '../components/styles/ReadIssueLink.styled';
+import SrOnly from '../components/styles/SrOnly.styled';
 
 const IntelContainer = styled.div`
 	width: 100%;
@@ -30,6 +31,7 @@ export default function Comics() {
 	return (
 		<>
 			<MotionMain>
+				<SrOnly as='h1'>The Seed of Cain</SrOnly>
 				<CainIsComingHeader>
 					<Image
 						src={cainIsComing}
