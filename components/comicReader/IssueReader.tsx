@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import PsychoReader from './PsychoReader';
 import { IConfig } from './IConfig';
 import MotionMain from '../styles/MotionMain.styled';
+import SrOnly from '../styles/SrOnly.styled';
 
 const Main = styled(MotionMain)`
 	position: relative;
@@ -20,10 +21,12 @@ export default function IssueReader({
 	psychoReaderConfig,
 	path,
 	nextIssue,
+	title = 'Comic Reader',
 }: {
 	psychoReaderConfig: IConfig;
 	path: string;
 	nextIssue?: string;
+	title?: string;
 }) {
 	const router = useRouter();
 	const [initialQuery] = useState(() => router.query);
@@ -54,6 +57,7 @@ export default function IssueReader({
 	};
 	return (
 		<Main data-comic-reader>
+			<SrOnly as='h1'>{title}</SrOnly>
 			<PsychoReader
 				psychoReaderConfig={psychoReaderConfig}
 				onSlideChange={handleSlideChange}

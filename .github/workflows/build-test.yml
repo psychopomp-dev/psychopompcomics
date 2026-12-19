@@ -43,6 +43,12 @@ jobs:
       - name: TypeScript 7 check
         run: pnpm exec tsc --noEmit --incremental false
 
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Playwright Accessibility Tests
+        run: pnpm test:a11y
+
   production-image-smoke:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

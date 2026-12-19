@@ -39,7 +39,16 @@ const CoreTeamMember = styled(m.section)`
 	border-radius: 1rem;
 	padding: var(--space-ml);
 	box-shadow: var(--box-shadow-md);
-	h4 + h4 {
+	h3,
+	p {
+		font-family: ${({ theme }) => theme.fonts.secondary};
+		font-size: ${({ theme }) => theme.fonts.sizes.sm};
+		line-height: 1.333;
+		color: var(--brand);
+		margin-top: var(--space-ms);
+	}
+	p + p,
+	h3 + p {
 		margin-top: var(--space-xs);
 	}
 `;
@@ -94,8 +103,8 @@ export default function CoreTeam() {
 						placeholder='blur'
 					/>
 				</CoreTeamMemberImage>
-				<h4>Ian</h4>
-				<h4>
+				<h3>Ian</h3>
+				<p>
 					<a
 						href='https://twitter.com/RoninRosewater'
 						target='_blank'
@@ -103,7 +112,7 @@ export default function CoreTeam() {
 					>
 						@RoninRosewater
 					</a>
-				</h4>
+				</p>
 			</CoreTeamMember>
 			<CoreTeamMember variants={childrenTCoreTeamVariants}>
 				<CoreTeamMemberImage>
@@ -115,9 +124,9 @@ export default function CoreTeam() {
 						placeholder='blur'
 					/>
 				</CoreTeamMemberImage>
-				<h4>Caleb</h4>
-				<h4>Developer</h4>
-				<h4>
+				<h3>Caleb</h3>
+				<p>Developer</p>
+				<p>
 					<a
 						href='https://twitter.com/4l4RIC_1'
 						target='_blank'
@@ -125,7 +134,7 @@ export default function CoreTeam() {
 					>
 						@4l4RIC_1
 					</a>
-				</h4>
+				</p>
 			</CoreTeamMember>
 			<CoreTeamMember variants={childrenTCoreTeamVariants}>
 				<CoreTeamMemberImage>
@@ -137,9 +146,9 @@ export default function CoreTeam() {
 						placeholder='blur'
 					/>
 				</CoreTeamMemberImage>
-				<h4>Spencer</h4>
-				<h4>Director of Lore</h4>
-				<h4>
+				<h3>Spencer</h3>
+				<p>Director of Lore</p>
+				<p>
 					<a
 						href='https://twitter.com/The_NFTer'
 						target='_blank'
@@ -147,7 +156,7 @@ export default function CoreTeam() {
 					>
 						@The_NFTer
 					</a>
-				</h4>
+				</p>
 			</CoreTeamMember>
 			<CoreTeamMember variants={childrenTCoreTeamVariants}>
 				<CoreTeamMemberImage>
@@ -159,9 +168,9 @@ export default function CoreTeam() {
 						placeholder='blur'
 					/>
 				</CoreTeamMemberImage>
-				<h4>Scott</h4>
-				<h4>Developer</h4>
-				<h4>
+				<h3>Scott</h3>
+				<p>Developer</p>
+				<p>
 					<a
 						href='https://twitter.com/__tr3mulant__'
 						target='_blank'
@@ -169,7 +178,7 @@ export default function CoreTeam() {
 					>
 						@__tr3mulant__
 					</a>
-				</h4>
+				</p>
 			</CoreTeamMember>
 		</CoreTeamContainer>
 	);

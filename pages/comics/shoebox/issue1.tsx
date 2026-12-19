@@ -18,6 +18,7 @@ export default function Shoebox({
 		<IssueReader
 			path='/comics/shoebox/issue1'
 			psychoReaderConfig={psychoReaderConfig}
+			title='Shoebox #1'
 		/>
 	);
 }

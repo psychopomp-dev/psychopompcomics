@@ -21,6 +21,7 @@ export default function Issue({
 		<IssueReader
 			psychoReaderConfig={psychoReaderConfig}
 			path='/comics/comes-an-upsr/issue1'
+			title='Comes an Upsr #1'
 		/>
 	);
 }

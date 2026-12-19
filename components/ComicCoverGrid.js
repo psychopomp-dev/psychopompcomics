@@ -57,6 +57,8 @@ const Card = styled.article`
 	}
 
 	img,
+	h2,
+	h3,
 	h4 {
 		cursor: pointer;
 		padding-left: var(--space-md);
@@ -64,11 +66,24 @@ const Card = styled.article`
 	}
 `;
 
+const CardTitle = styled.h3`
+	font-family: ${({ theme }) => theme.fonts.secondary};
+	font-size: var(--font-size-sm);
+	line-height: 1.333;
+	font-weight: 400;
+	color: var(--brand);
+	margin-top: var(--space-ms);
+`;
+
 const ImageContainer = styled.div`
 	position: relative;
 `;
 
-export default function ComicCoverGrid({ comics, compact = false }) {
+export default function ComicCoverGrid({
+	comics,
+	compact = false,
+	headingAs = 'h3',
+}) {
 	return (
 		<Grid $compact={compact}>
 			{comics.map((comic) => (
@@ -93,7 +108,7 @@ export default function ComicCoverGrid({ comics, compact = false }) {
 						</ImageContainer>
 					</NoScrollLink>
 					<NoScrollLink href={comic.uri}>
-						<h4>{comic.alt}</h4>
+						<CardTitle as={headingAs}>{comic.alt}</CardTitle>
 					</NoScrollLink>
 				</Card>
 			))}

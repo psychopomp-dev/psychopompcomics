@@ -79,7 +79,7 @@ export default function IntelReport({ sizes }) {
 					speed={300}
 				>
 					{IntelBriefs.map((intelBrief, index) => (
-						<SwiperSlide key={index}>
+						<SwiperSlide key={index} tabIndex={0}>
 							<h2 className='classification'>{intelBrief.access}</h2>
 							<p className='date'>{intelBrief.date}</p>
 							<AddressContainer>

@@ -155,7 +155,12 @@ export default function Radio({ sizes }) {
 	return (
 		<>
 			<RadioBody id='radio' powerOn={powerOn}>
-				<PowerButton onClick={togglePower} />
+				<PowerButton
+					type='button'
+					aria-label={powerOn ? 'Turn radio off' : 'Turn radio on'}
+					aria-pressed={powerOn}
+					onClick={togglePower}
+				/>
 				<Image
 					src={radioImg}
 					alt='Radio'
@@ -176,6 +181,7 @@ export default function Radio({ sizes }) {
 				<FreqIndicator>
 					<StyledRangeInput
 						type='range'
+						aria-label='Radio frequency'
 						min={freqMin}
 						max={freqMax}
 						step={freqStep}
@@ -222,12 +228,33 @@ export default function Radio({ sizes }) {
 				<VideoContainer>
 					<video id='1120am' loop>
 						<source src='/video/transmission-1.mp4' type='video/mp4' />
+						<track
+							kind='captions'
+							srcLang='en'
+							label='English'
+							src='/video/transmission-1.vtt'
+							default
+						/>
 					</video>
 					<video id='1230am' loop>
 						<source src='/video/transmission-2.mp4' type='video/mp4' />
+						<track
+							kind='captions'
+							srcLang='en'
+							label='English'
+							src='/video/transmission-2.vtt'
+							default
+						/>
 					</video>
 					<video id='static' loop>
 						<source src='/video/radio-static.mp4' type='video/mp4' />
+						<track
+							kind='captions'
+							srcLang='en'
+							label='English'
+							src='/video/radio-static.vtt'
+							default
+						/>
 					</video>
 				</VideoContainer>
 			</RadioBody>

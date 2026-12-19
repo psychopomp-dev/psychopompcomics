@@ -12,7 +12,6 @@ export default function MotionHeader(props) {
 	const theme = useTheme();
 	return (
 		<StyledHeader
-			role='banner'
 			variants={theme.motion.pageTransitionVariants}
 			initial='hidden'
 			animate='visible'

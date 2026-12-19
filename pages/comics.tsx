@@ -1,3 +1,4 @@
+import styled from 'styled-components';
 import dynamic from 'next/dynamic';
 const DynamicFooter = dynamic(() => import('../components/Footer'));
 import MotionMain from '../components/styles/MotionMain.styled';
@@ -7,6 +8,14 @@ import coverPreviews from '../data/comicCoverPreviews.json';
 import StyledSection from '../components/styles/StyledSection.styled';
 import SectionContainer from '../components/styles/SectionContainer.styled';
 import ComicCoverGrid from '../components/ComicCoverGrid';
+
+const Subtitle = styled.p`
+	color: var(--brand);
+	font-size: var(--font-size-sm);
+	line-height: 1.333;
+	font-weight: 400;
+	margin-top: var(--space-ms);
+`;
 
 const psychoShorts = [
 	{
@@ -57,17 +66,17 @@ export default function Comics() {
 				<StyledSection>
 					<SectionContainer>
 						<h1 id='psycho-shorts'>Psycho Shorts</h1>
-						<h4>
+						<Subtitle>
 							A collection of single issue stories in collaboration with
 							talented artists
-						</h4>
-						<ComicCoverGrid comics={psychoShorts} />
+						</Subtitle>
+						<ComicCoverGrid comics={psychoShorts} headingAs='h2' />
 					</SectionContainer>
 				</StyledSection>
 				<StyledSection>
 					<SectionContainer>
 						<h1>Comics</h1>
-						<ComicCoverGrid comics={comics} />
+						<ComicCoverGrid comics={comics} headingAs='h2' />
 					</SectionContainer>
 				</StyledSection>
 			</MotionMain>

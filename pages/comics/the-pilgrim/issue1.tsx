@@ -21,6 +21,7 @@ export default function Issue({
 		<IssueReader
 			psychoReaderConfig={psychoReaderConfig}
 			path='/comics/the-pilgrim/issue1'
+			title='The Pilgrim #1'
 		/>
 	);
 }
