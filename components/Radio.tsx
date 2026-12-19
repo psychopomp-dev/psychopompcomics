@@ -272,7 +272,6 @@ export default function Radio({ sizes }: RadioProps) {
 						srcLang='en'
 						label='English'
 						src='/video/transmission-1.vtt'
-						default
 					/>
 				</video>
 				<video id='1230am' loop>
@@ -282,7 +281,6 @@ export default function Radio({ sizes }: RadioProps) {
 						srcLang='en'
 						label='English'
 						src='/video/transmission-2.vtt'
-						default
 					/>
 				</video>
 				<video id='static' loop>
@@ -292,7 +290,6 @@ export default function Radio({ sizes }: RadioProps) {
 						srcLang='en'
 						label='English'
 						src='/video/radio-static.vtt'
-						default
 					/>
 				</video>
 			</VideoContainer>

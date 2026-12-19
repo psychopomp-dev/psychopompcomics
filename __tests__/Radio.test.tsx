@@ -36,3 +36,17 @@ test('dragging the dial updates the frequency and stops on release', () => {
 	expect(dial).toHaveStyle({ transform: 'rotate(90deg)' });
 	pause.mockRestore();
 });
+
+test('renders caption tracks without the default attribute', () => {
+	const { container } = render(
+		<ThemeProvider theme={themeDark}>
+			<Radio />
+		</ThemeProvider>
+	);
+	const tracks = Array.from(container.querySelectorAll('track'));
+	expect(tracks).toHaveLength(3);
+	for (const track of tracks) {
+		expect(track).toHaveAttribute('kind', 'captions');
+		expect(track).not.toHaveAttribute('default');
+	}
+});
