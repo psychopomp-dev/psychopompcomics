@@ -1,4 +1,4 @@
 export enum Dimension {
-    Width = 'width',
-    Height = 'height'
+	Width = 'width',
+	Height = 'height',
 }

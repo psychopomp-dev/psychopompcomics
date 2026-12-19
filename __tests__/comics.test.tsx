@@ -25,10 +25,9 @@ describe('Comics page', () => {
 		expect(
 			screen.getAllByRole('link', { name: /protocol 7/i })[0]
 		).toHaveAttribute('href', '/comics/protocol-7/issue1');
-		expect(screen.getAllByRole('link', { name: /shoebox/i })[0]).toHaveAttribute(
-			'href',
-			'/comics/shoebox/issue1'
-		);
+		expect(
+			screen.getAllByRole('link', { name: /shoebox/i })[0]
+		).toHaveAttribute('href', '/comics/shoebox/issue1');
 	});
 
 	it('renders the Seed of Cain series link', () => {

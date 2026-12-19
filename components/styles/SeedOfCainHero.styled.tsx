@@ -15,7 +15,6 @@ const ParallaxContainer = styled.section`
 	width: 100vw;
 	height: 85vh;
 	overflow: hidden;
-
 `;
 
 // Updated styled component for ParallaxLayer
@@ -58,7 +57,7 @@ export default function SeedOfCainHero() {
 	const farTransform = useTransform(scrollY, [0, 500], [0, -25]);
 
 	return (
-		<ParallaxContainer >
+		<ParallaxContainer>
 			<ParallaxLayer
 				style={{ y: superNearTransform, zIndex: 4, translateX: '-50%' }}
 				topoffsetrem={50}
@@ -70,7 +69,10 @@ export default function SeedOfCainHero() {
 					unoptimized
 				/>
 			</ParallaxLayer>
-			<ParallaxLayer style={{ y: nearTransform, zIndex: 3, translateX: '-50%' }} topoffsetrem={10}>
+			<ParallaxLayer
+				style={{ y: nearTransform, zIndex: 3, translateX: '-50%' }}
+				topoffsetrem={10}
+			>
 				<Image
 					src={SeedOfCainNear}
 					alt='Colonel Frost holding a pistol and standing in a pile of dead robots, second image layer'

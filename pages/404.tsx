@@ -80,9 +80,7 @@ export default function FourZeroFour() {
 					</MotionImageContainer>
 				</FourZeroFourContainer>
 				<p>{`Wondering astray, looking for what can't be found`}</p>
-				<LinkPrimaryOutline href='/'>
-					Let us guide you back
-				</LinkPrimaryOutline>
+				<LinkPrimaryOutline href='/'>Let us guide you back</LinkPrimaryOutline>
 			</MotionContainer>
 		</FourZeroFourMain>
 	);

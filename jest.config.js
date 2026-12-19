@@ -8,21 +8,21 @@ const createJestConfig = nextJest({
 
 // Add any custom config to be passed to Jest
 const customJestConfig = {
-  setupFilesAfterEnv: ['@testing-library/jest-dom'],
-  // if using TypeScript with a baseUrl set to the root directory then you need the below for alias' to work
-  moduleDirectories: ['node_modules', '<rootDir>/'],
-  testEnvironment: "jest-environment-jsdom",
-  testPathIgnorePatterns: ['/node_modules/', '/.next/', '<rootDir>/e2e/'],
-  // Automatically clear mock calls and instances between every test
-  clearMocks: true,
-  moduleNameMapper: {
-    '\\.(css|less|scss|sss|styl)$': '<rootDir>/node_modules/jest-css-modules',
-  },
-  transform: {
-    // Use babel-jest to transpile tests with the next/babel preset
-    // https://jestjs.io/docs/configuration#transform-objectstring-pathtotransformer--pathtotransformer-object
-    '^.+\\.(js|jsx|ts|tsx)$': ['babel-jest', { presets: ['next/babel'] }],
-  },
+	setupFilesAfterEnv: ['@testing-library/jest-dom'],
+	// if using TypeScript with a baseUrl set to the root directory then you need the below for alias' to work
+	moduleDirectories: ['node_modules', '<rootDir>/'],
+	testEnvironment: 'jest-environment-jsdom',
+	testPathIgnorePatterns: ['/node_modules/', '/.next/', '<rootDir>/e2e/'],
+	// Automatically clear mock calls and instances between every test
+	clearMocks: true,
+	moduleNameMapper: {
+		'\\.(css|less|scss|sss|styl)$': '<rootDir>/node_modules/jest-css-modules',
+	},
+	transform: {
+		// Use babel-jest to transpile tests with the next/babel preset
+		// https://jestjs.io/docs/configuration#transform-objectstring-pathtotransformer--pathtotransformer-object
+		'^.+\\.(js|jsx|ts|tsx)$': ['babel-jest', { presets: ['next/babel'] }],
+	},
 };
 
 // createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async

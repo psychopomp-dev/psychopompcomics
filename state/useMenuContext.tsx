@@ -1,4 +1,9 @@
-import React, { createContext, useCallback, useContext, type ReactNode } from 'react';
+import React, {
+	createContext,
+	useCallback,
+	useContext,
+	type ReactNode,
+} from 'react';
 import { useToggle } from '../hooks/useToggle';
 
 export interface MenuContextValue {

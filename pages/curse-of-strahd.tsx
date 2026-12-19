@@ -29,7 +29,8 @@ const Archive = styled(SectionContainer)`
 		position: absolute;
 		inset: 0;
 		z-index: -1;
-		background: linear-gradient(
+		background:
+			linear-gradient(
 				90deg,
 				#090d14 0%,
 				rgba(9, 13, 20, 0.82) 30%,
@@ -40,7 +41,9 @@ const Archive = styled(SectionContainer)`
 
 	header h1 {
 		margin: var(--space-md) 0 0;
-		font: 500 clamp(3.6rem, 7vw, 7.2rem) / 1.05 Georgia, serif;
+		font:
+			500 clamp(3.6rem, 7vw, 7.2rem) / 1.05 Georgia,
+			serif;
 		color: #fff1d6;
 		text-shadow: 0 2px 8px #090d14;
 	}
@@ -89,7 +92,9 @@ const Archive = styled(SectionContainer)`
 
 	@media (max-width: ${({ theme }) => theme.breakpoints.xs}) {
 		header::before {
-			background-size: 100% 100%, auto 426%;
+			background-size:
+				100% 100%,
+				auto 426%;
 		}
 		article {
 			grid-template-columns: 1fr;
@@ -140,9 +145,9 @@ export default function CurseOfStrahd() {
 							<a href='https://company.wizards.com/en/legal/fancontentpolicy'>
 								Fan Content Policy
 							</a>
-							. Wizards of the Coast has not approved or endorsed it.
-							Portions of the material are property of Wizards of the Coast. ©
-							Wizards of the Coast LLC.{' '}
+							. Wizards of the Coast has not approved or endorsed it. Portions
+							of the material are property of Wizards of the Coast. © Wizards of
+							the Coast LLC.{' '}
 							<NoScrollLink href='/comics'>All comics</NoScrollLink>
 						</p>
 					</Archive>

@@ -22,9 +22,7 @@ export async function gotoAndWaitForReady(
 	await page.waitForFunction(async () => {
 		const main = document.querySelector('main');
 		if (!main) return false;
-		const hydrated = Object.keys(main).some((key) =>
-			key.startsWith('__react')
-		);
+		const hydrated = Object.keys(main).some((key) => key.startsWith('__react'));
 		if (!hydrated) return false;
 		if (getComputedStyle(main).opacity !== '1') return false;
 		await document.fonts.ready;

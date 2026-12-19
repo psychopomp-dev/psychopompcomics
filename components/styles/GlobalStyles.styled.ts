@@ -9,28 +9,28 @@ export const GlobalStyle = createGlobalStyle`
 		--brand-saturation: ${({ theme }) => theme.brand.hsl.s};
 		--brand-lightness: ${({ theme }) => theme.brand.hsl.l};
 		--brand-rgb: ${({ theme }) => theme.brand.rgb.r}, ${({ theme }) =>
-	theme.brand.rgb.g}, ${({ theme }) => theme.brand.rgb.b};
+			theme.brand.rgb.g}, ${({ theme }) => theme.brand.rgb.b};
 	}
 
 	:root {
 		/* set defaults */
 		--brand: hsl(var(--brand-hue), var(--brand-saturation), var(--brand-lightness));
 		--text1: hsl(${({ theme }) => theme.text1.hsl.h}, ${({ theme }) =>
-	theme.text1.hsl.s}, ${({ theme }) => theme.text1.hsl.l});
+			theme.text1.hsl.s}, ${({ theme }) => theme.text1.hsl.l});
 		--text2: hsl(${({ theme }) => theme.text2.hsl.h}, ${({ theme }) =>
-	theme.text2.hsl.s}, ${({ theme }) => theme.text2.hsl.l});
+			theme.text2.hsl.s}, ${({ theme }) => theme.text2.hsl.l});
 		--text-on-brand: hsl(${({ theme }) => theme.textOnBrand.hsl.h}, ${({ theme }) =>
-	theme.textOnBrand.hsl.s}, ${({ theme }) => theme.textOnBrand.hsl.l});
+			theme.textOnBrand.hsl.s}, ${({ theme }) => theme.textOnBrand.hsl.l});
 		--surface0: hsl(${({ theme }) => theme.surface0.hsl.h}, ${({ theme }) =>
-	theme.surface0.hsl.s}, ${({ theme }) => theme.surface0.hsl.l});
+			theme.surface0.hsl.s}, ${({ theme }) => theme.surface0.hsl.l});
 		--surface1: hsl(${({ theme }) => theme.surface1.hsl.h}, ${({ theme }) =>
-	theme.surface1.hsl.s}, ${({ theme }) => theme.surface1.hsl.l});
+			theme.surface1.hsl.s}, ${({ theme }) => theme.surface1.hsl.l});
 		--surface2: hsl(${({ theme }) => theme.surface2.hsl.h}, ${({ theme }) =>
-	theme.surface2.hsl.s}, ${({ theme }) => theme.surface2.hsl.l});
+			theme.surface2.hsl.s}, ${({ theme }) => theme.surface2.hsl.l});
 		--surface3: hsl(${({ theme }) => theme.surface3.hsl.h}, ${({ theme }) =>
-	theme.surface3.hsl.s}, ${({ theme }) => theme.surface3.hsl.l});
+			theme.surface3.hsl.s}, ${({ theme }) => theme.surface3.hsl.l});
 		--surface4: hsl(${({ theme }) => theme.surface4.hsl.h}, ${({ theme }) =>
-	theme.surface4.hsl.s}, ${({ theme }) => theme.surface4.hsl.l});
+			theme.surface4.hsl.s}, ${({ theme }) => theme.surface4.hsl.l});
 		--box-shadow-xxs: ${({ theme }) => theme.boxShadow.xxs};
 		--box-shadow-xs: ${({ theme }) => theme.boxShadow.xs};
 		--box-shadow-sm: ${({ theme }) => theme.boxShadow.sm};
@@ -186,11 +186,11 @@ export const GlobalStyle = createGlobalStyle`
 			position: absolute;
 			content: '';
 			background: linear-gradient(rgba(${({ theme }) => theme.surface1.rgb.r}, ${({
-	theme,
-}) => theme.surface1.rgb.g}, ${({ theme }) =>
-	theme.surface1.rgb.b},1), rgba(${({ theme }) => theme.surface1.rgb.r}, ${({
-	theme,
-}) => theme.surface1.rgb.g}, ${({ theme }) => theme.surface1.rgb.b},0.75));
+				theme,
+			}) => theme.surface1.rgb.g}, ${({ theme }) =>
+				theme.surface1.rgb
+					.b},1), rgba(${({ theme }) => theme.surface1.rgb.r}, ${({ theme }) =>
+				theme.surface1.rgb.g}, ${({ theme }) => theme.surface1.rgb.b},0.75));
 			top: 0;
 			bottom: 0;
 			left: 0;

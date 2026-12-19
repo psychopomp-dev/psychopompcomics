@@ -2,7 +2,8 @@
 
 @font-face {
 	font-family: 'Archive';
-	src: url('/fonts/Archive/Archive-Regular.woff2') format('woff2'),
+	src:
+		url('/fonts/Archive/Archive-Regular.woff2') format('woff2'),
 		url('/fonts/Archive/Archive-Regular.ttf') format('truetype');
 
 	font-style: normal;

@@ -21,6 +21,7 @@
 		"coverage": "jest --collectCoverage --",
 		"lint": "eslint . --max-warnings=0",
 		"format": "prettier --write .",
+		"format:check": "prettier --check .",
 		"analyze": "cross-env ANALYZE=true pnpm build",
 		"doc-up": "docker compose up -d --remove-orphans",
 		"doc-dev": "docker compose down && docker compose up -d --build --remove-orphans",

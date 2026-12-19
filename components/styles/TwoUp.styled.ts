@@ -1,6 +1,9 @@
 import styled from 'styled-components';
 
-const TwoUpContainer = styled.div<{ $reverseOnCollapse?: boolean; $divided?: boolean }>`
+const TwoUpContainer = styled.div<{
+	$reverseOnCollapse?: boolean;
+	$divided?: boolean;
+}>`
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;

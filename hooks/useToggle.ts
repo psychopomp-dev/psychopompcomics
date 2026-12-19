@@ -1,4 +1,9 @@
-import { useState, useCallback, type Dispatch, type SetStateAction } from 'react';
+import {
+	useState,
+	useCallback,
+	type Dispatch,
+	type SetStateAction,
+} from 'react';
 
 export interface UseToggleResult {
 	isToggled: boolean;
@@ -8,9 +13,6 @@ export interface UseToggleResult {
 
 export const useToggle = (initialState: boolean): UseToggleResult => {
 	const [isToggled, setToggle] = useState(initialState);
-	const toggle = useCallback(
-		() => setToggle((prevState) => !prevState),
-		[]
-	);
+	const toggle = useCallback(() => setToggle((prevState) => !prevState), []);
 	return { isToggled, setToggle, toggle };
 };

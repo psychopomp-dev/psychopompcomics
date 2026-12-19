@@ -9,7 +9,9 @@ const StyledRadioBody = styled.div`
 	.lights {
 		visibility: hidden;
 		opacity: 0;
-		transition: opacity 0.3s, visibility 0.3s ease-out;
+		transition:
+			opacity 0.3s,
+			visibility 0.3s ease-out;
 	}
 
 	&:not(.power-on) {
@@ -22,7 +24,9 @@ const StyledRadioBody = styled.div`
 		.lights {
 			visibility: visible;
 			opacity: 1;
-			transition: opacity 2s, visibility 2s ease-in;
+			transition:
+				opacity 2s,
+				visibility 2s ease-in;
 		}
 	}
 `;
