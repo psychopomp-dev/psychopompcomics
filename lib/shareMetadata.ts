@@ -17,6 +17,10 @@ type ShareInfo = {
 };
 type ReaderQuery = Record<string, string | string[] | undefined>;
 
+const sharePreviewLookup = new Map<string, Image>(
+	Object.entries(pageSharePreviews)
+);
+
 const site: ShareInfo = {
 	title: siteName,
 	description:
@@ -113,7 +117,7 @@ export function getShareMetadata(
 		if (page && (query.page !== undefined || hasPanel)) {
 			if (query.page !== undefined) url.searchParams.set('page', String(index));
 			if (hasPanel) url.searchParams.set('panel', String(panelIndex));
-			const image = pageSharePreviews[page.imageUrl] ?? {
+			const image = sharePreviewLookup.get(page.imageUrl) ?? {
 				src: page.imageUrl,
 				width: page.pageDimensions.w,
 				height: page.pageDimensions.h,

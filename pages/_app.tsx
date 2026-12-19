@@ -14,20 +14,29 @@ import {
 	domAnimation,
 } from 'framer-motion';
 import './_app.css';
+import type { AppProps } from 'next/app';
 import { useRouter } from 'next/router';
+import type { IConfig } from '../components/comicReader/IConfig';
+
+interface AppPageProps {
+	config?: IConfig;
+	psychoReaderConfig?: IConfig;
+}
 
 function handleExitComplete() {
 	if (typeof window !== 'undefined') {
 		window.scrollTo({
 			top: 0,
 			left: 0,
-			// @ts-ignore TODO: Update this to a valid value once it is not supported by Chrome and Firefox
 			behavior: 'instant',
 		});
 	}
 }
 
-export default function App({ Component, pageProps }) {
+export default function App({
+	Component,
+	pageProps,
+}: Pick<AppProps<AppPageProps>, 'Component' | 'pageProps'>) {
 	const router = useRouter();
 	const [theme, setTheme] = useState('dark');
 	const url = `${

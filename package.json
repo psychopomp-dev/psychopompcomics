@@ -22,12 +22,12 @@
 		"lint": "eslint . --max-warnings=0",
 		"format": "prettier --write .",
 		"analyze": "cross-env ANALYZE=true pnpm build",
-		"doc-up": "docker-compose up -d --remove-orphans",
-		"doc-dev": "docker-compose down && docker-compose up -d --build --remove-orphans",
-		"doc-down": "docker-compose down",
-		"doc-build": "docker-compose build",
-		"doc-build-psy": "docker-compose build psychopompcomics",
-		"doc-build-nginx": "docker-compose build nginx",
+		"doc-up": "docker compose up -d --remove-orphans",
+		"doc-dev": "docker compose down && docker compose up -d --build --remove-orphans",
+		"doc-down": "docker compose down",
+		"doc-build": "docker compose build",
+		"doc-build-psy": "docker compose build psychopompcomics",
+		"doc-build-nginx": "docker compose build nginx",
 		"prepare": "husky",
 		"precommit": "lint-staged"
 	},
@@ -37,10 +37,11 @@
 		]
 	},
 	"lint-staged": {
-		"*.js": [
-			"eslint --fix"
+		"*.{js,jsx,ts,tsx,mjs,mts,cts}": [
+			"eslint --fix",
+			"prettier --write"
 		],
-		"*.{html,js}": [
+		"*.{html,cjs}": [
 			"prettier --write"
 		]
 	},
@@ -71,6 +72,7 @@
 		"@testing-library/dom": "^10.4.2",
 		"@testing-library/jest-dom": "^8.0.0",
 		"@testing-library/react": "^16.3.3",
+		"@types/jest": "^30.0.0",
 		"@types/node": "^24.19.5",
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",

@@ -93,7 +93,8 @@ export async function zoomPan(
 	const version = ++state.version;
 	const ctx = canvas.getContext('2d');
 	if (!ctx) return;
-	const overlay = loadPanelOverlay(canvas, ctx, page, panelIndex, version);
+	const context = ctx;
+	const overlay = loadPanelOverlay(canvas, context, page, panelIndex, version);
 	const img = await loadImageAndCache(page.imageUrl);
 	if (state.version !== version) return;
 	const start = state.current || canvasPropsStart;
@@ -117,8 +118,8 @@ export async function zoomPan(
 				progress
 			),
 		};
-		ctx.clearRect(0, 0, canvas.width, canvas.height);
-		ctx.drawImage(
+		context.clearRect(0, 0, canvas.width, canvas.height);
+		context.drawImage(
 			img,
 			current.offsetX,
 			current.offsetY,
@@ -142,6 +143,7 @@ export async function jumpToPanel(
 	const props = getDrawImagePropsFromPage(page, canvas, panelIndex);
 	console.log(props);
 	const ctx = canvas.getContext('2d');
+	if (!ctx) return;
 	console.log(img);
 	// ctx?.clearRect(0, 0, canvas.width, canvas.height);
 	ctx.drawImage(

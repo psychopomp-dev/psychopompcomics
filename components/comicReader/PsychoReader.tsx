@@ -375,7 +375,7 @@ export default function PsychoReader({
 		const sync = () => {
 			const active =
 				document.fullscreenElement === readerRef.current ||
-				(document as any).webkitFullscreenElement === readerRef.current;
+				document.webkitFullscreenElement === readerRef.current;
 			setFullscreen(active);
 			setControlsVisible(!active);
 			setOptionsOpen(false);
@@ -388,7 +388,7 @@ export default function PsychoReader({
 		};
 	}, []);
 	const toggleFullscreen = async () => {
-		const element = readerRef.current as any;
+		const element = readerRef.current;
 		if (fallback) {
 			setFallback(false);
 			setControlsVisible(true);
@@ -397,7 +397,7 @@ export default function PsychoReader({
 		try {
 			if (fullscreen) {
 				if (document.exitFullscreen) await document.exitFullscreen();
-				else await (document as any).webkitExitFullscreen?.();
+				else await document.webkitExitFullscreen?.();
 			} else if (element?.requestFullscreen) await element.requestFullscreen();
 			else if (element?.webkitRequestFullscreen)
 				await element.webkitRequestFullscreen();

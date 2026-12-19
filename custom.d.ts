@@ -1,30 +1,22 @@
 import 'styled-components';
+import '@testing-library/jest-dom';
+import type { AppTheme } from './components/themes/DefaultTheme';
 
 declare module 'styled-components' {
-	export interface DefaultTheme {
-		mode: string;
-		breakpoints: {
-			xxs: string;
-			xs: string;
-			sm: string;
-			md: string;
-			lg: string;
-			xl: string;
-		};
-		spaces: Record<string, string>;
-		motion: {
-			pageTransitionVariants: any;
-		};
-		[key: string]: any;
+	export interface DefaultTheme extends AppTheme {}
+}
+
+declare global {
+	interface Document {
+		webkitFullscreenElement?: Element | null;
+		webkitExitFullscreen?: () => Promise<void> | void;
 	}
-}
 
-// Extend the Document interface
-interface Document {
-	webkitExitFullscreen?: () => void;
-}
+	interface HTMLElement {
+		webkitRequestFullscreen?: () => Promise<void> | void;
+	}
 
-// Extend the HTMLElement interface
-interface HTMLElement {
-	webkitRequestFullscreen?: () => void;
+	interface Window {
+		dataLayer?: Array<Record<string, unknown>>;
+	}
 }
