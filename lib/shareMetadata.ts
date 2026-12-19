@@ -6,7 +6,7 @@ import pageSharePreviews from '../data/comicPageSharePreviews.json';
 import { issuePath, series } from '../data/curseOfStrahd';
 
 export const siteName = 'Psychopomp Comics';
-const siteOrigin = 'https://psychopompcomics.com';
+export const siteOrigin = 'https://psychopompcomics.com';
 
 type Image = { src: string; width: number; height: number };
 type ShareInfo = {
@@ -67,6 +67,10 @@ const publishedIssues = new Map<string, ShareInfo>([
 		),
 	]),
 ]);
+
+export const publishedIssuePaths: readonly string[] = Array.from(
+	publishedIssues.keys()
+);
 
 const pageShares = new Map<string, ShareInfo>([
 	[
