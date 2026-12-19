@@ -177,7 +177,8 @@ for expected_header in \
 	'strict-transport-security:[[:space:]]*max-age=31536000;[[:space:]]*includeSubdomains' \
 	'x-content-type-options:[[:space:]]*nosniff' \
 	'x-frame-options:[[:space:]]*SAMEORIGIN' \
-	'referrer-policy:[[:space:]]*strict-origin-when-cross-origin'; do
+	'referrer-policy:[[:space:]]*strict-origin-when-cross-origin' \
+	"content-security-policy:[[:space:]]*default-src 'self';.*script-src 'self' https://www\.googletagmanager\.com;.*upgrade-insecure-requests"; do
 	if ! grep -qiE "^${expected_header}$" <<< "$PROBE_HEADERS"; then
 		echo "Missing expected header (${expected_header}) in HTTPS /_ops/reboot-check response:" >&2
 		printf '%s\n' "$PROBE_HEADERS" >&2
@@ -185,3 +186,13 @@ for expected_header in \
 	fi
 done
 echo "HTTPS /_ops/reboot-check probe check passed (status=404, security headers present)."
+
+ROOT_HEADERS_FILE="${TMP_DIR}/root-headers.txt"
+curl -sS --cacert "${CERT_DIR}/fullchain.pem" --resolve "psychopompcomics.com:${HTTPS_PORT}:127.0.0.1" -D "$ROOT_HEADERS_FILE" -o /dev/null "https://psychopompcomics.com:${HTTPS_PORT}/" || true
+ROOT_HEADERS="$(tr -d '\r' < "$ROOT_HEADERS_FILE")"
+if ! grep -qiE "^content-security-policy:[[:space:]]*default-src 'self';.*script-src 'self' https://www\.googletagmanager\.com;.*upgrade-insecure-requests$" <<< "$ROOT_HEADERS"; then
+	echo "Missing expected Content-Security-Policy header in HTTPS / response:" >&2
+	printf '%s\n' "$ROOT_HEADERS" >&2
+	exit 1
+fi
+echo "HTTPS / server-level Content-Security-Policy check passed."

@@ -110,8 +110,8 @@ export default function IntelReport({ sizes }: IntelReportProps) {
 				style={{ objectFit: 'cover' }}
 				sizes={sizes}
 			/>
-			<SwiperButtonPrev onClick={handlePrev}>Next</SwiperButtonPrev>
-			<SwiperButtonNext onClick={handleNext}>Previous</SwiperButtonNext>
+			<SwiperButtonPrev onClick={handlePrev}>Previous</SwiperButtonPrev>
+			<SwiperButtonNext onClick={handleNext}>Next</SwiperButtonNext>
 			<ScrollButtonDown onClick={handleDownClick}>Scroll Down</ScrollButtonDown>
 			<ScrollButtonUp onClick={handleUpClick}>Scroll Up</ScrollButtonUp>
 		</TabletContainer>
