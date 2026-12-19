@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import { expectPageAxeClean, expectReadingSurfaceAxeClean } from './axe';
+import { gotoAndWaitForReady } from './ready';
 
 const LIVE_ROUTES = [
 	'/',
@@ -43,15 +44,7 @@ for (const route of LIVE_ROUTES) {
 			}
 		});
 
-		const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
-		expect(response?.status(), `Unexpected status on ${route}`).toBe(200);
-
-		// Wait for main content and client hydration/dynamic components to settle
-		await expect(page.locator('main')).toBeVisible();
-		await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-
-		// Allow dynamic imports (Footer, Radio, IntelReport, PsychoDescription) to mount
-		await page.waitForLoadState('networkidle');
+		await gotoAndWaitForReady(page, route);
 
 		await expectPageAxeClean(page);
 		await expectReadingSurfaceAxeClean(page);

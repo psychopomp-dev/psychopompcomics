@@ -111,7 +111,9 @@ it('opens the chosen whole page and keeps the select usable with arrow keys', as
 	expect(mockRouter.replace).not.toHaveBeenCalled();
 
 	fireEvent.change(pageSelect, {
-		target: { value: screen.getAllByRole<HTMLOptionElement>('option')[1].value },
+		target: {
+			value: screen.getAllByRole<HTMLOptionElement>('option')[1].value,
+		},
 	});
 	expectLocation('/comic?page=1');
 	expect(screen.getByRole('img', { name: /page 2 of 2/i })).toBeInTheDocument();

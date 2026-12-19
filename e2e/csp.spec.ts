@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+import { gotoAndWaitForReady } from './ready';
 
 const LIVE_ROUTES = [
 	'/',
@@ -163,10 +164,7 @@ for (const route of LIVE_ROUTES) {
 		const localCsp = toLocalHttpCsp(readProdCspPolicy());
 		const csp = await setupCspEnforcement(page, localCsp);
 
-		const response = await page.goto(route, { waitUntil: 'domcontentloaded' });
-		expect(response?.status(), `Unexpected status on ${route}`).toBe(200);
-		await expect(page.locator('main')).toBeVisible();
-		await page.waitForLoadState('networkidle');
+		await gotoAndWaitForReady(page, route);
 
 		const inlineScriptCount = await page.evaluate(() => {
 			return Array.from(document.querySelectorAll('script')).filter((el) => {
@@ -195,8 +193,7 @@ test('interactive radio and comic reader work cleanly under strict enforced CSP'
 	const localCsp = toLocalHttpCsp(readProdCspPolicy());
 	const csp = await setupCspEnforcement(page, localCsp);
 
-	await page.goto('/seed-of-cain', { waitUntil: 'domcontentloaded' });
-	await page.waitForLoadState('networkidle');
+	await gotoAndWaitForReady(page, '/seed-of-cain');
 	const radioPower = page.getByRole('button', { name: 'Turn radio on' });
 	await expect(radioPower).toBeVisible();
 	await radioPower.click();
@@ -205,14 +202,14 @@ test('interactive radio and comic reader work cleanly under strict enforced CSP'
 	).toBeVisible();
 	await csp.assertClean('/seed-of-cain interaction');
 
-	await page.goto('/comics/seed-of-cain/issue1', {
-		waitUntil: 'domcontentloaded',
-	});
-	await page.waitForLoadState('networkidle');
+	await gotoAndWaitForReady(page, '/comics/seed-of-cain/issue1');
 	const nextButton = page.getByRole('button', {
 		name: /Next (page|panel) from right edge/i,
 	});
 	await expect(nextButton).toBeVisible();
 	await nextButton.click();
+	await expect(
+		page.locator('main[data-comic-reader] canvas[role="img"]')
+	).toHaveAttribute('aria-label', /^Page 2 of /);
 	await csp.assertClean('/comics/seed-of-cain/issue1 interaction');
 });
