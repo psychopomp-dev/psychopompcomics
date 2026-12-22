@@ -18,4 +18,6 @@ The series lives at `/curse-of-strahd` in Comics. To publish another issue, add 
 
 Published issue 1 page images and catalog covers are served by the Psychopomp Comics Spaces CDN. The checkout keeps the original files, while the production container excludes those CDN-backed JPEGs. Reader configs hold the versioned page URLs. Keep legacy image paths working when updating a published issue.
 
+For panels with overlapping balloons, set the optional `fallbackImageUrl` alongside the full-resolution `imageUrl` in the reader config. Export both sizes from the same isolated panel with its own lettering. Upload both under the same versioned release prefix. In the reader, block the full-resolution request and check that the smaller image shows only the selected panel. Verify that delayed responses cannot cover the next panel after navigation. If both files fail, the reader recovers the corresponding page crop. Older configs continue to use page crops.
+
 Keep only finished artwork here. Check each page’s pixel dimensions and each panel’s center and dimensions in reading order. Run `pnpm test-ci` and `pnpm build`, then verify the catalog, series, first and last panels, swipe, fullscreen and a saved panel link on the running site.

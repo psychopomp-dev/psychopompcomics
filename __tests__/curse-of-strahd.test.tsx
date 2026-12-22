@@ -125,6 +125,11 @@ it.each([
 				expect(config.pages[i].panels[j].imageUrl).toBe(
 					new URL(`panels/${i}-${j}.jpg`, image).href
 				);
+				if (number === 1) {
+					expect(config.pages[i].panels[j].fallbackImageUrl).toBe(
+						new URL(`fallback/${i}-${j}.jpg`, image).href
+					);
+				}
 			}
 		}
 	}
