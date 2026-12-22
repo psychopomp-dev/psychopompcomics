@@ -206,3 +206,145 @@ describe('high-resolution panel art', () => {
 		}
 	});
 });
+
+describe('isolated panel fallback', () => {
+	it('shows the fallback while detail is pending or fails, and ignores late loads after navigation', async () => {
+		const pageArt = document.createElement('img');
+		const fallbackArt = document.createElement('img');
+		let resolveFallback!: (image: HTMLImageElement) => void;
+		let rejectDetail!: (reason: Error) => void;
+		const fallback = new Promise<HTMLImageElement>((resolve) => {
+			resolveFallback = resolve;
+		});
+		const detail = new Promise<HTMLImageElement>((_, reject) => {
+			rejectDetail = reject;
+		});
+		mockedLoadImageAndCache
+			.mockReset()
+			.mockImplementation((url) =>
+				url === 'fallback'
+					? fallback
+					: url === 'detail'
+						? detail
+						: Promise.resolve(pageArt)
+			);
+		const page = Client({
+			pages: [
+				{
+					imageUrl: 'page',
+					pageDimensions: { w: 400, h: 600 },
+					panels: [
+						{
+							imageUrl: 'detail',
+							fallbackImageUrl: 'fallback',
+							center: { x: 100, y: 100 },
+							dimensions: { w: 200, h: 100 },
+						},
+					],
+				},
+			],
+		}).book.pages[0];
+		const { canvas, drawImage } = createMockCanvas(300, 240);
+		const fillRect = jest.fn();
+		(canvas.getContext('2d') as CanvasRenderingContext2D).fillRect = fillRect;
+		await drawCanvas(canvas, page, 0);
+		expect(fillRect).toHaveBeenCalled();
+		expect(drawImage.mock.calls.map((call) => call[0])).toEqual([pageArt]);
+		resolveFallback(fallbackArt);
+		await Promise.resolve();
+		expect(drawImage.mock.calls.at(-1)?.[0]).toBe(fallbackArt);
+		rejectDetail(new Error('failed'));
+		await Promise.resolve();
+		await Promise.resolve();
+		expect(drawImage.mock.calls.at(-1)?.[0]).toBe(fallbackArt);
+		await drawCanvas(canvas, page, -1);
+		expect(drawImage.mock.calls.at(-1)?.[0]).toBe(pageArt);
+	});
+	it('never paints a fallback that arrives after navigation', async () => {
+		const pageArt = document.createElement('img');
+		const fallbackArt = document.createElement('img');
+		let resolveFallback!: (image: HTMLImageElement) => void;
+		const fallback = new Promise<HTMLImageElement>((resolve) => {
+			resolveFallback = resolve;
+		});
+		mockedLoadImageAndCache
+			.mockReset()
+			.mockImplementation((url) =>
+				url === 'fallback' ? fallback : Promise.resolve(pageArt)
+			);
+		const page = Client({
+			pages: [
+				{
+					imageUrl: 'page',
+					pageDimensions: { w: 400, h: 600 },
+					panels: [
+						{
+							fallbackImageUrl: 'fallback',
+							center: { x: 100, y: 100 },
+							dimensions: { w: 200, h: 100 },
+						},
+					],
+				},
+			],
+		}).book.pages[0];
+		const { canvas, drawImage } = createMockCanvas(300, 240);
+		(canvas.getContext('2d') as CanvasRenderingContext2D).fillRect = jest.fn();
+		await drawCanvas(canvas, page, 0);
+		await drawCanvas(canvas, page, -1);
+		resolveFallback(fallbackArt);
+		await Promise.resolve();
+		expect(drawImage.mock.calls.map((call) => call[0])).toEqual([
+			pageArt,
+			pageArt,
+		]);
+	});
+});
+
+it('recovers the page crop when both isolated images fail', async () => {
+	const pageArt = document.createElement('img');
+	let rejectFallback!: (error: Error) => void;
+	let rejectDetail!: (error: Error) => void;
+	const fallback = new Promise<HTMLImageElement>((_, reject) => {
+		rejectFallback = reject;
+	});
+	const detail = new Promise<HTMLImageElement>((_, reject) => {
+		rejectDetail = reject;
+	});
+	mockedLoadImageAndCache
+		.mockReset()
+		.mockImplementation((url) =>
+			url === 'fallback'
+				? fallback
+				: url === 'detail'
+					? detail
+					: Promise.resolve(pageArt)
+		);
+	const page = Client({
+		pages: [
+			{
+				imageUrl: 'page',
+				pageDimensions: { w: 400, h: 600 },
+				panels: [
+					{
+						imageUrl: 'detail',
+						fallbackImageUrl: 'fallback',
+						center: { x: 100, y: 100 },
+						dimensions: { w: 200, h: 100 },
+					},
+				],
+			},
+		],
+	}).book.pages[0];
+	const { canvas, drawImage } = createMockCanvas(300, 240);
+	(canvas.getContext('2d') as CanvasRenderingContext2D).fillRect = jest.fn();
+	await drawCanvas(canvas, page, 0);
+	rejectFallback(new Error('failed'));
+	rejectDetail(new Error('failed'));
+	await Promise.resolve();
+	await Promise.resolve();
+	await Promise.resolve();
+	await Promise.resolve();
+	expect(
+		drawImage.mock.calls.filter((call) => call[0] === pageArt)
+	).toHaveLength(2);
+});

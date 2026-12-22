@@ -649,7 +649,9 @@ export default function PsychoReader({
 			</Art>
 			{controlsVisible && !fullscreen && !fallback && (
 				<Controls
-					$bottom={controlsBottom}
+					$bottom={
+						page.panels[panelIndex]?.fallbackImageUrl ? 0 : controlsBottom
+					}
 					role='group'
 					aria-label='Reading controls'
 					onPointerMove={() => setActivity((value) => value + 1)}

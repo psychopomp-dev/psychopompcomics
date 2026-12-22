@@ -62,24 +62,67 @@ function loadPanelOverlay(
 	version: number
 ) {
 	const panel = page.panels[panelIndex];
-	if (!panel?.imageUrl) return;
-
-	const detail = loadImageAndCache(panel.imageUrl).catch(() => null);
-	const { width, height } = panel.panelDimensions;
-	return (view: DrawImageProps) => {
-		void detail.then((image) => {
-			if (!image || stateFor(canvas).version !== version) return;
-			const scaleX = view.scaledWidth / page.pageDimensions.width;
-			const scaleY = view.scaledHeight / page.pageDimensions.height;
+	if (!panel?.imageUrl && !panel?.fallbackImageUrl) return;
+	let fallback: HTMLImageElement | null = null;
+	let detail: HTMLImageElement | null = null;
+	let latest: DrawImageProps | undefined;
+	let fallbackFailed = !panel.fallbackImageUrl;
+	let detailFailed = !panel.imageUrl;
+	const draw = (view: DrawImageProps) => {
+		latest = view;
+		if (stateFor(canvas).version !== version) return;
+		const { width, height } = panel.panelDimensions;
+		const scaleX = view.scaledWidth / page.pageDimensions.width;
+		const scaleY = view.scaledHeight / page.pageDimensions.height;
+		const x = view.offsetX + (panel.center.x - width / 2) * scaleX;
+		const y = view.offsetY + (panel.center.y - height / 2) * scaleY;
+		if (panel.fallbackImageUrl) {
+			ctx.fillStyle = '#211c1b';
+			ctx.fillRect(0, 0, canvas.width, Math.max(0, y));
+			ctx.fillRect(0, y + height * scaleY, canvas.width, canvas.height);
+			ctx.fillRect(0, y, Math.max(0, x), height * scaleY);
+			ctx.fillRect(x + width * scaleX, y, canvas.width, height * scaleY);
+			if (!(fallbackFailed && detailFailed))
+				ctx.fillRect(x, y, width * scaleX, height * scaleY);
+		}
+		const image = detail || fallback;
+		if (image) ctx.drawImage(image, x, y, width * scaleX, height * scaleY);
+	};
+	const recover = () => {
+		if (!fallbackFailed || !detailFailed || !latest) return;
+		void loadImageAndCache(page.imageUrl).then((image) => {
+			if (stateFor(canvas).version !== version || !latest) return;
 			ctx.drawImage(
 				image,
-				view.offsetX + (panel.center.x - width / 2) * scaleX,
-				view.offsetY + (panel.center.y - height / 2) * scaleY,
-				width * scaleX,
-				height * scaleY
+				latest.offsetX,
+				latest.offsetY,
+				latest.scaledWidth,
+				latest.scaledHeight
 			);
+			draw(latest);
 		});
 	};
+	if (panel.fallbackImageUrl)
+		void loadImageAndCache(panel.fallbackImageUrl)
+			.then((image) => {
+				fallback = image;
+				if (latest && !detail) draw(latest);
+			})
+			.catch(() => {
+				fallbackFailed = true;
+				recover();
+			});
+	if (panel.imageUrl)
+		void loadImageAndCache(panel.imageUrl)
+			.then((image) => {
+				detail = image;
+				if (latest) draw(latest);
+			})
+			.catch(() => {
+				detailFailed = true;
+				recover();
+			});
+	return draw;
 }
 
 export async function zoomPan(
@@ -127,8 +170,9 @@ export async function zoomPan(
 			current.scaledHeight
 		);
 		state.current = current;
+		if (frame === 60 || page.panels[panelIndex]?.fallbackImageUrl)
+			overlay?.(current);
 		if (frame < 60) window.requestAnimationFrame(animate);
-		else overlay?.(current);
 	}
 
 	window.requestAnimationFrame(animate);
