@@ -139,6 +139,37 @@ export default function CurseOfStrahd() {
 								</div>
 							</article>
 						))}
+						<details>
+							<summary>Issue 2 · Anatomy references</summary>
+							<p>
+								<a href='https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html'>
+									BodyParts3D
+								</a>
+								, © The Database Center for Life Science licensed under{' '}
+								<a href='https://creativecommons.org/licenses/by/4.0/'>
+									CC Attribution 4.0 International
+								</a>
+								. We posed selected meshes and used a forearm silhouette as a
+								mask for drawn color.
+							</p>
+							<p>
+								Earlier studies used BodyParts3D, © The Database Center for Life
+								Science, via{' '}
+								<a href='https://github.com/Kevin-Mattheus-Moerman/BodyParts3D'>
+									Kevin Mattheus Moerman
+								</a>{' '}
+								and{' '}
+								<a href='https://github.com/organui/skeleton-3d/blob/main/docs/MODEL_PROVENANCE.md'>
+									OrganUI
+								</a>{' '}
+								under{' '}
+								<a href='https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en'>
+									CC Attribution-ShareAlike 2.1 Japan
+								</a>
+								. OrganUI converted, simplified and colored the meshes. We posed
+								them for reference.
+							</p>
+						</details>
 						<p>
 							This unofficial fan comic follows our party’s playthrough of{' '}
 							<em>Curse of Strahd</em>. We share it under the{' '}
