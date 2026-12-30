@@ -22,6 +22,17 @@ export const series = {
 			summary:
 				'Every room in Daggerford is taken. Six travelers settle for a dry hayloft. Then the mist rolls in, and a gust of wind carries Ru’s scarf all the way to a stranger’s door.',
 		},
+		{
+			number: 2,
+			title: 'Care for a Dance',
+			cover: {
+				src: '/curse-of-strahd/issue2/0.jpg',
+				width: 1024,
+				height: 1536,
+			},
+			summary:
+				'In a dusty music room, Ru sits down at a harpsichord. She chooses the first few notes of a waltz. The rest come on their own.',
+		},
 	],
 };
 

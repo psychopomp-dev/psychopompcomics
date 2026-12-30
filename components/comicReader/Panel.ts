@@ -15,11 +15,13 @@ interface Point {
 class Panel {
 	imageUrl?: string;
 	fallbackImageUrl?: string;
+	originalAspect?: number;
 	panelDimensions: PanelDimension;
 	center: Point;
 
 	constructor(options: IPanel) {
 		this.imageUrl = options.imageUrl;
+		this.originalAspect = options.originalAspect;
 		this.fallbackImageUrl = options.fallbackImageUrl;
 		this.panelDimensions = {
 			width: options.dimensions.w,

@@ -51,6 +51,7 @@ it('links each issue to its permanent reader URL', () => {
 	).toEqual([
 		'/comics/curse-of-strahd/issue0',
 		'/comics/curse-of-strahd/issue1',
+		'/comics/curse-of-strahd/issue2',
 	]);
 });
 

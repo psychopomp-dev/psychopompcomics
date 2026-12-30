@@ -11,6 +11,7 @@ export interface IDimensions {
 export interface IPanel {
 	imageUrl?: string;
 	fallbackImageUrl?: string;
+	originalAspect?: number;
 	center: ICenter;
 	dimensions: IDimensions;
 }

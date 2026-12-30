@@ -348,3 +348,29 @@ it('recovers the page crop when both isolated images fail', async () => {
 		drawImage.mock.calls.filter((call) => call[0] === pageArt)
 	).toHaveLength(2);
 });
+
+it('fits wide artwork into the reader without stretching it to a tall page frame', async () => {
+	const image = new Image();
+	mockedLoadImageAndCache.mockReset().mockResolvedValue(image);
+	const page = Client({
+		pages: [
+			{
+				imageUrl: 'page',
+				pageDimensions: { w: 400, h: 600 },
+				panels: [
+					{
+						imageUrl: 'detail',
+						originalAspect: 1.5,
+						center: { x: 100, y: 200 },
+						dimensions: { w: 200, h: 400 },
+					},
+				],
+			},
+		],
+	}).book.pages[0];
+	const { canvas, drawImage } = createMockCanvas(300, 440);
+	(canvas.getContext('2d') as CanvasRenderingContext2D).fillRect = jest.fn();
+	await drawCanvas(canvas, page, 0);
+	await Promise.resolve();
+	expect(drawImage.mock.calls.at(-1)).toEqual([image, 0, 120, 300, 200]);
+});

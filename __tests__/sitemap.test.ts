@@ -19,6 +19,7 @@ describe('sitemap.xml', () => {
 			'/comics/seed-of-cain/issue1',
 			'/comics/curse-of-strahd/issue0',
 			'/comics/curse-of-strahd/issue1',
+			'/comics/curse-of-strahd/issue2',
 			'/comics/comes-an-upsr/issue1',
 			'/comics/protocol-7/issue1',
 			'/comics/shoebox/issue1',

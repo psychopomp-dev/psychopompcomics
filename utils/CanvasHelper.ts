@@ -71,6 +71,24 @@ function loadPanelOverlay(
 	const draw = (view: DrawImageProps) => {
 		latest = view;
 		if (stateFor(canvas).version !== version) return;
+		const image = detail || fallback;
+		if (panel.originalAspect && image) {
+			const width = Math.min(
+				canvas.width,
+				canvas.height * panel.originalAspect
+			);
+			const height = width / panel.originalAspect;
+			ctx.fillStyle = '#211c1b';
+			ctx.fillRect(0, 0, canvas.width, canvas.height);
+			ctx.drawImage(
+				image,
+				(canvas.width - width) / 2,
+				(canvas.height - height) / 2,
+				width,
+				height
+			);
+			return;
+		}
 		const { width, height } = panel.panelDimensions;
 		const scaleX = view.scaledWidth / page.pageDimensions.width;
 		const scaleY = view.scaledHeight / page.pageDimensions.height;
@@ -85,7 +103,6 @@ function loadPanelOverlay(
 			if (!(fallbackFailed && detailFailed))
 				ctx.fillRect(x, y, width * scaleX, height * scaleY);
 		}
-		const image = detail || fallback;
 		if (image) ctx.drawImage(image, x, y, width * scaleX, height * scaleY);
 	};
 	const recover = () => {
