@@ -8,7 +8,7 @@ import SeedOfCainHero from '../components/styles/SeedOfCainHero.styled';
 import { m } from 'framer-motion';
 import { FadeInDelay } from '../components/themes/MotionVariants';
 import ComicCoverGrid from '../components/ComicCoverGrid';
-import { series } from '../data/curseOfStrahd';
+import { series, seriesCover } from '../data/curseOfStrahd';
 import comicCovers from '../data/comicCovers.json';
 import SrOnly from '../components/styles/SrOnly.styled';
 
@@ -16,7 +16,7 @@ const DynamicPsychoDescription = dynamic(
 	() => import('../components/styles/PsychoDescription.styled')
 );
 const moreToRead = [
-	{ src: series.issues[0].cover, alt: series.title, uri: series.path },
+	{ src: seriesCover, alt: series.title, uri: series.path },
 	{
 		src: comicCovers['shoebox'],
 		alt: 'Psycho Shorts',

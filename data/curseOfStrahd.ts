@@ -26,15 +26,17 @@ export const series = {
 			number: 2,
 			title: 'Care for a Dance',
 			cover: {
-				src: '/curse-of-strahd/issue2/0.jpg',
-				width: 1024,
-				height: 1536,
+				src: '/curse-of-strahd/issue2/covers/09ff8bf00ff3d732/cover-fb82038e6b16.webp',
+				width: 640,
+				height: 960,
 			},
 			summary:
 				'In a dusty music room, Ru sits down at a harpsichord. She chooses the first few notes of a waltz. The rest come on their own.',
 		},
 	],
 };
+
+export const seriesCover = series.issues[series.issues.length - 1].cover;
 
 export const issuePath = (number: number) =>
 	`/comics${series.path}/issue${number}`;

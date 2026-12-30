@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import dynamic from 'next/dynamic';
 const DynamicFooter = dynamic(() => import('../components/Footer'));
 import MotionMain from '../components/styles/MotionMain.styled';
-import { series } from '../data/curseOfStrahd';
+import { series, seriesCover } from '../data/curseOfStrahd';
 import comicCovers from '../data/comicCovers.json';
 import coverPreviews from '../data/comicCoverPreviews.json';
 import StyledSection from '../components/styles/StyledSection.styled';
@@ -46,7 +46,7 @@ const psychoShorts = [
 
 const comics = [
 	{
-		src: series.issues[0].cover,
+		src: seriesCover,
 		previewSrc: coverPreviews['curse-of-strahd'],
 		alt: series.title,
 		uri: series.path,

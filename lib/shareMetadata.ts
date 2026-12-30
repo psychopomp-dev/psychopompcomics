@@ -3,7 +3,7 @@ import aboutImage from '../images/pages/about.png';
 import homeImage from '../images/pages/index.jpg';
 import covers from '../data/comicCovers.json';
 import pageSharePreviews from '../data/comicPageSharePreviews.json';
-import { issuePath, series } from '../data/curseOfStrahd';
+import { issuePath, series, seriesCover } from '../data/curseOfStrahd';
 
 export const siteName = 'Psychopomp Comics';
 export const siteOrigin = 'https://psychopompcomics.com';
@@ -90,7 +90,7 @@ const pageShares = new Map<string, ShareInfo>([
 		comicShare(
 			series.title,
 			`A comic based on our Curse of Strahd campaign. Start with ${series.issues[0].title}.`,
-			series.issues[0].cover
+			seriesCover
 		),
 	],
 ]);

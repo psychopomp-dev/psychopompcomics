@@ -80,3 +80,18 @@ it('uses a compact share-only image for a large reader source', () => {
 		image: { ...preview, src: 'https://psychopompcomics.com' + preview.src },
 	});
 });
+
+it('uses the dedicated Issue 2 cover for the series and issue, keeping page links on the art', () => {
+	const image = {
+		src: 'https://psychopompcomics.com/curse-of-strahd/issue2/covers/09ff8bf00ff3d732/cover-fb82038e6b16.webp',
+		width: 640,
+		height: 960,
+	};
+	expect(getShareMetadata(path, { issue: 'issue2' }, reader).image).toEqual(
+		image
+	);
+	expect(getShareMetadata('/curse-of-strahd', {}).image).toEqual(image);
+	expect(
+		getShareMetadata(path, { issue: 'issue2', page: '0' }, reader).image.src
+	).toBe('https://psychopompcomics.com/art/first.jpg');
+});
